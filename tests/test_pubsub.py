@@ -123,7 +123,7 @@ def test_can_see_comments_blocks_events():
 
 def test_connection_status_callback_fires_on_open():
     statuses = []
-    _make_subscriber().subscribe_to_changes(
+    result = _make_subscriber().subscribe_to_changes(
         "tenant-1",
         "url-1",
         "url-1",
@@ -133,6 +133,8 @@ def test_connection_status_callback_fires_on_open():
     )
     app = FakeWebSocketApp.last_instance
     app.on_open(app)
+    # Cancels the event-log fetch; left running, it can abort the interpreter at exit.
+    result.close()
     assert statuses == [True]
 
 
