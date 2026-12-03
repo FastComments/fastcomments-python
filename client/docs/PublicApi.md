@@ -30,6 +30,7 @@ Method | HTTP request | Description
 [**get_offline_users**](PublicApi.md#get_offline_users) | **GET** /pages/{tenantId}/users/offline | 
 [**get_online_users**](PublicApi.md#get_online_users) | **GET** /pages/{tenantId}/users/online | 
 [**get_pages_public**](PublicApi.md#get_pages_public) | **GET** /pages/{tenantId} | 
+[**get_poll_voters**](PublicApi.md#get_poll_voters) | **GET** /polls/{tenantId}/{commentId}/voters | 
 [**get_translations**](PublicApi.md#get_translations) | **GET** /translations/{namespace}/{component} | 
 [**get_user_notification_count**](PublicApi.md#get_user_notification_count) | **GET** /user-notifications/get-count | 
 [**get_user_notifications**](PublicApi.md#get_user_notifications) | **GET** /user-notifications | 
@@ -47,6 +48,7 @@ Method | HTTP request | Description
 [**reset_user_notifications**](PublicApi.md#reset_user_notifications) | **POST** /user-notifications/reset | 
 [**search_users**](PublicApi.md#search_users) | **GET** /user-search/{tenantId} | 
 [**set_comment_text**](PublicApi.md#set_comment_text) | **POST** /comments/{tenantId}/{commentId}/update-text | 
+[**translate_comments**](PublicApi.md#translate_comments) | **POST** /comments/{tenantId}/translations | 
 [**un_block_comment_public**](PublicApi.md#un_block_comment_public) | **DELETE** /block-from-comment/{commentId} | 
 [**un_lock_comment**](PublicApi.md#un_lock_comment) | **POST** /comments/{tenantId}/{commentId}/unlock | 
 [**un_pin_comment**](PublicApi.md#un_pin_comment) | **POST** /comments/{tenantId}/{commentId}/unpin | 
@@ -56,6 +58,7 @@ Method | HTTP request | Description
 [**update_user_notification_status**](PublicApi.md#update_user_notification_status) | **POST** /user-notifications/{notificationId}/mark/{newStatus} | 
 [**upload_image**](PublicApi.md#upload_image) | **POST** /upload-image/{tenantId} | 
 [**vote_comment**](PublicApi.md#vote_comment) | **POST** /comments/{tenantId}/{commentId}/vote | 
+[**vote_poll**](PublicApi.md#vote_poll) | **PUT** /polls/{tenantId}/{commentId}/vote | 
 
 
 # **block_from_comment_public**
@@ -228,9 +231,10 @@ with client.ApiClient(configuration) as api_client:
     comment_data = client.CommentData() # CommentData | 
     session_id = 'session_id_example' # str |  (optional)
     sso = 'sso_example' # str |  (optional)
+    locale = 'locale_example' # str |  (optional)
 
     try:
-        api_response = api_instance.create_comment_public(tenant_id, url_id, broadcast_id, comment_data, CreateCommentPublicOptions(session_id=session_id, sso=sso))
+        api_response = api_instance.create_comment_public(tenant_id, url_id, broadcast_id, comment_data, CreateCommentPublicOptions(session_id=session_id, sso=sso, locale=locale))
         print("The response of PublicApi->create_comment_public:\n")
         pprint(api_response)
     except Exception as e:
@@ -250,6 +254,7 @@ Name | Type | Description  | Notes
  **comment_data** | [**CommentData**](CommentData.md)|  | 
  **session_id** | **str**|  | [optional] 
  **sso** | **str**|  | [optional] 
+ **locale** | **str**|  | [optional] 
 
 ### Return type
 
@@ -346,13 +351,14 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_v1_page_react**
-> CreateV1PageReact create_v1_page_react(tenant_id, url_id, title=title)
+> CreateV1PageReact create_v1_page_react(tenant_id, url_id, options)
 
 ### Example
 
 
 ```python
 import client
+from client.api.public_api import CreateV1PageReactOptions
 from client.models.create_v1_page_react import CreateV1PageReact
 from client.rest import ApiException
 from pprint import pprint
@@ -371,9 +377,10 @@ with client.ApiClient(configuration) as api_client:
     tenant_id = 'tenant_id_example' # str | 
     url_id = 'url_id_example' # str | 
     title = 'title_example' # str |  (optional)
+    sso = 'sso_example' # str |  (optional)
 
     try:
-        api_response = api_instance.create_v1_page_react(tenant_id, url_id, title=title)
+        api_response = api_instance.create_v1_page_react(tenant_id, url_id, CreateV1PageReactOptions(title=title, sso=sso))
         print("The response of PublicApi->create_v1_page_react:\n")
         pprint(api_response)
     except Exception as e:
@@ -390,6 +397,7 @@ Name | Type | Description  | Notes
  **tenant_id** | **str**|  | 
  **url_id** | **str**|  | 
  **title** | **str**|  | [optional] 
+ **sso** | **str**|  | [optional] 
 
 ### Return type
 
@@ -414,13 +422,14 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_v2_page_react**
-> CreateV1PageReact create_v2_page_react(tenant_id, url_id, id, title=title)
+> CreateV1PageReact create_v2_page_react(tenant_id, url_id, id, options)
 
 ### Example
 
 
 ```python
 import client
+from client.api.public_api import CreateV2PageReactOptions
 from client.models.create_v1_page_react import CreateV1PageReact
 from client.rest import ApiException
 from pprint import pprint
@@ -440,9 +449,10 @@ with client.ApiClient(configuration) as api_client:
     url_id = 'url_id_example' # str | 
     id = 'id_example' # str | 
     title = 'title_example' # str |  (optional)
+    sso = 'sso_example' # str |  (optional)
 
     try:
-        api_response = api_instance.create_v2_page_react(tenant_id, url_id, id, title=title)
+        api_response = api_instance.create_v2_page_react(tenant_id, url_id, id, CreateV2PageReactOptions(title=title, sso=sso))
         print("The response of PublicApi->create_v2_page_react:\n")
         pprint(api_response)
     except Exception as e:
@@ -460,6 +470,7 @@ Name | Type | Description  | Notes
  **url_id** | **str**|  | 
  **id** | **str**|  | 
  **title** | **str**|  | [optional] 
+ **sso** | **str**|  | [optional] 
 
 ### Return type
 
@@ -705,7 +716,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_v1_page_react**
-> CreateV1PageReact delete_v1_page_react(tenant_id, url_id)
+> CreateV1PageReact delete_v1_page_react(tenant_id, url_id, sso=sso)
 
 ### Example
 
@@ -729,9 +740,10 @@ with client.ApiClient(configuration) as api_client:
     api_instance = client.PublicApi(api_client)
     tenant_id = 'tenant_id_example' # str | 
     url_id = 'url_id_example' # str | 
+    sso = 'sso_example' # str |  (optional)
 
     try:
-        api_response = api_instance.delete_v1_page_react(tenant_id, url_id)
+        api_response = api_instance.delete_v1_page_react(tenant_id, url_id, sso=sso)
         print("The response of PublicApi->delete_v1_page_react:\n")
         pprint(api_response)
     except Exception as e:
@@ -747,6 +759,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **tenant_id** | **str**|  | 
  **url_id** | **str**|  | 
+ **sso** | **str**|  | [optional] 
 
 ### Return type
 
@@ -771,7 +784,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_v2_page_react**
-> CreateV1PageReact delete_v2_page_react(tenant_id, url_id, id)
+> CreateV1PageReact delete_v2_page_react(tenant_id, url_id, id, sso=sso)
 
 ### Example
 
@@ -796,9 +809,10 @@ with client.ApiClient(configuration) as api_client:
     tenant_id = 'tenant_id_example' # str | 
     url_id = 'url_id_example' # str | 
     id = 'id_example' # str | 
+    sso = 'sso_example' # str |  (optional)
 
     try:
-        api_response = api_instance.delete_v2_page_react(tenant_id, url_id, id)
+        api_response = api_instance.delete_v2_page_react(tenant_id, url_id, id, sso=sso)
         print("The response of PublicApi->delete_v2_page_react:\n")
         pprint(api_response)
     except Exception as e:
@@ -815,6 +829,7 @@ Name | Type | Description  | Notes
  **tenant_id** | **str**|  | 
  **url_id** | **str**|  | 
  **id** | **str**|  | 
+ **sso** | **str**|  | [optional] 
 
 ### Return type
 
@@ -1185,9 +1200,11 @@ with client.ApiClient(configuration) as api_client:
     custom_config_str = 'custom_config_str_example' # str |  (optional)
     after_comment_id = 'after_comment_id_example' # str |  (optional)
     before_comment_id = 'before_comment_id_example' # str |  (optional)
+    question_id = 'question_id_example' # str |  (optional)
+    question_value = 56 # int |  (optional)
 
     try:
-        api_response = api_instance.get_comments_public(tenant_id, url_id, GetCommentsPublicOptions(page=page, direction=direction, sso=sso, skip=skip, skip_children=skip_children, limit=limit, limit_children=limit_children, count_children=count_children, fetch_page_for_comment_id=fetch_page_for_comment_id, include_config=include_config, count_all=count_all, includei10n=includei10n, locale=locale, modules=modules, is_crawler=is_crawler, include_notification_count=include_notification_count, as_tree=as_tree, max_tree_depth=max_tree_depth, use_full_translation_ids=use_full_translation_ids, parent_id=parent_id, search_text=search_text, hash_tags=hash_tags, user_id=user_id, custom_config_str=custom_config_str, after_comment_id=after_comment_id, before_comment_id=before_comment_id))
+        api_response = api_instance.get_comments_public(tenant_id, url_id, GetCommentsPublicOptions(page=page, direction=direction, sso=sso, skip=skip, skip_children=skip_children, limit=limit, limit_children=limit_children, count_children=count_children, fetch_page_for_comment_id=fetch_page_for_comment_id, include_config=include_config, count_all=count_all, includei10n=includei10n, locale=locale, modules=modules, is_crawler=is_crawler, include_notification_count=include_notification_count, as_tree=as_tree, max_tree_depth=max_tree_depth, use_full_translation_ids=use_full_translation_ids, parent_id=parent_id, search_text=search_text, hash_tags=hash_tags, user_id=user_id, custom_config_str=custom_config_str, after_comment_id=after_comment_id, before_comment_id=before_comment_id, question_id=question_id, question_value=question_value))
         print("The response of PublicApi->get_comments_public:\n")
         pprint(api_response)
     except Exception as e:
@@ -1229,6 +1246,8 @@ Name | Type | Description  | Notes
  **custom_config_str** | **str**|  | [optional] 
  **after_comment_id** | **str**|  | [optional] 
  **before_comment_id** | **str**|  | [optional] 
+ **question_id** | **str**|  | [optional] 
+ **question_value** | **int**|  | [optional] 
 
 ### Return type
 
@@ -2003,6 +2022,83 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_poll_voters**
+> GetPollVoterNamesSuccessResponse get_poll_voters(tenant_id, comment_id, options)
+
+Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+### Example
+
+
+```python
+import client
+from client.api.public_api import GetPollVotersOptions
+from client.models.get_poll_voter_names_success_response import GetPollVoterNamesSuccessResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.PublicApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    comment_id = 'comment_id_example' # str | 
+    url_id = 'url_id_example' # str |  (optional)
+    page = 56 # int |  (optional)
+    search = 'search_example' # str |  (optional)
+    sso = 'sso_example' # str |  (optional)
+
+    try:
+        api_response = api_instance.get_poll_voters(tenant_id, comment_id, GetPollVotersOptions(url_id=url_id, page=page, search=search, sso=sso))
+        print("The response of PublicApi->get_poll_voters:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PublicApi->get_poll_voters: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **comment_id** | **str**|  | 
+ **url_id** | **str**|  | [optional] 
+ **page** | **int**|  | [optional] 
+ **search** | **str**|  | [optional] 
+ **sso** | **str**|  | [optional] 
+
+### Return type
+
+[**GetPollVoterNamesSuccessResponse**](GetPollVoterNamesSuccessResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_translations**
 > GetTranslationsResponse get_translations(namespace, component, options)
 
@@ -2439,14 +2535,16 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_v1_page_likes**
-> GetV1PageLikes get_v1_page_likes(tenant_id, url_id)
+> GetV1PageLikes get_v1_page_likes(tenant_id, url_id, options)
 
 ### Example
 
 
 ```python
 import client
+from client.api.public_api import GetV1PageLikesOptions
 from client.models.get_v1_page_likes import GetV1PageLikes
+from client.models.page_react_include_user_info import PageReactIncludeUserInfo
 from client.rest import ApiException
 from pprint import pprint
 
@@ -2463,9 +2561,11 @@ with client.ApiClient(configuration) as api_client:
     api_instance = client.PublicApi(api_client)
     tenant_id = 'tenant_id_example' # str | 
     url_id = 'url_id_example' # str | 
+    sso = 'sso_example' # str |  (optional)
+    include_user_info = client.PageReactIncludeUserInfo() # PageReactIncludeUserInfo | When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles. (optional)
 
     try:
-        api_response = api_instance.get_v1_page_likes(tenant_id, url_id)
+        api_response = api_instance.get_v1_page_likes(tenant_id, url_id, GetV1PageLikesOptions(sso=sso, include_user_info=include_user_info))
         print("The response of PublicApi->get_v1_page_likes:\n")
         pprint(api_response)
     except Exception as e:
@@ -2481,6 +2581,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **tenant_id** | **str**|  | 
  **url_id** | **str**|  | 
+ **sso** | **str**|  | [optional] 
+ **include_user_info** | [**PageReactIncludeUserInfo**](.md)| When set, returns the users who liked the page (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles. | [optional] 
 
 ### Return type
 
@@ -2505,7 +2607,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_v2_page_react_users**
-> GetV2PageReactUsersResponse get_v2_page_react_users(tenant_id, url_id, id)
+> GetV2PageReactUsersResponse get_v2_page_react_users(tenant_id, url_id, id, sso=sso)
 
 ### Example
 
@@ -2530,9 +2632,10 @@ with client.ApiClient(configuration) as api_client:
     tenant_id = 'tenant_id_example' # str | 
     url_id = 'url_id_example' # str | 
     id = 'id_example' # str | 
+    sso = 'sso_example' # str |  (optional)
 
     try:
-        api_response = api_instance.get_v2_page_react_users(tenant_id, url_id, id)
+        api_response = api_instance.get_v2_page_react_users(tenant_id, url_id, id, sso=sso)
         print("The response of PublicApi->get_v2_page_react_users:\n")
         pprint(api_response)
     except Exception as e:
@@ -2549,6 +2652,7 @@ Name | Type | Description  | Notes
  **tenant_id** | **str**|  | 
  **url_id** | **str**|  | 
  **id** | **str**|  | 
+ **sso** | **str**|  | [optional] 
 
 ### Return type
 
@@ -2573,14 +2677,16 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_v2_page_reacts**
-> GetV2PageReacts get_v2_page_reacts(tenant_id, url_id)
+> GetV2PageReacts get_v2_page_reacts(tenant_id, url_id, options)
 
 ### Example
 
 
 ```python
 import client
+from client.api.public_api import GetV2PageReactsOptions
 from client.models.get_v2_page_reacts import GetV2PageReacts
+from client.models.page_react_include_user_info import PageReactIncludeUserInfo
 from client.rest import ApiException
 from pprint import pprint
 
@@ -2597,9 +2703,11 @@ with client.ApiClient(configuration) as api_client:
     api_instance = client.PublicApi(api_client)
     tenant_id = 'tenant_id_example' # str | 
     url_id = 'url_id_example' # str | 
+    sso = 'sso_example' # str |  (optional)
+    include_user_info = client.PageReactIncludeUserInfo() # PageReactIncludeUserInfo | When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles. (optional)
 
     try:
-        api_response = api_instance.get_v2_page_reacts(tenant_id, url_id)
+        api_response = api_instance.get_v2_page_reacts(tenant_id, url_id, GetV2PageReactsOptions(sso=sso, include_user_info=include_user_info))
         print("The response of PublicApi->get_v2_page_reacts:\n")
         pprint(api_response)
     except Exception as e:
@@ -2615,6 +2723,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **tenant_id** | **str**|  | 
  **url_id** | **str**|  | 
+ **sso** | **str**|  | [optional] 
+ **include_user_info** | [**PageReactIncludeUserInfo**](.md)| When set, returns the users for each react id (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles. | [optional] 
 
 ### Return type
 
@@ -3188,6 +3298,83 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PublicAPISetCommentTextResponse**](PublicAPISetCommentTextResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **translate_comments**
+> CommentTranslationsResponse translate_comments(tenant_id, url_id, comment_translations_request, options)
+
+Translates the given comments into the widget locale. Only available when the matching widget
+customization rule has Comment Translation set to Automatic or Manual.
+
+### Example
+
+
+```python
+import client
+from client.api.public_api import TranslateCommentsOptions
+from client.models.comment_translations_request import CommentTranslationsRequest
+from client.models.comment_translations_response import CommentTranslationsResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.PublicApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    url_id = 'url_id_example' # str | 
+    comment_translations_request = client.CommentTranslationsRequest() # CommentTranslationsRequest | 
+    sso = 'sso_example' # str |  (optional)
+    locale = 'locale_example' # str |  (optional)
+
+    try:
+        api_response = api_instance.translate_comments(tenant_id, url_id, comment_translations_request, TranslateCommentsOptions(sso=sso, locale=locale))
+        print("The response of PublicApi->translate_comments:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PublicApi->translate_comments: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **url_id** | **str**|  | 
+ **comment_translations_request** | [**CommentTranslationsRequest**](CommentTranslationsRequest.md)|  | 
+ **sso** | **str**|  | [optional] 
+ **locale** | **str**|  | [optional] 
+
+### Return type
+
+[**CommentTranslationsResponse**](CommentTranslationsResponse.md)
 
 ### Authorization
 
@@ -3845,6 +4032,82 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**VoteResponse**](VoteResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **vote_poll**
+> VotePollResponse vote_poll(tenant_id, comment_id, vote_poll_body, options)
+
+### Example
+
+
+```python
+import client
+from client.api.public_api import VotePollOptions
+from client.models.vote_poll_body import VotePollBody
+from client.models.vote_poll_response import VotePollResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.PublicApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    comment_id = 'comment_id_example' # str | 
+    vote_poll_body = client.VotePollBody() # VotePollBody | 
+    url_id = 'url_id_example' # str |  (optional)
+    broadcast_id = 'broadcast_id_example' # str |  (optional)
+    sso = 'sso_example' # str |  (optional)
+
+    try:
+        api_response = api_instance.vote_poll(tenant_id, comment_id, vote_poll_body, VotePollOptions(url_id=url_id, broadcast_id=broadcast_id, sso=sso))
+        print("The response of PublicApi->vote_poll:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PublicApi->vote_poll: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **comment_id** | **str**|  | 
+ **vote_poll_body** | [**VotePollBody**](VotePollBody.md)|  | 
+ **url_id** | **str**|  | [optional] 
+ **broadcast_id** | **str**|  | [optional] 
+ **sso** | **str**|  | [optional] 
+
+### Return type
+
+[**VotePollResponse**](VotePollResponse.md)
 
 ### Authorization
 

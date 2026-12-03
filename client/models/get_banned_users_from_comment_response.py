@@ -87,8 +87,7 @@ class GetBannedUsersFromCommentResponse(BaseModel):
         _items = []
         if self.banned_users:
             for _item_banned_users in self.banned_users:
-                if _item_banned_users:
-                    _items.append(_item_banned_users.to_dict())
+                _items.append(_item_banned_users.to_dict() if _item_banned_users is not None else None)
             _dict['bannedUsers'] = _items
         return _dict
 

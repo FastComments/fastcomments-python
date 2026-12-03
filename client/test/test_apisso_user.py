@@ -62,16 +62,6 @@ class TestAPISSOUser(unittest.TestCase):
             return APISSOUser(
                 id = '',
                 username = '',
-                website_url = '',
-                email = '',
-                sign_up_date = 56,
-                created_from_url_id = '',
-                login_count = 56,
-                avatar_src = '',
-                opted_in_notifications = True,
-                opted_in_subscription_notifications = True,
-                display_label = '',
-                display_name = '',
         )
         """
 

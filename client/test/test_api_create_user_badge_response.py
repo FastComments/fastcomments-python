@@ -36,12 +36,13 @@ class TestAPICreateUserBadgeResponse(unittest.TestCase):
         if include_optional:
             return APICreateUserBadgeResponse(
                 status = 'success',
-                user_badge = client.models.user_badge.UserBadge(
-                    _id = '', 
+                user_badge = client.models.api_user_badge.APIUserBadge(
+                    id = '', 
                     user_id = '', 
                     badge_id = '', 
                     from_tenant_id = '', 
-                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    created_at = 56, 
+                    received_at = 56, 
                     type = 56, 
                     threshold = 56, 
                     description = '', 
@@ -53,9 +54,7 @@ class TestAPICreateUserBadgeResponse(unittest.TestCase):
                     css_class = '', 
                     veteran_user_threshold_millis = 56, 
                     displayed_on_comments = True, 
-                    received_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    order = 56, 
-                    url_id = '', ),
+                    order = 56, ),
                 notes = [
                     ''
                     ]
@@ -63,12 +62,13 @@ class TestAPICreateUserBadgeResponse(unittest.TestCase):
         else:
             return APICreateUserBadgeResponse(
                 status = 'success',
-                user_badge = client.models.user_badge.UserBadge(
-                    _id = '', 
+                user_badge = client.models.api_user_badge.APIUserBadge(
+                    id = '', 
                     user_id = '', 
                     badge_id = '', 
                     from_tenant_id = '', 
-                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    created_at = 56, 
+                    received_at = 56, 
                     type = 56, 
                     threshold = 56, 
                     description = '', 
@@ -80,9 +80,7 @@ class TestAPICreateUserBadgeResponse(unittest.TestCase):
                     css_class = '', 
                     veteran_user_threshold_millis = 56, 
                     displayed_on_comments = True, 
-                    received_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    order = 56, 
-                    url_id = '', ),
+                    order = 56, ),
         )
         """
 

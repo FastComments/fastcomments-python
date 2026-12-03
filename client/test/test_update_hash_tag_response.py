@@ -36,22 +36,18 @@ class TestUpdateHashTagResponse(unittest.TestCase):
         if include_optional:
             return UpdateHashTagResponse(
                 status = 'success',
-                hash_tag = client.models.tenant_hash_tag.TenantHashTag(
-                    _id = '', 
-                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    tenant_id = '', 
+                hash_tag = client.models.api_hash_tag.APIHashTag(
                     tag = '', 
-                    url = '', )
+                    url = '', 
+                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
             )
         else:
             return UpdateHashTagResponse(
                 status = 'success',
-                hash_tag = client.models.tenant_hash_tag.TenantHashTag(
-                    _id = '', 
-                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    tenant_id = '', 
+                hash_tag = client.models.api_hash_tag.APIHashTag(
                     tag = '', 
-                    url = '', ),
+                    url = '', 
+                    created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
         )
         """
 

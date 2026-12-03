@@ -76,8 +76,7 @@ class GetTenantDailyUsagesResponse(BaseModel):
         _items = []
         if self.tenant_daily_usages:
             for _item_tenant_daily_usages in self.tenant_daily_usages:
-                if _item_tenant_daily_usages:
-                    _items.append(_item_tenant_daily_usages.to_dict())
+                _items.append(_item_tenant_daily_usages.to_dict() if _item_tenant_daily_usages is not None else None)
             _dict['tenantDailyUsages'] = _items
         return _dict
 

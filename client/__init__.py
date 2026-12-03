@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.1.2"
+__version__ = "4.0.0"
 
 # Define package exports
 __all__ = [
@@ -35,32 +35,54 @@ __all__ = [
     "APIBanUserChangedValues",
     "APIBannedUser",
     "APIBannedUserWithMultiMatchInfo",
+    "APIBatchJob",
+    "APIBatchJobPageMigrationResultsInner",
     "APIComment",
     "APICommentBase",
     "APICommentBaseMeta",
     "APICommentCommonBannedUser",
     "APICreateUserBadgeResponse",
+    "APICustomEmailTemplate",
     "APIDomainConfiguration",
     "APIEmptyResponse",
     "APIEmptySuccessResponse",
     "APIError",
+    "APIFeedPost",
     "APIGetCommentResponse",
     "APIGetCommentsResponse",
     "APIGetUserBadgeProgressListResponse",
     "APIGetUserBadgeProgressResponse",
     "APIGetUserBadgeResponse",
     "APIGetUserBadgesResponse",
+    "APIHashTag",
     "APIModerateGetUserBanPreferencesResponse",
     "APIModerateUserBanPreferences",
+    "APIModerator",
     "APIPage",
+    "APIPendingWebhookEvent",
+    "APIPendingWebhookEventComment",
+    "APIQuestionConfig",
+    "APIQuestionConfigOption",
+    "APIQuestionResult",
+    "APIQuestionResultComment",
+    "APIQuestionResultValue",
+    "APIQuestionResultWithComment",
+    "APIQuestionResultsWithComments",
     "APISSOUser",
     "APISaveCommentResponse",
     "APIStatus",
     "APITenant",
     "APITenantDailyUsage",
+    "APITenantPackage",
+    "APITenantUser",
     "APITicket",
     "APITicketDetail",
     "APITicketFile",
+    "APIUser",
+    "APIUserBadge",
+    "APIUserBadgeProgress",
+    "APIUserNotification",
+    "APIUserNotificationCount",
     "APIUserSubscription",
     "AddDomainConfigParams",
     "AddDomainConfigResponse",
@@ -108,13 +130,22 @@ __all__ = [
     "CombineQuestionResultsWithCommentsResponse",
     "CommentData",
     "CommentHTMLRenderingMode",
-    "CommentLogData",
-    "CommentLogEntry",
-    "CommentLogType",
+    "CommentPoll",
+    "CommentPollInput",
+    "CommentPollOption",
+    "CommentPollOptionInput",
+    "CommentPollPatch",
+    "CommentPollPatchOptionsInner",
+    "CommentPollPutInput",
+    "CommentPollUpdate",
     "CommentQuestionResultsRenderingType",
     "CommentQuestionsRequired",
     "CommentTextUpdateRequest",
     "CommentThreadDeletionMode",
+    "CommentTranslationMode",
+    "CommentTranslationPublic",
+    "CommentTranslationsRequest",
+    "CommentTranslationsResponse",
     "CommentUserBadgeInfo",
     "CommentUserHashTagInfo",
     "CommentUserMentionInfo",
@@ -123,6 +154,8 @@ __all__ = [
     "CreateAPIPageData",
     "CreateAPISSOUserData",
     "CreateAPIUserSubscriptionData",
+    "CreateAgentTenantBody",
+    "CreateAgentTenantResponse",
     "CreateCommentParams",
     "CreateEmailTemplateBody",
     "CreateEmailTemplateResponse",
@@ -133,7 +166,10 @@ __all__ = [
     "CreateHashTagResponse",
     "CreateModeratorBody",
     "CreateModeratorResponse",
+    "CreatePollVoteBody",
+    "CreatePollVoteResponse",
     "CreateQuestionConfigBody",
+    "CreateQuestionConfigBodyCustomOptionsInner",
     "CreateQuestionConfigResponse",
     "CreateQuestionResultBody",
     "CreateQuestionResultResponse",
@@ -148,14 +184,16 @@ __all__ = [
     "CreateTicketResponse",
     "CreateUserBadgeParams",
     "CreateV1PageReact",
+    "CreateWebhookParams",
+    "CreateWebhookResponse",
     "CustomConfigParameters",
-    "CustomEmailTemplate",
     "DeleteCommentAction",
     "DeleteCommentResult",
     "DeleteDomainConfigResponse",
     "DeleteFeedPostPublicResponse",
     "DeleteHashTagRequestBody",
     "DeletePageAPIResponse",
+    "DeletePollVoteResponse",
     "DeleteSSOUserAPIResponse",
     "DeleteSubscriptionAPIResponse",
     "DeletedCommentResultComment",
@@ -163,20 +201,18 @@ __all__ = [
     "EmailTemplateDefinition",
     "EmailTemplateRenderErrorResponse",
     "EventLogEntry",
-    "FComment",
-    "FCommentMeta",
     "FeedPost",
     "FeedPostLink",
     "FeedPostMediaItem",
     "FeedPostMediaItemAsset",
     "FeedPostStats",
     "FeedPostsStatsResponse",
-    "FindCommentsByRangeItem",
-    "FindCommentsByRangeResponse",
     "FlagCommentResponse",
     "GetAuditLogsResponse",
     "GetBannedUsersCountResponse",
     "GetBannedUsersFromCommentResponse",
+    "GetBatchJobAPIResponse",
+    "GetBatchJobsAPIResponse",
     "GetCachedNotificationCountResponse",
     "GetCommentBanStatusResponse",
     "GetCommentTextResponse",
@@ -197,15 +233,22 @@ __all__ = [
     "GetGifsSearchResponse",
     "GetGifsTrendingResponse",
     "GetHashTagsResponse",
+    "GetMeResponse",
     "GetModeratorResponse",
     "GetModeratorsResponse",
     "GetMyNotificationsResponse",
     "GetNotificationCountResponse",
     "GetNotificationsResponse",
     "GetPageByURLIdAPIResponse",
+    "GetPageLikesAPIResponse",
+    "GetPageReactsAPIResponse",
     "GetPagesAPIResponse",
     "GetPendingWebhookEventCountResponse",
     "GetPendingWebhookEventsResponse",
+    "GetPollResponse",
+    "GetPollVoteResponse",
+    "GetPollVoterNamesSuccessResponse",
+    "GetPollVotesResponse",
     "GetPublicFeedPostsResponse",
     "GetPublicPagesResponse",
     "GetQuestionConfigResponse",
@@ -239,6 +282,8 @@ __all__ = [
     "GetV2PageReacts",
     "GetVotesForUserResponse",
     "GetVotesResponse",
+    "GetWebhookSamplePayloadsResponse",
+    "GetWebhooksResponse",
     "GifGetLargeResponse",
     "GifRating",
     "GifSearchInternalError",
@@ -248,14 +293,15 @@ __all__ = [
     "HeaderState",
     "IgnoredResponse",
     "ImageContentProfanityLevel",
-    "ImportedAgentApprovalNotificationFrequency",
     "ImportedSiteType",
     "LiveEvent",
     "LiveEventExtraInfo",
     "LiveEventType",
+    "MeAuthType",
     "MediaAsset",
     "MentionAutoCompleteMode",
     "MetaItem",
+    "MigrateAPIPagesData",
     "ModerationAPIChildCommentsResponse",
     "ModerationAPIComment",
     "ModerationAPICommentLog",
@@ -273,12 +319,22 @@ __all__ = [
     "ModerationSiteSearchProjected",
     "ModerationSiteSearchResponse",
     "ModerationSuggestResponse",
+    "ModerationTenantBadge",
+    "ModerationUserBadge",
     "ModerationUserSearchProjected",
     "ModerationUserSearchResponse",
-    "Moderator",
     "NotificationAndCount",
     "NotificationObjectType",
     "NotificationType",
+    "OAuthScope",
+    "PageCustomReactUser",
+    "PageMigration",
+    "PageMigrationFailure",
+    "PageMigrationSuccess",
+    "PageMigrationType",
+    "PageMigrationUndoCounts",
+    "PageReactIncludeUserInfo",
+    "PageReactUser",
     "PageUserEntry",
     "PageUsersInfoResponse",
     "PageUsersOfflineResponse",
@@ -288,7 +344,10 @@ __all__ = [
     "PatchDomainConfigResponse",
     "PatchPageAPIResponse",
     "PatchSSOUserAPIResponse",
-    "PendingCommentToSyncOutbound",
+    "PollCreationMode",
+    "PollPrivacy",
+    "PollVoterEntry",
+    "PollVotingMode",
     "PostRemoveCommentApiResponse",
     "PreBanSummary",
     "PubSubComment",
@@ -300,31 +359,33 @@ __all__ = [
     "PublicBlockFromCommentParams",
     "PublicComment",
     "PublicCommentBase",
+    "PublicCommentWithPage",
     "PublicFeedPostsResponse",
     "PublicPage",
+    "PublicPollVote",
     "PublicVote",
+    "PublicWebhook",
     "PutDomainConfigResponse",
     "PutSSOUserAPIResponse",
     "QueryPredicate",
     "QueryPredicateValue",
-    "QuestionConfig",
-    "QuestionConfigCustomOptionsInner",
+    "QuestionCondition",
+    "QuestionConditionOperator",
     "QuestionDatum",
     "QuestionRenderingType",
-    "QuestionResult",
     "QuestionResultAggregationOverall",
     "QuestionSubQuestionVisibility",
     "QuestionWhenSave",
+    "QueuePageMigrationJobAPIResponse",
     "ReactBodyParams",
     "ReactFeedPostResponse",
     "RecordStringBeforeStringOrNullAfterStringOrNullValue",
+    "RecordStringStringOrNumberOrNumberArrayValue",
     "RemoveCommentActionResponse",
     "RemoveUserBadgeResponse",
     "RenderEmailTemplateBody",
     "RenderEmailTemplateResponse",
     "RenderableUserNotification",
-    "RepeatCommentCheckIgnoredReason",
-    "RepeatCommentHandlingAction",
     "ReplaceTenantPackageBody",
     "ReplaceTenantUserBody",
     "ResetUserNotificationsResponse",
@@ -333,6 +394,10 @@ __all__ = [
     "SaveCommentResponseOptimized",
     "SaveCommentsBulkResponse",
     "SaveCommentsResponseWithPresence",
+    "SaveCustomEmailTemplateData",
+    "SaveCustomEmailTemplateParams",
+    "SaveCustomEmailTemplateResponse",
+    "SavePollResponse",
     "SearchUsersResponse",
     "SearchUsersResult",
     "SearchUsersSectionedResponse",
@@ -344,10 +409,8 @@ __all__ = [
     "SizePreset",
     "SortDirections",
     "SpamRule",
+    "SubQuestionCondition",
     "TOSConfig",
-    "TenantBadge",
-    "TenantHashTag",
-    "TenantPackage",
     "UnBlockFromCommentParams",
     "UnblockSuccess",
     "UpdatableCommentParams",
@@ -372,11 +435,7 @@ __all__ = [
     "UpdateUserNotificationPageSubscriptionStatusResponse",
     "UpdateUserNotificationStatusResponse",
     "UploadImageResponse",
-    "User",
-    "UserBadge",
-    "UserBadgeProgress",
     "UserNotification",
-    "UserNotificationCount",
     "UserNotificationWriteResponse",
     "UserPresenceData",
     "UserReactsResponse",
@@ -387,9 +446,15 @@ __all__ = [
     "UsersListLocation",
     "VoteBodyParams",
     "VoteDeleteResponse",
+    "VotePollBody",
+    "VotePollResponse",
     "VoteResponse",
     "VoteResponseUser",
     "VoteStyle",
+    "WebhookComment",
+    "WebhookEventName",
+    "WebhookHTTPMethod",
+    "WebhookSource",
 ]
 
 # import apis into sdk package
@@ -414,32 +479,54 @@ from client.models.api_ban_user_change_log import APIBanUserChangeLog as APIBanU
 from client.models.api_ban_user_changed_values import APIBanUserChangedValues as APIBanUserChangedValues
 from client.models.api_banned_user import APIBannedUser as APIBannedUser
 from client.models.api_banned_user_with_multi_match_info import APIBannedUserWithMultiMatchInfo as APIBannedUserWithMultiMatchInfo
+from client.models.api_batch_job import APIBatchJob as APIBatchJob
+from client.models.api_batch_job_page_migration_results_inner import APIBatchJobPageMigrationResultsInner as APIBatchJobPageMigrationResultsInner
 from client.models.api_comment import APIComment as APIComment
 from client.models.api_comment_base import APICommentBase as APICommentBase
 from client.models.api_comment_base_meta import APICommentBaseMeta as APICommentBaseMeta
 from client.models.api_comment_common_banned_user import APICommentCommonBannedUser as APICommentCommonBannedUser
 from client.models.api_create_user_badge_response import APICreateUserBadgeResponse as APICreateUserBadgeResponse
+from client.models.api_custom_email_template import APICustomEmailTemplate as APICustomEmailTemplate
 from client.models.api_domain_configuration import APIDomainConfiguration as APIDomainConfiguration
 from client.models.api_empty_response import APIEmptyResponse as APIEmptyResponse
 from client.models.api_empty_success_response import APIEmptySuccessResponse as APIEmptySuccessResponse
 from client.models.api_error import APIError as APIError
+from client.models.api_feed_post import APIFeedPost as APIFeedPost
 from client.models.api_get_comment_response import APIGetCommentResponse as APIGetCommentResponse
 from client.models.api_get_comments_response import APIGetCommentsResponse as APIGetCommentsResponse
 from client.models.api_get_user_badge_progress_list_response import APIGetUserBadgeProgressListResponse as APIGetUserBadgeProgressListResponse
 from client.models.api_get_user_badge_progress_response import APIGetUserBadgeProgressResponse as APIGetUserBadgeProgressResponse
 from client.models.api_get_user_badge_response import APIGetUserBadgeResponse as APIGetUserBadgeResponse
 from client.models.api_get_user_badges_response import APIGetUserBadgesResponse as APIGetUserBadgesResponse
+from client.models.api_hash_tag import APIHashTag as APIHashTag
 from client.models.api_moderate_get_user_ban_preferences_response import APIModerateGetUserBanPreferencesResponse as APIModerateGetUserBanPreferencesResponse
 from client.models.api_moderate_user_ban_preferences import APIModerateUserBanPreferences as APIModerateUserBanPreferences
+from client.models.api_moderator import APIModerator as APIModerator
 from client.models.api_page import APIPage as APIPage
+from client.models.api_pending_webhook_event import APIPendingWebhookEvent as APIPendingWebhookEvent
+from client.models.api_pending_webhook_event_comment import APIPendingWebhookEventComment as APIPendingWebhookEventComment
+from client.models.api_question_config import APIQuestionConfig as APIQuestionConfig
+from client.models.api_question_config_option import APIQuestionConfigOption as APIQuestionConfigOption
+from client.models.api_question_result import APIQuestionResult as APIQuestionResult
+from client.models.api_question_result_comment import APIQuestionResultComment as APIQuestionResultComment
+from client.models.api_question_result_value import APIQuestionResultValue as APIQuestionResultValue
+from client.models.api_question_result_with_comment import APIQuestionResultWithComment as APIQuestionResultWithComment
+from client.models.api_question_results_with_comments import APIQuestionResultsWithComments as APIQuestionResultsWithComments
 from client.models.apisso_user import APISSOUser as APISSOUser
 from client.models.api_save_comment_response import APISaveCommentResponse as APISaveCommentResponse
 from client.models.api_status import APIStatus as APIStatus
 from client.models.api_tenant import APITenant as APITenant
 from client.models.api_tenant_daily_usage import APITenantDailyUsage as APITenantDailyUsage
+from client.models.api_tenant_package import APITenantPackage as APITenantPackage
+from client.models.api_tenant_user import APITenantUser as APITenantUser
 from client.models.api_ticket import APITicket as APITicket
 from client.models.api_ticket_detail import APITicketDetail as APITicketDetail
 from client.models.api_ticket_file import APITicketFile as APITicketFile
+from client.models.api_user import APIUser as APIUser
+from client.models.api_user_badge import APIUserBadge as APIUserBadge
+from client.models.api_user_badge_progress import APIUserBadgeProgress as APIUserBadgeProgress
+from client.models.api_user_notification import APIUserNotification as APIUserNotification
+from client.models.api_user_notification_count import APIUserNotificationCount as APIUserNotificationCount
 from client.models.api_user_subscription import APIUserSubscription as APIUserSubscription
 from client.models.add_domain_config_params import AddDomainConfigParams as AddDomainConfigParams
 from client.models.add_domain_config_response import AddDomainConfigResponse as AddDomainConfigResponse
@@ -487,13 +574,22 @@ from client.models.check_blocked_comments_response import CheckBlockedCommentsRe
 from client.models.combine_question_results_with_comments_response import CombineQuestionResultsWithCommentsResponse as CombineQuestionResultsWithCommentsResponse
 from client.models.comment_data import CommentData as CommentData
 from client.models.comment_html_rendering_mode import CommentHTMLRenderingMode as CommentHTMLRenderingMode
-from client.models.comment_log_data import CommentLogData as CommentLogData
-from client.models.comment_log_entry import CommentLogEntry as CommentLogEntry
-from client.models.comment_log_type import CommentLogType as CommentLogType
+from client.models.comment_poll import CommentPoll as CommentPoll
+from client.models.comment_poll_input import CommentPollInput as CommentPollInput
+from client.models.comment_poll_option import CommentPollOption as CommentPollOption
+from client.models.comment_poll_option_input import CommentPollOptionInput as CommentPollOptionInput
+from client.models.comment_poll_patch import CommentPollPatch as CommentPollPatch
+from client.models.comment_poll_patch_options_inner import CommentPollPatchOptionsInner as CommentPollPatchOptionsInner
+from client.models.comment_poll_put_input import CommentPollPutInput as CommentPollPutInput
+from client.models.comment_poll_update import CommentPollUpdate as CommentPollUpdate
 from client.models.comment_question_results_rendering_type import CommentQuestionResultsRenderingType as CommentQuestionResultsRenderingType
 from client.models.comment_questions_required import CommentQuestionsRequired as CommentQuestionsRequired
 from client.models.comment_text_update_request import CommentTextUpdateRequest as CommentTextUpdateRequest
 from client.models.comment_thread_deletion_mode import CommentThreadDeletionMode as CommentThreadDeletionMode
+from client.models.comment_translation_mode import CommentTranslationMode as CommentTranslationMode
+from client.models.comment_translation_public import CommentTranslationPublic as CommentTranslationPublic
+from client.models.comment_translations_request import CommentTranslationsRequest as CommentTranslationsRequest
+from client.models.comment_translations_response import CommentTranslationsResponse as CommentTranslationsResponse
 from client.models.comment_user_badge_info import CommentUserBadgeInfo as CommentUserBadgeInfo
 from client.models.comment_user_hash_tag_info import CommentUserHashTagInfo as CommentUserHashTagInfo
 from client.models.comment_user_mention_info import CommentUserMentionInfo as CommentUserMentionInfo
@@ -502,6 +598,8 @@ from client.models.comments_by_ids_params import CommentsByIdsParams as Comments
 from client.models.create_api_page_data import CreateAPIPageData as CreateAPIPageData
 from client.models.create_apisso_user_data import CreateAPISSOUserData as CreateAPISSOUserData
 from client.models.create_api_user_subscription_data import CreateAPIUserSubscriptionData as CreateAPIUserSubscriptionData
+from client.models.create_agent_tenant_body import CreateAgentTenantBody as CreateAgentTenantBody
+from client.models.create_agent_tenant_response import CreateAgentTenantResponse as CreateAgentTenantResponse
 from client.models.create_comment_params import CreateCommentParams as CreateCommentParams
 from client.models.create_email_template_body import CreateEmailTemplateBody as CreateEmailTemplateBody
 from client.models.create_email_template_response import CreateEmailTemplateResponse as CreateEmailTemplateResponse
@@ -512,7 +610,10 @@ from client.models.create_hash_tag_body import CreateHashTagBody as CreateHashTa
 from client.models.create_hash_tag_response import CreateHashTagResponse as CreateHashTagResponse
 from client.models.create_moderator_body import CreateModeratorBody as CreateModeratorBody
 from client.models.create_moderator_response import CreateModeratorResponse as CreateModeratorResponse
+from client.models.create_poll_vote_body import CreatePollVoteBody as CreatePollVoteBody
+from client.models.create_poll_vote_response import CreatePollVoteResponse as CreatePollVoteResponse
 from client.models.create_question_config_body import CreateQuestionConfigBody as CreateQuestionConfigBody
+from client.models.create_question_config_body_custom_options_inner import CreateQuestionConfigBodyCustomOptionsInner as CreateQuestionConfigBodyCustomOptionsInner
 from client.models.create_question_config_response import CreateQuestionConfigResponse as CreateQuestionConfigResponse
 from client.models.create_question_result_body import CreateQuestionResultBody as CreateQuestionResultBody
 from client.models.create_question_result_response import CreateQuestionResultResponse as CreateQuestionResultResponse
@@ -527,14 +628,16 @@ from client.models.create_ticket_body import CreateTicketBody as CreateTicketBod
 from client.models.create_ticket_response import CreateTicketResponse as CreateTicketResponse
 from client.models.create_user_badge_params import CreateUserBadgeParams as CreateUserBadgeParams
 from client.models.create_v1_page_react import CreateV1PageReact as CreateV1PageReact
+from client.models.create_webhook_params import CreateWebhookParams as CreateWebhookParams
+from client.models.create_webhook_response import CreateWebhookResponse as CreateWebhookResponse
 from client.models.custom_config_parameters import CustomConfigParameters as CustomConfigParameters
-from client.models.custom_email_template import CustomEmailTemplate as CustomEmailTemplate
 from client.models.delete_comment_action import DeleteCommentAction as DeleteCommentAction
 from client.models.delete_comment_result import DeleteCommentResult as DeleteCommentResult
 from client.models.delete_domain_config_response import DeleteDomainConfigResponse as DeleteDomainConfigResponse
 from client.models.delete_feed_post_public_response import DeleteFeedPostPublicResponse as DeleteFeedPostPublicResponse
 from client.models.delete_hash_tag_request_body import DeleteHashTagRequestBody as DeleteHashTagRequestBody
 from client.models.delete_page_api_response import DeletePageAPIResponse as DeletePageAPIResponse
+from client.models.delete_poll_vote_response import DeletePollVoteResponse as DeletePollVoteResponse
 from client.models.delete_sso_user_api_response import DeleteSSOUserAPIResponse as DeleteSSOUserAPIResponse
 from client.models.delete_subscription_api_response import DeleteSubscriptionAPIResponse as DeleteSubscriptionAPIResponse
 from client.models.deleted_comment_result_comment import DeletedCommentResultComment as DeletedCommentResultComment
@@ -542,20 +645,18 @@ from client.models.digest_email_frequency import DigestEmailFrequency as DigestE
 from client.models.email_template_definition import EmailTemplateDefinition as EmailTemplateDefinition
 from client.models.email_template_render_error_response import EmailTemplateRenderErrorResponse as EmailTemplateRenderErrorResponse
 from client.models.event_log_entry import EventLogEntry as EventLogEntry
-from client.models.f_comment import FComment as FComment
-from client.models.f_comment_meta import FCommentMeta as FCommentMeta
 from client.models.feed_post import FeedPost as FeedPost
 from client.models.feed_post_link import FeedPostLink as FeedPostLink
 from client.models.feed_post_media_item import FeedPostMediaItem as FeedPostMediaItem
 from client.models.feed_post_media_item_asset import FeedPostMediaItemAsset as FeedPostMediaItemAsset
 from client.models.feed_post_stats import FeedPostStats as FeedPostStats
 from client.models.feed_posts_stats_response import FeedPostsStatsResponse as FeedPostsStatsResponse
-from client.models.find_comments_by_range_item import FindCommentsByRangeItem as FindCommentsByRangeItem
-from client.models.find_comments_by_range_response import FindCommentsByRangeResponse as FindCommentsByRangeResponse
 from client.models.flag_comment_response import FlagCommentResponse as FlagCommentResponse
 from client.models.get_audit_logs_response import GetAuditLogsResponse as GetAuditLogsResponse
 from client.models.get_banned_users_count_response import GetBannedUsersCountResponse as GetBannedUsersCountResponse
 from client.models.get_banned_users_from_comment_response import GetBannedUsersFromCommentResponse as GetBannedUsersFromCommentResponse
+from client.models.get_batch_job_api_response import GetBatchJobAPIResponse as GetBatchJobAPIResponse
+from client.models.get_batch_jobs_api_response import GetBatchJobsAPIResponse as GetBatchJobsAPIResponse
 from client.models.get_cached_notification_count_response import GetCachedNotificationCountResponse as GetCachedNotificationCountResponse
 from client.models.get_comment_ban_status_response import GetCommentBanStatusResponse as GetCommentBanStatusResponse
 from client.models.get_comment_text_response import GetCommentTextResponse as GetCommentTextResponse
@@ -576,15 +677,22 @@ from client.models.get_feed_posts_response import GetFeedPostsResponse as GetFee
 from client.models.get_gifs_search_response import GetGifsSearchResponse as GetGifsSearchResponse
 from client.models.get_gifs_trending_response import GetGifsTrendingResponse as GetGifsTrendingResponse
 from client.models.get_hash_tags_response import GetHashTagsResponse as GetHashTagsResponse
+from client.models.get_me_response import GetMeResponse as GetMeResponse
 from client.models.get_moderator_response import GetModeratorResponse as GetModeratorResponse
 from client.models.get_moderators_response import GetModeratorsResponse as GetModeratorsResponse
 from client.models.get_my_notifications_response import GetMyNotificationsResponse as GetMyNotificationsResponse
 from client.models.get_notification_count_response import GetNotificationCountResponse as GetNotificationCountResponse
 from client.models.get_notifications_response import GetNotificationsResponse as GetNotificationsResponse
 from client.models.get_page_by_urlid_api_response import GetPageByURLIdAPIResponse as GetPageByURLIdAPIResponse
+from client.models.get_page_likes_api_response import GetPageLikesAPIResponse as GetPageLikesAPIResponse
+from client.models.get_page_reacts_api_response import GetPageReactsAPIResponse as GetPageReactsAPIResponse
 from client.models.get_pages_api_response import GetPagesAPIResponse as GetPagesAPIResponse
 from client.models.get_pending_webhook_event_count_response import GetPendingWebhookEventCountResponse as GetPendingWebhookEventCountResponse
 from client.models.get_pending_webhook_events_response import GetPendingWebhookEventsResponse as GetPendingWebhookEventsResponse
+from client.models.get_poll_response import GetPollResponse as GetPollResponse
+from client.models.get_poll_vote_response import GetPollVoteResponse as GetPollVoteResponse
+from client.models.get_poll_voter_names_success_response import GetPollVoterNamesSuccessResponse as GetPollVoterNamesSuccessResponse
+from client.models.get_poll_votes_response import GetPollVotesResponse as GetPollVotesResponse
 from client.models.get_public_feed_posts_response import GetPublicFeedPostsResponse as GetPublicFeedPostsResponse
 from client.models.get_public_pages_response import GetPublicPagesResponse as GetPublicPagesResponse
 from client.models.get_question_config_response import GetQuestionConfigResponse as GetQuestionConfigResponse
@@ -618,6 +726,8 @@ from client.models.get_v2_page_react_users_response import GetV2PageReactUsersRe
 from client.models.get_v2_page_reacts import GetV2PageReacts as GetV2PageReacts
 from client.models.get_votes_for_user_response import GetVotesForUserResponse as GetVotesForUserResponse
 from client.models.get_votes_response import GetVotesResponse as GetVotesResponse
+from client.models.get_webhook_sample_payloads_response import GetWebhookSamplePayloadsResponse as GetWebhookSamplePayloadsResponse
+from client.models.get_webhooks_response import GetWebhooksResponse as GetWebhooksResponse
 from client.models.gif_get_large_response import GifGetLargeResponse as GifGetLargeResponse
 from client.models.gif_rating import GifRating as GifRating
 from client.models.gif_search_internal_error import GifSearchInternalError as GifSearchInternalError
@@ -627,14 +737,15 @@ from client.models.header_account_notification import HeaderAccountNotification 
 from client.models.header_state import HeaderState as HeaderState
 from client.models.ignored_response import IgnoredResponse as IgnoredResponse
 from client.models.image_content_profanity_level import ImageContentProfanityLevel as ImageContentProfanityLevel
-from client.models.imported_agent_approval_notification_frequency import ImportedAgentApprovalNotificationFrequency as ImportedAgentApprovalNotificationFrequency
 from client.models.imported_site_type import ImportedSiteType as ImportedSiteType
 from client.models.live_event import LiveEvent as LiveEvent
 from client.models.live_event_extra_info import LiveEventExtraInfo as LiveEventExtraInfo
 from client.models.live_event_type import LiveEventType as LiveEventType
+from client.models.me_auth_type import MeAuthType as MeAuthType
 from client.models.media_asset import MediaAsset as MediaAsset
 from client.models.mention_auto_complete_mode import MentionAutoCompleteMode as MentionAutoCompleteMode
 from client.models.meta_item import MetaItem as MetaItem
+from client.models.migrate_api_pages_data import MigrateAPIPagesData as MigrateAPIPagesData
 from client.models.moderation_api_child_comments_response import ModerationAPIChildCommentsResponse as ModerationAPIChildCommentsResponse
 from client.models.moderation_api_comment import ModerationAPIComment as ModerationAPIComment
 from client.models.moderation_api_comment_log import ModerationAPICommentLog as ModerationAPICommentLog
@@ -652,12 +763,22 @@ from client.models.moderation_page_search_response import ModerationPageSearchRe
 from client.models.moderation_site_search_projected import ModerationSiteSearchProjected as ModerationSiteSearchProjected
 from client.models.moderation_site_search_response import ModerationSiteSearchResponse as ModerationSiteSearchResponse
 from client.models.moderation_suggest_response import ModerationSuggestResponse as ModerationSuggestResponse
+from client.models.moderation_tenant_badge import ModerationTenantBadge as ModerationTenantBadge
+from client.models.moderation_user_badge import ModerationUserBadge as ModerationUserBadge
 from client.models.moderation_user_search_projected import ModerationUserSearchProjected as ModerationUserSearchProjected
 from client.models.moderation_user_search_response import ModerationUserSearchResponse as ModerationUserSearchResponse
-from client.models.moderator import Moderator as Moderator
 from client.models.notification_and_count import NotificationAndCount as NotificationAndCount
 from client.models.notification_object_type import NotificationObjectType as NotificationObjectType
 from client.models.notification_type import NotificationType as NotificationType
+from client.models.o_auth_scope import OAuthScope as OAuthScope
+from client.models.page_custom_react_user import PageCustomReactUser as PageCustomReactUser
+from client.models.page_migration import PageMigration as PageMigration
+from client.models.page_migration_failure import PageMigrationFailure as PageMigrationFailure
+from client.models.page_migration_success import PageMigrationSuccess as PageMigrationSuccess
+from client.models.page_migration_type import PageMigrationType as PageMigrationType
+from client.models.page_migration_undo_counts import PageMigrationUndoCounts as PageMigrationUndoCounts
+from client.models.page_react_include_user_info import PageReactIncludeUserInfo as PageReactIncludeUserInfo
+from client.models.page_react_user import PageReactUser as PageReactUser
 from client.models.page_user_entry import PageUserEntry as PageUserEntry
 from client.models.page_users_info_response import PageUsersInfoResponse as PageUsersInfoResponse
 from client.models.page_users_offline_response import PageUsersOfflineResponse as PageUsersOfflineResponse
@@ -667,7 +788,10 @@ from client.models.patch_domain_config_params import PatchDomainConfigParams as 
 from client.models.patch_domain_config_response import PatchDomainConfigResponse as PatchDomainConfigResponse
 from client.models.patch_page_api_response import PatchPageAPIResponse as PatchPageAPIResponse
 from client.models.patch_sso_user_api_response import PatchSSOUserAPIResponse as PatchSSOUserAPIResponse
-from client.models.pending_comment_to_sync_outbound import PendingCommentToSyncOutbound as PendingCommentToSyncOutbound
+from client.models.poll_creation_mode import PollCreationMode as PollCreationMode
+from client.models.poll_privacy import PollPrivacy as PollPrivacy
+from client.models.poll_voter_entry import PollVoterEntry as PollVoterEntry
+from client.models.poll_voting_mode import PollVotingMode as PollVotingMode
 from client.models.post_remove_comment_api_response import PostRemoveCommentApiResponse as PostRemoveCommentApiResponse
 from client.models.pre_ban_summary import PreBanSummary as PreBanSummary
 from client.models.pub_sub_comment import PubSubComment as PubSubComment
@@ -679,31 +803,33 @@ from client.models.public_api_set_comment_text_response import PublicAPISetComme
 from client.models.public_block_from_comment_params import PublicBlockFromCommentParams as PublicBlockFromCommentParams
 from client.models.public_comment import PublicComment as PublicComment
 from client.models.public_comment_base import PublicCommentBase as PublicCommentBase
+from client.models.public_comment_with_page import PublicCommentWithPage as PublicCommentWithPage
 from client.models.public_feed_posts_response import PublicFeedPostsResponse as PublicFeedPostsResponse
 from client.models.public_page import PublicPage as PublicPage
+from client.models.public_poll_vote import PublicPollVote as PublicPollVote
 from client.models.public_vote import PublicVote as PublicVote
+from client.models.public_webhook import PublicWebhook as PublicWebhook
 from client.models.put_domain_config_response import PutDomainConfigResponse as PutDomainConfigResponse
 from client.models.put_sso_user_api_response import PutSSOUserAPIResponse as PutSSOUserAPIResponse
 from client.models.query_predicate import QueryPredicate as QueryPredicate
 from client.models.query_predicate_value import QueryPredicateValue as QueryPredicateValue
-from client.models.question_config import QuestionConfig as QuestionConfig
-from client.models.question_config_custom_options_inner import QuestionConfigCustomOptionsInner as QuestionConfigCustomOptionsInner
+from client.models.question_condition import QuestionCondition as QuestionCondition
+from client.models.question_condition_operator import QuestionConditionOperator as QuestionConditionOperator
 from client.models.question_datum import QuestionDatum as QuestionDatum
 from client.models.question_rendering_type import QuestionRenderingType as QuestionRenderingType
-from client.models.question_result import QuestionResult as QuestionResult
 from client.models.question_result_aggregation_overall import QuestionResultAggregationOverall as QuestionResultAggregationOverall
 from client.models.question_sub_question_visibility import QuestionSubQuestionVisibility as QuestionSubQuestionVisibility
 from client.models.question_when_save import QuestionWhenSave as QuestionWhenSave
+from client.models.queue_page_migration_job_api_response import QueuePageMigrationJobAPIResponse as QueuePageMigrationJobAPIResponse
 from client.models.react_body_params import ReactBodyParams as ReactBodyParams
 from client.models.react_feed_post_response import ReactFeedPostResponse as ReactFeedPostResponse
 from client.models.record_string_before_string_or_null_after_string_or_null_value import RecordStringBeforeStringOrNullAfterStringOrNullValue as RecordStringBeforeStringOrNullAfterStringOrNullValue
+from client.models.record_string_string_or_number_or_number_array_value import RecordStringStringOrNumberOrNumberArrayValue as RecordStringStringOrNumberOrNumberArrayValue
 from client.models.remove_comment_action_response import RemoveCommentActionResponse as RemoveCommentActionResponse
 from client.models.remove_user_badge_response import RemoveUserBadgeResponse as RemoveUserBadgeResponse
 from client.models.render_email_template_body import RenderEmailTemplateBody as RenderEmailTemplateBody
 from client.models.render_email_template_response import RenderEmailTemplateResponse as RenderEmailTemplateResponse
 from client.models.renderable_user_notification import RenderableUserNotification as RenderableUserNotification
-from client.models.repeat_comment_check_ignored_reason import RepeatCommentCheckIgnoredReason as RepeatCommentCheckIgnoredReason
-from client.models.repeat_comment_handling_action import RepeatCommentHandlingAction as RepeatCommentHandlingAction
 from client.models.replace_tenant_package_body import ReplaceTenantPackageBody as ReplaceTenantPackageBody
 from client.models.replace_tenant_user_body import ReplaceTenantUserBody as ReplaceTenantUserBody
 from client.models.reset_user_notifications_response import ResetUserNotificationsResponse as ResetUserNotificationsResponse
@@ -712,6 +838,10 @@ from client.models.sso_security_level import SSOSecurityLevel as SSOSecurityLeve
 from client.models.save_comment_response_optimized import SaveCommentResponseOptimized as SaveCommentResponseOptimized
 from client.models.save_comments_bulk_response import SaveCommentsBulkResponse as SaveCommentsBulkResponse
 from client.models.save_comments_response_with_presence import SaveCommentsResponseWithPresence as SaveCommentsResponseWithPresence
+from client.models.save_custom_email_template_data import SaveCustomEmailTemplateData as SaveCustomEmailTemplateData
+from client.models.save_custom_email_template_params import SaveCustomEmailTemplateParams as SaveCustomEmailTemplateParams
+from client.models.save_custom_email_template_response import SaveCustomEmailTemplateResponse as SaveCustomEmailTemplateResponse
+from client.models.save_poll_response import SavePollResponse as SavePollResponse
 from client.models.search_users_response import SearchUsersResponse as SearchUsersResponse
 from client.models.search_users_result import SearchUsersResult as SearchUsersResult
 from client.models.search_users_sectioned_response import SearchUsersSectionedResponse as SearchUsersSectionedResponse
@@ -723,10 +853,8 @@ from client.models.set_user_trust_factor_response import SetUserTrustFactorRespo
 from client.models.size_preset import SizePreset as SizePreset
 from client.models.sort_directions import SortDirections as SortDirections
 from client.models.spam_rule import SpamRule as SpamRule
+from client.models.sub_question_condition import SubQuestionCondition as SubQuestionCondition
 from client.models.tos_config import TOSConfig as TOSConfig
-from client.models.tenant_badge import TenantBadge as TenantBadge
-from client.models.tenant_hash_tag import TenantHashTag as TenantHashTag
-from client.models.tenant_package import TenantPackage as TenantPackage
 from client.models.un_block_from_comment_params import UnBlockFromCommentParams as UnBlockFromCommentParams
 from client.models.unblock_success import UnblockSuccess as UnblockSuccess
 from client.models.updatable_comment_params import UpdatableCommentParams as UpdatableCommentParams
@@ -751,11 +879,7 @@ from client.models.update_user_notification_comment_subscription_status_response
 from client.models.update_user_notification_page_subscription_status_response import UpdateUserNotificationPageSubscriptionStatusResponse as UpdateUserNotificationPageSubscriptionStatusResponse
 from client.models.update_user_notification_status_response import UpdateUserNotificationStatusResponse as UpdateUserNotificationStatusResponse
 from client.models.upload_image_response import UploadImageResponse as UploadImageResponse
-from client.models.user import User as User
-from client.models.user_badge import UserBadge as UserBadge
-from client.models.user_badge_progress import UserBadgeProgress as UserBadgeProgress
 from client.models.user_notification import UserNotification as UserNotification
-from client.models.user_notification_count import UserNotificationCount as UserNotificationCount
 from client.models.user_notification_write_response import UserNotificationWriteResponse as UserNotificationWriteResponse
 from client.models.user_presence_data import UserPresenceData as UserPresenceData
 from client.models.user_reacts_response import UserReactsResponse as UserReactsResponse
@@ -766,7 +890,13 @@ from client.models.user_session_info import UserSessionInfo as UserSessionInfo
 from client.models.users_list_location import UsersListLocation as UsersListLocation
 from client.models.vote_body_params import VoteBodyParams as VoteBodyParams
 from client.models.vote_delete_response import VoteDeleteResponse as VoteDeleteResponse
+from client.models.vote_poll_body import VotePollBody as VotePollBody
+from client.models.vote_poll_response import VotePollResponse as VotePollResponse
 from client.models.vote_response import VoteResponse as VoteResponse
 from client.models.vote_response_user import VoteResponseUser as VoteResponseUser
 from client.models.vote_style import VoteStyle as VoteStyle
+from client.models.webhook_comment import WebhookComment as WebhookComment
+from client.models.webhook_event_name import WebhookEventName as WebhookEventName
+from client.models.webhook_http_method import WebhookHTTPMethod as WebhookHTTPMethod
+from client.models.webhook_source import WebhookSource as WebhookSource
 

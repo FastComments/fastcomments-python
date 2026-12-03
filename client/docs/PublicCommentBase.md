@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **is_spam** | **bool** |  | [optional] 
 **anon_user_id** | **str** |  | [optional] 
 **feedback_ids** | **List[str]** |  | [optional] 
+**poll** | [**CommentPoll**](CommentPoll.md) |  | [optional] 
 **requires_verification** | **bool** |  | [optional] 
 **edit_key** | **str** |  | [optional] 
 **approved** | **bool** |  | [optional] 

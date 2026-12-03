@@ -87,8 +87,7 @@ class UserSessionInfo(BaseModel):
         _items = []
         if self.badges:
             for _item_badges in self.badges:
-                if _item_badges:
-                    _items.append(_item_badges.to_dict())
+                _items.append(_item_badges.to_dict() if _item_badges is not None else None)
             _dict['badges'] = _items
         # set to None if avatar_src (nullable) is None
         # and model_fields_set contains the field

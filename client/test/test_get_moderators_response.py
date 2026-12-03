@@ -37,8 +37,8 @@ class TestGetModeratorsResponse(unittest.TestCase):
             return GetModeratorsResponse(
                 status = 'success',
                 moderators = [
-                    client.models.moderator.Moderator(
-                        _id = '', 
+                    client.models.api_moderator.APIModerator(
+                        id = '', 
                         tenant_id = '', 
                         name = '', 
                         user_id = '', 
@@ -47,26 +47,21 @@ class TestGetModeratorsResponse(unittest.TestCase):
                         mark_reviewed_count = 1.337, 
                         deleted_count = 1.337, 
                         marked_spam_count = 1.337, 
-                        marked_not_spam_count = 1.337, 
                         approved_count = 1.337, 
-                        un_approved_count = 1.337, 
                         edited_count = 1.337, 
                         banned_count = 1.337, 
-                        un_flagged_count = 1.337, 
-                        verification_id = '', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         moderation_group_ids = [
                             ''
-                            ], 
-                        is_email_suppressed = True, )
+                            ], )
                     ]
             )
         else:
             return GetModeratorsResponse(
                 status = 'success',
                 moderators = [
-                    client.models.moderator.Moderator(
-                        _id = '', 
+                    client.models.api_moderator.APIModerator(
+                        id = '', 
                         tenant_id = '', 
                         name = '', 
                         user_id = '', 
@@ -75,18 +70,13 @@ class TestGetModeratorsResponse(unittest.TestCase):
                         mark_reviewed_count = 1.337, 
                         deleted_count = 1.337, 
                         marked_spam_count = 1.337, 
-                        marked_not_spam_count = 1.337, 
                         approved_count = 1.337, 
-                        un_approved_count = 1.337, 
                         edited_count = 1.337, 
                         banned_count = 1.337, 
-                        un_flagged_count = 1.337, 
-                        verification_id = '', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         moderation_group_ids = [
                             ''
-                            ], 
-                        is_email_suppressed = True, )
+                            ], )
                     ],
         )
         """

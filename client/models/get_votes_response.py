@@ -78,22 +78,19 @@ class GetVotesResponse(BaseModel):
         _items = []
         if self.applied_authorized_votes:
             for _item_applied_authorized_votes in self.applied_authorized_votes:
-                if _item_applied_authorized_votes:
-                    _items.append(_item_applied_authorized_votes.to_dict())
+                _items.append(_item_applied_authorized_votes.to_dict() if _item_applied_authorized_votes is not None else None)
             _dict['appliedAuthorizedVotes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in applied_anonymous_votes (list)
         _items = []
         if self.applied_anonymous_votes:
             for _item_applied_anonymous_votes in self.applied_anonymous_votes:
-                if _item_applied_anonymous_votes:
-                    _items.append(_item_applied_anonymous_votes.to_dict())
+                _items.append(_item_applied_anonymous_votes.to_dict() if _item_applied_anonymous_votes is not None else None)
             _dict['appliedAnonymousVotes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pending_votes (list)
         _items = []
         if self.pending_votes:
             for _item_pending_votes in self.pending_votes:
-                if _item_pending_votes:
-                    _items.append(_item_pending_votes.to_dict())
+                _items.append(_item_pending_votes.to_dict() if _item_pending_votes is not None else None)
             _dict['pendingVotes'] = _items
         return _dict
 

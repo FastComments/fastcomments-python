@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**pending_webhook_events** | [**List[PendingCommentToSyncOutbound]**](PendingCommentToSyncOutbound.md) |  | 
+**pending_webhook_events** | [**List[APIPendingWebhookEvent]**](APIPendingWebhookEvent.md) |  | 
 
 ## Example
 

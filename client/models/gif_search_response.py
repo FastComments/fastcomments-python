@@ -76,10 +76,9 @@ class GifSearchResponse(BaseModel):
         _items = []
         if self.images:
             for _item_images in self.images:
-                if _item_images:
-                    _items.append(
-                         [_inner_item.to_dict() for _inner_item in _item_images if _inner_item is not None]
-                    )
+                _items.append(
+                     [_inner_item.to_dict() if _inner_item is not None else None for _inner_item in _item_images] if _item_images is not None else None
+                )
             _dict['images'] = _items
         return _dict
 
@@ -94,7 +93,7 @@ class GifSearchResponse(BaseModel):
 
         _obj = cls.model_validate({
             "images": [
-                    [GifSearchResponseImagesInnerInner.from_dict(_inner_item) for _inner_item in _item]
+                    [GifSearchResponseImagesInnerInner.from_dict(_inner_item) for _inner_item in _item] if _item is not None else None
                     for _item in obj["images"]
                 ] if obj.get("images") is not None else None,
             "status": obj.get("status")

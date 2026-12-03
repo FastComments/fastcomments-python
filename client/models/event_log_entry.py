@@ -19,7 +19,7 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,7 +34,8 @@ class EventLogEntry(BaseModel):
     url_id: StrictStr = Field(alias="urlId")
     broadcast_id: StrictStr = Field(alias="broadcastId")
     data: StrictStr
-    __properties: ClassVar[List[str]] = ["_id", "createdAt", "tenantId", "urlId", "broadcastId", "data"]
+    domain: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["_id", "createdAt", "tenantId", "urlId", "broadcastId", "data", "domain"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +76,11 @@ class EventLogEntry(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if domain (nullable) is None
+        # and model_fields_set contains the field
+        if self.domain is None and "domain" in self.model_fields_set:
+            _dict['domain'] = None
+
         return _dict
 
     @classmethod
@@ -92,7 +98,8 @@ class EventLogEntry(BaseModel):
             "tenantId": obj.get("tenantId"),
             "urlId": obj.get("urlId"),
             "broadcastId": obj.get("broadcastId"),
-            "data": obj.get("data")
+            "data": obj.get("data"),
+            "domain": obj.get("domain")
         })
         return _obj
 

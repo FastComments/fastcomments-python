@@ -76,8 +76,7 @@ class GetTicketsResponse(BaseModel):
         _items = []
         if self.tickets:
             for _item_tickets in self.tickets:
-                if _item_tickets:
-                    _items.append(_item_tickets.to_dict())
+                _items.append(_item_tickets.to_dict() if _item_tickets is not None else None)
             _dict['tickets'] = _items
         return _dict
 

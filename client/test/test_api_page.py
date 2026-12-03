@@ -52,7 +52,6 @@ class TestAPIPage(unittest.TestCase):
                 root_comment_count = 56,
                 comment_count = 56,
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                title = '',
                 url_id = '',
                 id = '',
         )

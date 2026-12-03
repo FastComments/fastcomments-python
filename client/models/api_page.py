@@ -33,7 +33,7 @@ class APIPage(BaseModel):
     root_comment_count: StrictInt = Field(alias="rootCommentCount")
     comment_count: StrictInt = Field(alias="commentCount")
     created_at: datetime = Field(alias="createdAt")
-    title: StrictStr
+    title: Optional[StrictStr] = None
     url: Optional[StrictStr] = None
     url_id: StrictStr = Field(alias="urlId")
     id: StrictStr
@@ -78,6 +78,11 @@ class APIPage(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if title (nullable) is None
+        # and model_fields_set contains the field
+        if self.title is None and "title" in self.model_fields_set:
+            _dict['title'] = None
+
         return _dict
 
     @classmethod

@@ -36,8 +36,8 @@ class TestCreateEmailTemplateResponse(unittest.TestCase):
         if include_optional:
             return CreateEmailTemplateResponse(
                 status = 'success',
-                email_template = client.models.custom_email_template.CustomEmailTemplate(
-                    _id = '', 
+                email_template = client.models.api_custom_email_template.APICustomEmailTemplate(
+                    id = '', 
                     tenant_id = '', 
                     email_template_id = '', 
                     display_name = '', 
@@ -46,18 +46,15 @@ class TestCreateEmailTemplateResponse(unittest.TestCase):
                     updated_by_user_id = '', 
                     domain = '', 
                     ejs = '', 
-                    translation_overrides_by_locale = {
-                        'key' : {
-                            'key' : ''
-                            }
-                        }, 
-                    test_data = null, )
+                    translation_overrides_by_locale = null, 
+                    test_data = null, 
+                    verified_redirect_url = '', )
             )
         else:
             return CreateEmailTemplateResponse(
                 status = 'success',
-                email_template = client.models.custom_email_template.CustomEmailTemplate(
-                    _id = '', 
+                email_template = client.models.api_custom_email_template.APICustomEmailTemplate(
+                    id = '', 
                     tenant_id = '', 
                     email_template_id = '', 
                     display_name = '', 
@@ -66,12 +63,9 @@ class TestCreateEmailTemplateResponse(unittest.TestCase):
                     updated_by_user_id = '', 
                     domain = '', 
                     ejs = '', 
-                    translation_overrides_by_locale = {
-                        'key' : {
-                            'key' : ''
-                            }
-                        }, 
-                    test_data = null, ),
+                    translation_overrides_by_locale = null, 
+                    test_data = null, 
+                    verified_redirect_url = '', ),
         )
         """
 

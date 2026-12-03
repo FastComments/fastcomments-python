@@ -20,6 +20,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from client.models.comment_poll import CommentPoll
 from client.models.comment_user_badge_info import CommentUserBadgeInfo
 from typing import Optional, Set
 from typing_extensions import Self
@@ -55,10 +56,11 @@ class PublicCommentBase(BaseModel):
     is_spam: Optional[StrictBool] = Field(default=None, alias="isSpam")
     anon_user_id: Optional[StrictStr] = Field(default=None, alias="anonUserId")
     feedback_ids: Optional[List[StrictStr]] = Field(default=None, alias="feedbackIds")
+    poll: Optional[CommentPoll] = None
     requires_verification: Optional[StrictBool] = Field(default=None, alias="requiresVerification")
     edit_key: Optional[StrictStr] = Field(default=None, alias="editKey")
     approved: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["_id", "userId", "commenterName", "commenterLink", "commentHTML", "parentId", "date", "votes", "votesUp", "votesDown", "verified", "avatarSrc", "hasImages", "isByAdmin", "isByModerator", "isPinned", "isLocked", "displayLabel", "rating", "badges", "viewCount", "isDeleted", "isDeletedUser", "isSpam", "anonUserId", "feedbackIds", "requiresVerification", "editKey", "approved"]
+    __properties: ClassVar[List[str]] = ["_id", "userId", "commenterName", "commenterLink", "commentHTML", "parentId", "date", "votes", "votesUp", "votesDown", "verified", "avatarSrc", "hasImages", "isByAdmin", "isByModerator", "isPinned", "isLocked", "displayLabel", "rating", "badges", "viewCount", "isDeleted", "isDeletedUser", "isSpam", "anonUserId", "feedbackIds", "poll", "requiresVerification", "editKey", "approved"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,9 +105,11 @@ class PublicCommentBase(BaseModel):
         _items = []
         if self.badges:
             for _item_badges in self.badges:
-                if _item_badges:
-                    _items.append(_item_badges.to_dict())
+                _items.append(_item_badges.to_dict() if _item_badges is not None else None)
             _dict['badges'] = _items
+        # override the default output from pydantic by calling `to_dict()` of poll
+        if self.poll:
+            _dict['poll'] = self.poll.to_dict()
         # set to None if user_id (nullable) is None
         # and model_fields_set contains the field
         if self.user_id is None and "user_id" in self.model_fields_set:
@@ -181,6 +185,11 @@ class PublicCommentBase(BaseModel):
         if self.anon_user_id is None and "anon_user_id" in self.model_fields_set:
             _dict['anonUserId'] = None
 
+        # set to None if poll (nullable) is None
+        # and model_fields_set contains the field
+        if self.poll is None and "poll" in self.model_fields_set:
+            _dict['poll'] = None
+
         return _dict
 
     @classmethod
@@ -219,6 +228,7 @@ class PublicCommentBase(BaseModel):
             "isSpam": obj.get("isSpam"),
             "anonUserId": obj.get("anonUserId"),
             "feedbackIds": obj.get("feedbackIds"),
+            "poll": CommentPoll.from_dict(obj["poll"]) if obj.get("poll") is not None else None,
             "requiresVerification": obj.get("requiresVerification"),
             "editKey": obj.get("editKey"),
             "approved": obj.get("approved")

@@ -76,8 +76,7 @@ class ModerationPageSearchResponse(BaseModel):
         _items = []
         if self.pages:
             for _item_pages in self.pages:
-                if _item_pages:
-                    _items.append(_item_pages.to_dict())
+                _items.append(_item_pages.to_dict() if _item_pages is not None else None)
             _dict['pages'] = _items
         return _dict
 

@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
 from client.models.api_status import APIStatus
-from client.models.user_notification import UserNotification
+from client.models.api_user_notification import APIUserNotification
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetNotificationsResponse(BaseModel):
     GetNotificationsResponse
     """ # noqa: E501
     status: APIStatus
-    notifications: List[UserNotification]
+    notifications: List[APIUserNotification]
     __properties: ClassVar[List[str]] = ["status", "notifications"]
 
     model_config = ConfigDict(
@@ -76,8 +76,7 @@ class GetNotificationsResponse(BaseModel):
         _items = []
         if self.notifications:
             for _item_notifications in self.notifications:
-                if _item_notifications:
-                    _items.append(_item_notifications.to_dict())
+                _items.append(_item_notifications.to_dict() if _item_notifications is not None else None)
             _dict['notifications'] = _items
         return _dict
 
@@ -92,7 +91,7 @@ class GetNotificationsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "notifications": [UserNotification.from_dict(_item) for _item in obj["notifications"]] if obj.get("notifications") is not None else None
+            "notifications": [APIUserNotification.from_dict(_item) for _item in obj["notifications"]] if obj.get("notifications") is not None else None
         })
         return _obj
 

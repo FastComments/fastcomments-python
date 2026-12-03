@@ -80,15 +80,13 @@ class QuestionResultAggregationOverall(BaseModel):
         _field_dict = {}
         if self.data_by_date_bucket:
             for _key_data_by_date_bucket in self.data_by_date_bucket:
-                if self.data_by_date_bucket[_key_data_by_date_bucket]:
-                    _field_dict[_key_data_by_date_bucket] = self.data_by_date_bucket[_key_data_by_date_bucket].to_dict()
+                _field_dict[_key_data_by_date_bucket] = self.data_by_date_bucket[_key_data_by_date_bucket].to_dict() if self.data_by_date_bucket[_key_data_by_date_bucket] is not None else None
             _dict['dataByDateBucket'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of each value in data_by_url_id (dict)
         _field_dict = {}
         if self.data_by_url_id:
             for _key_data_by_url_id in self.data_by_url_id:
-                if self.data_by_url_id[_key_data_by_url_id]:
-                    _field_dict[_key_data_by_url_id] = self.data_by_url_id[_key_data_by_url_id].to_dict()
+                _field_dict[_key_data_by_url_id] = self.data_by_url_id[_key_data_by_url_id].to_dict() if self.data_by_url_id[_key_data_by_url_id] is not None else None
             _dict['dataByUrlId'] = _field_dict
         return _dict
 

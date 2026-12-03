@@ -62,7 +62,6 @@ class TestCreateTenantBody(unittest.TestCase):
                 payment_frequency = 1.337,
                 billing_info_valid = True,
                 billing_handled_externally = True,
-                created_by = '',
                 is_setup = True,
                 billing_info = client.models.billing_info.BillingInfo(
                     name = '', 
@@ -72,7 +71,8 @@ class TestCreateTenantBody(unittest.TestCase):
                     zip = '', 
                     country = '', 
                     currency = '', 
-                    email = '', ),
+                    email = '', 
+                    vat_id = '', ),
                 stripe_customer_id = '',
                 stripe_subscription_id = '',
                 stripe_plan_id = '',

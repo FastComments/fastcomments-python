@@ -78,8 +78,7 @@ class APIBanUserChangeLog(BaseModel):
         _items = []
         if self.deleted_banned_users:
             for _item_deleted_banned_users in self.deleted_banned_users:
-                if _item_deleted_banned_users:
-                    _items.append(_item_deleted_banned_users.to_dict())
+                _items.append(_item_deleted_banned_users.to_dict() if _item_deleted_banned_users is not None else None)
             _dict['deletedBannedUsers'] = _items
         # override the default output from pydantic by calling `to_dict()` of changed_values_before
         if self.changed_values_before:

@@ -76,8 +76,7 @@ class FeedPostMediaItem(BaseModel):
         _items = []
         if self.sizes:
             for _item_sizes in self.sizes:
-                if _item_sizes:
-                    _items.append(_item_sizes.to_dict())
+                _items.append(_item_sizes.to_dict() if _item_sizes is not None else None)
             _dict['sizes'] = _items
         return _dict
 

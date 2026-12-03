@@ -80,15 +80,13 @@ class AggregationRequest(BaseModel):
         _items = []
         if self.query:
             for _item_query in self.query:
-                if _item_query:
-                    _items.append(_item_query.to_dict())
+                _items.append(_item_query.to_dict() if _item_query is not None else None)
             _dict['query'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in operations (list)
         _items = []
         if self.operations:
             for _item_operations in self.operations:
-                if _item_operations:
-                    _items.append(_item_operations.to_dict())
+                _items.append(_item_operations.to_dict() if _item_operations is not None else None)
             _dict['operations'] = _items
         # override the default output from pydantic by calling `to_dict()` of sort
         if self.sort:

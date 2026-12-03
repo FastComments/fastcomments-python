@@ -65,7 +65,7 @@ class TestCreateCommentParams(unittest.TestCase):
                 is_from_my_account_page = True,
                 url = '',
                 url_id = '',
-                meta = None,
+                meta = { },
                 moderation_group_ids = [
                     ''
                     ],
@@ -78,6 +78,14 @@ class TestCreateCommentParams(unittest.TestCase):
                 question_values = {
                     'key' : null
                     },
+                poll = client.models.comment_poll_input.CommentPollInput(
+                    question = '', 
+                    options = [
+                        ''
+                        ], 
+                    closes_at = '', 
+                    privacy = 56, 
+                    require_vote_to_see_results = True, ),
                 tos = True,
                 bot_id = '',
                 approved = True,

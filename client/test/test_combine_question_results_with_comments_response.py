@@ -36,56 +36,26 @@ class TestCombineQuestionResultsWithCommentsResponse(unittest.TestCase):
         if include_optional:
             return CombineQuestionResultsWithCommentsResponse(
                 status = 'success',
-                data = client.models.find_comments_by_range_response.FindCommentsByRangeResponse(
+                data = client.models.api_question_results_with_comments.APIQuestionResultsWithComments(
                     results = [
-                        client.models.find_comments_by_range_item.FindCommentsByRangeItem(
+                        client.models.api_question_result_with_comment.APIQuestionResultWithComment(
                             comment = null, 
-                            result = client.models.question_result.QuestionResult(
-                                _id = '', 
-                                tenant_id = '', 
-                                url_id = '', 
-                                anon_user_id = '', 
-                                user_id = '', 
-                                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                                value = 56, 
-                                comment_id = '', 
-                                question_id = '', 
-                                meta = [
-                                    client.models.meta_item.MetaItem(
-                                        name = '', 
-                                        values = [
-                                            ''
-                                            ], )
-                                    ], 
-                                ip_hash = '', ), )
+                            result = client.models.api_question_result_value.APIQuestionResultValue(
+                                id = '', 
+                                value = 56, ), )
                         ], 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
             )
         else:
             return CombineQuestionResultsWithCommentsResponse(
                 status = 'success',
-                data = client.models.find_comments_by_range_response.FindCommentsByRangeResponse(
+                data = client.models.api_question_results_with_comments.APIQuestionResultsWithComments(
                     results = [
-                        client.models.find_comments_by_range_item.FindCommentsByRangeItem(
+                        client.models.api_question_result_with_comment.APIQuestionResultWithComment(
                             comment = null, 
-                            result = client.models.question_result.QuestionResult(
-                                _id = '', 
-                                tenant_id = '', 
-                                url_id = '', 
-                                anon_user_id = '', 
-                                user_id = '', 
-                                created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                                value = 56, 
-                                comment_id = '', 
-                                question_id = '', 
-                                meta = [
-                                    client.models.meta_item.MetaItem(
-                                        name = '', 
-                                        values = [
-                                            ''
-                                            ], )
-                                    ], 
-                                ip_hash = '', ), )
+                            result = client.models.api_question_result_value.APIQuestionResultValue(
+                                id = '', 
+                                value = 56, ), )
                         ], 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
         )

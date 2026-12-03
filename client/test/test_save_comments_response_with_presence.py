@@ -66,7 +66,7 @@ class TestSaveCommentsResponseWithPresence(unittest.TestCase):
                     username = '', 
                     website_url = '', ),
                 module_data = {
-                    'key' : None
+                    'key' : { }
                     },
                 user_id_ws = ''
             )

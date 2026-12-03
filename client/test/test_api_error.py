@@ -51,10 +51,16 @@ class TestAPIError(unittest.TestCase):
                     allowed_languages = [
                         ''
                         ], 
+                    allow_simple_sso_admins = True, 
+                    auto_generate_username = True, 
+                    auto_verify_simple_sso_comments = True, 
                     collapse_replies = True, 
                     comment_count_format = '', 
                     comment_html_rendering_mode = 0, 
+                    comments_require_approval = True, 
                     comment_thread_delete_mode = null, 
+                    poll_creation = null, 
+                    poll_voting = null, 
                     commenter_name_format = null, 
                     count_above_toggle = 56, 
                     custom_css = '', 
@@ -149,7 +155,8 @@ class TestAPIError(unittest.TestCase):
                         text_by_locale = {
                             'key' : ''
                             }, 
-                        last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ), )
+                        last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ), 
+                    comment_translation = null, )
             )
         else:
             return APIError(

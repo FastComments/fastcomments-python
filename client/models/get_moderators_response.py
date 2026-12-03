@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
+from client.models.api_moderator import APIModerator
 from client.models.api_status import APIStatus
-from client.models.moderator import Moderator
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetModeratorsResponse(BaseModel):
     GetModeratorsResponse
     """ # noqa: E501
     status: APIStatus
-    moderators: List[Moderator]
+    moderators: List[APIModerator]
     __properties: ClassVar[List[str]] = ["status", "moderators"]
 
     model_config = ConfigDict(
@@ -76,8 +76,7 @@ class GetModeratorsResponse(BaseModel):
         _items = []
         if self.moderators:
             for _item_moderators in self.moderators:
-                if _item_moderators:
-                    _items.append(_item_moderators.to_dict())
+                _items.append(_item_moderators.to_dict() if _item_moderators is not None else None)
             _dict['moderators'] = _items
         return _dict
 
@@ -92,7 +91,7 @@ class GetModeratorsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "moderators": [Moderator.from_dict(_item) for _item in obj["moderators"]] if obj.get("moderators") is not None else None
+            "moderators": [APIModerator.from_dict(_item) for _item in obj["moderators"]] if obj.get("moderators") is not None else None
         })
         return _obj
 

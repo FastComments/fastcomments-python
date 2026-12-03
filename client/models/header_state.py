@@ -81,15 +81,13 @@ class HeaderState(BaseModel):
         _items = []
         if self.notification_counts:
             for _item_notification_counts in self.notification_counts:
-                if _item_notification_counts:
-                    _items.append(_item_notification_counts.to_dict())
+                _items.append(_item_notification_counts.to_dict() if _item_notification_counts is not None else None)
             _dict['notificationCounts'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in account_notifications (list)
         _items = []
         if self.account_notifications:
             for _item_account_notifications in self.account_notifications:
-                if _item_account_notifications:
-                    _items.append(_item_account_notifications.to_dict())
+                _items.append(_item_account_notifications.to_dict() if _item_account_notifications is not None else None)
             _dict['accountNotifications'] = _items
         return _dict
 

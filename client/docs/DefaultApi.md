@@ -15,9 +15,11 @@ Method | HTTP request | Description
 [**bulk_aggregate_question_results**](DefaultApi.md#bulk_aggregate_question_results) | **POST** /api/v1/question-results-aggregation/bulk | 
 [**change_ticket_state**](DefaultApi.md#change_ticket_state) | **PATCH** /api/v1/tickets/{id}/state | 
 [**combine_comments_with_question_results**](DefaultApi.md#combine_comments_with_question_results) | **GET** /api/v1/question-results-aggregation/combine/comments | 
+[**create_agent_tenant**](DefaultApi.md#create_agent_tenant) | **POST** /api/v1/agent-tenants | 
 [**create_email_template**](DefaultApi.md#create_email_template) | **POST** /api/v1/email-templates | 
 [**create_feed_post**](DefaultApi.md#create_feed_post) | **POST** /api/v1/feed-posts | 
 [**create_moderator**](DefaultApi.md#create_moderator) | **POST** /api/v1/moderators | 
+[**create_poll_vote**](DefaultApi.md#create_poll_vote) | **POST** /api/v1/poll-votes | 
 [**create_question_config**](DefaultApi.md#create_question_config) | **POST** /api/v1/question-configs | 
 [**create_question_result**](DefaultApi.md#create_question_result) | **POST** /api/v1/question-results | 
 [**create_subscription**](DefaultApi.md#create_subscription) | **POST** /api/v1/subscriptions | 
@@ -27,6 +29,7 @@ Method | HTTP request | Description
 [**create_ticket**](DefaultApi.md#create_ticket) | **POST** /api/v1/tickets | 
 [**create_user_badge**](DefaultApi.md#create_user_badge) | **POST** /api/v1/user-badges | 
 [**create_vote**](DefaultApi.md#create_vote) | **POST** /api/v1/votes | 
+[**create_webhook**](DefaultApi.md#create_webhook) | **POST** /api/v1/webhooks | 
 [**delete_comment**](DefaultApi.md#delete_comment) | **DELETE** /api/v1/comments/{id} | 
 [**delete_domain_config**](DefaultApi.md#delete_domain_config) | **DELETE** /api/v1/domain-configs/{domain} | 
 [**delete_email_template**](DefaultApi.md#delete_email_template) | **DELETE** /api/v1/email-templates/{id} | 
@@ -36,6 +39,8 @@ Method | HTTP request | Description
 [**delete_notification_count**](DefaultApi.md#delete_notification_count) | **DELETE** /api/v1/notification-count/{id} | 
 [**delete_page**](DefaultApi.md#delete_page) | **DELETE** /api/v1/pages/{id} | 
 [**delete_pending_webhook_event**](DefaultApi.md#delete_pending_webhook_event) | **DELETE** /api/v1/pending-webhook-events/{id} | 
+[**delete_poll**](DefaultApi.md#delete_poll) | **DELETE** /api/v1/polls/{commentId} | 
+[**delete_poll_vote**](DefaultApi.md#delete_poll_vote) | **DELETE** /api/v1/poll-votes/{id} | 
 [**delete_question_config**](DefaultApi.md#delete_question_config) | **DELETE** /api/v1/question-configs/{id} | 
 [**delete_question_result**](DefaultApi.md#delete_question_result) | **DELETE** /api/v1/question-results/{id} | 
 [**delete_sso_user**](DefaultApi.md#delete_sso_user) | **DELETE** /api/v1/sso-users/{id} | 
@@ -45,8 +50,11 @@ Method | HTTP request | Description
 [**delete_tenant_user**](DefaultApi.md#delete_tenant_user) | **DELETE** /api/v1/tenant-users/{id} | 
 [**delete_user_badge**](DefaultApi.md#delete_user_badge) | **DELETE** /api/v1/user-badges/{id} | 
 [**delete_vote**](DefaultApi.md#delete_vote) | **DELETE** /api/v1/votes/{id} | 
+[**delete_webhook**](DefaultApi.md#delete_webhook) | **DELETE** /api/v1/webhooks/{id} | 
 [**flag_comment**](DefaultApi.md#flag_comment) | **POST** /api/v1/comments/{id}/flag | 
 [**get_audit_logs**](DefaultApi.md#get_audit_logs) | **GET** /api/v1/audit-logs | 
+[**get_batch_job**](DefaultApi.md#get_batch_job) | **GET** /api/v1/batch-jobs/{id} | 
+[**get_batch_jobs**](DefaultApi.md#get_batch_jobs) | **GET** /api/v1/batch-jobs | 
 [**get_cached_notification_count**](DefaultApi.md#get_cached_notification_count) | **GET** /api/v1/notification-count/{id} | 
 [**get_comment**](DefaultApi.md#get_comment) | **GET** /api/v1/comments/{id} | 
 [**get_comments**](DefaultApi.md#get_comments) | **GET** /api/v1/comments | 
@@ -58,14 +66,20 @@ Method | HTTP request | Description
 [**get_email_templates**](DefaultApi.md#get_email_templates) | **GET** /api/v1/email-templates | 
 [**get_feed_posts**](DefaultApi.md#get_feed_posts) | **GET** /api/v1/feed-posts | 
 [**get_hash_tags**](DefaultApi.md#get_hash_tags) | **GET** /api/v1/hash-tags | 
+[**get_me**](DefaultApi.md#get_me) | **GET** /api/v1/me | 
 [**get_moderator**](DefaultApi.md#get_moderator) | **GET** /api/v1/moderators/{id} | 
 [**get_moderators**](DefaultApi.md#get_moderators) | **GET** /api/v1/moderators | 
 [**get_notification_count**](DefaultApi.md#get_notification_count) | **GET** /api/v1/notifications/count | 
 [**get_notifications**](DefaultApi.md#get_notifications) | **GET** /api/v1/notifications | 
 [**get_page_by_urlid**](DefaultApi.md#get_page_by_urlid) | **GET** /api/v1/pages/by-url-id | 
+[**get_page_likes**](DefaultApi.md#get_page_likes) | **GET** /api/v1/pages/likes | 
+[**get_page_reacts**](DefaultApi.md#get_page_reacts) | **GET** /api/v1/pages/reacts | 
 [**get_pages**](DefaultApi.md#get_pages) | **GET** /api/v1/pages | 
 [**get_pending_webhook_event_count**](DefaultApi.md#get_pending_webhook_event_count) | **GET** /api/v1/pending-webhook-events/count | 
 [**get_pending_webhook_events**](DefaultApi.md#get_pending_webhook_events) | **GET** /api/v1/pending-webhook-events | 
+[**get_poll**](DefaultApi.md#get_poll) | **GET** /api/v1/polls/{commentId} | 
+[**get_poll_vote**](DefaultApi.md#get_poll_vote) | **GET** /api/v1/poll-votes/{id} | 
+[**get_poll_votes**](DefaultApi.md#get_poll_votes) | **GET** /api/v1/poll-votes | 
 [**get_question_config**](DefaultApi.md#get_question_config) | **GET** /api/v1/question-configs/{id} | 
 [**get_question_configs**](DefaultApi.md#get_question_configs) | **GET** /api/v1/question-configs | 
 [**get_question_result**](DefaultApi.md#get_question_result) | **GET** /api/v1/question-results/{id} | 
@@ -91,11 +105,16 @@ Method | HTTP request | Description
 [**get_user_badges**](DefaultApi.md#get_user_badges) | **GET** /api/v1/user-badges | 
 [**get_votes**](DefaultApi.md#get_votes) | **GET** /api/v1/votes | 
 [**get_votes_for_user**](DefaultApi.md#get_votes_for_user) | **GET** /api/v1/votes/for-user | 
+[**get_webhook_sample_payloads**](DefaultApi.md#get_webhook_sample_payloads) | **GET** /api/v1/webhooks/sample-payloads | 
+[**get_webhooks**](DefaultApi.md#get_webhooks) | **GET** /api/v1/webhooks | 
+[**migrate_pages**](DefaultApi.md#migrate_pages) | **POST** /api/v1/pages/migrations | 
 [**patch_domain_config**](DefaultApi.md#patch_domain_config) | **PATCH** /api/v1/domain-configs/{domainToUpdate} | 
 [**patch_hash_tag**](DefaultApi.md#patch_hash_tag) | **PATCH** /api/v1/hash-tags/{tag} | 
 [**patch_page**](DefaultApi.md#patch_page) | **PATCH** /api/v1/pages/{id} | 
+[**patch_poll**](DefaultApi.md#patch_poll) | **PATCH** /api/v1/polls/{commentId} | 
 [**patch_sso_user**](DefaultApi.md#patch_sso_user) | **PATCH** /api/v1/sso-users/{id} | 
 [**put_domain_config**](DefaultApi.md#put_domain_config) | **PUT** /api/v1/domain-configs/{domainToUpdate} | 
+[**put_poll**](DefaultApi.md#put_poll) | **PUT** /api/v1/polls/{commentId} | 
 [**put_sso_user**](DefaultApi.md#put_sso_user) | **PUT** /api/v1/sso-users/{id} | 
 [**render_email_template**](DefaultApi.md#render_email_template) | **POST** /api/v1/email-templates/render | 
 [**replace_tenant_package**](DefaultApi.md#replace_tenant_package) | **PUT** /api/v1/tenant-packages/{id} | 
@@ -106,6 +125,7 @@ Method | HTTP request | Description
 [**send_login_link**](DefaultApi.md#send_login_link) | **POST** /api/v1/tenant-users/{id}/send-login-link | 
 [**un_block_user_from_comment**](DefaultApi.md#un_block_user_from_comment) | **POST** /api/v1/comments/{id}/un-block | 
 [**un_flag_comment**](DefaultApi.md#un_flag_comment) | **POST** /api/v1/comments/{id}/un-flag | 
+[**undo_page_migrations**](DefaultApi.md#undo_page_migrations) | **POST** /api/v1/pages/migrations/{undoId}/undo | 
 [**update_comment**](DefaultApi.md#update_comment) | **PATCH** /api/v1/comments/{id} | 
 [**update_email_template**](DefaultApi.md#update_email_template) | **PATCH** /api/v1/email-templates/{id} | 
 [**update_feed_post**](DefaultApi.md#update_feed_post) | **PATCH** /api/v1/feed-posts/{id} | 
@@ -1020,6 +1040,78 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **create_agent_tenant**
+> CreateAgentTenantResponse create_agent_tenant(create_agent_tenant_body)
+
+Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.
+
+The response contains the tenant id, an API key that works immediately against the REST API and the
+MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while
+logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are
+deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+
+### Example
+
+
+```python
+import client
+from client.models.create_agent_tenant_body import CreateAgentTenantBody
+from client.models.create_agent_tenant_response import CreateAgentTenantResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    create_agent_tenant_body = client.CreateAgentTenantBody() # CreateAgentTenantBody | 
+
+    try:
+        api_response = api_instance.create_agent_tenant(create_agent_tenant_body)
+        print("The response of DefaultApi->create_agent_tenant:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->create_agent_tenant: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_agent_tenant_body** | [**CreateAgentTenantBody**](CreateAgentTenantBody.md)|  | 
+
+### Return type
+
+[**CreateAgentTenantResponse**](CreateAgentTenantResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **create_email_template**
 > CreateEmailTemplateResponse create_email_template(tenant_id, create_email_template_body)
 
@@ -1244,6 +1336,90 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**CreateModeratorResponse**](CreateModeratorResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_poll_vote**
+> CreatePollVoteResponse create_poll_vote(tenant_id, create_poll_vote_body)
+
+Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per
+poll, so calling this again for the same voter moves their vote rather than adding one.
+
+This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an
+anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.create_poll_vote_body import CreatePollVoteBody
+from client.models.create_poll_vote_response import CreatePollVoteResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    create_poll_vote_body = client.CreatePollVoteBody() # CreatePollVoteBody | 
+
+    try:
+        api_response = api_instance.create_poll_vote(tenant_id, create_poll_vote_body)
+        print("The response of DefaultApi->create_poll_vote:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->create_poll_vote: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **create_poll_vote_body** | [**CreatePollVoteBody**](CreatePollVoteBody.md)|  | 
+
+### Return type
+
+[**CreatePollVoteResponse**](CreatePollVoteResponse.md)
 
 ### Authorization
 
@@ -1972,6 +2148,88 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **create_webhook**
+> CreateWebhookResponse create_webhook(tenant_id, create_webhook_params)
+
+Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same
+event and domain again returns the existing subscription. Deliveries are HMAC signed, see the
+webhooks guide; the legacy `token` header is never sent to API subscriptions.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.create_webhook_params import CreateWebhookParams
+from client.models.create_webhook_response import CreateWebhookResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    create_webhook_params = client.CreateWebhookParams() # CreateWebhookParams | 
+
+    try:
+        api_response = api_instance.create_webhook(tenant_id, create_webhook_params)
+        print("The response of DefaultApi->create_webhook:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->create_webhook: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **create_webhook_params** | [**CreateWebhookParams**](CreateWebhookParams.md)|  | 
+
+### Return type
+
+[**CreateWebhookResponse**](CreateWebhookResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **delete_comment**
 > DeleteCommentResult delete_comment(tenant_id, id, options)
 
@@ -2656,6 +2914,164 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_poll**
+> APIEmptyResponse delete_poll(tenant_id, comment_id)
+
+Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.api_empty_response import APIEmptyResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    comment_id = 'comment_id_example' # str | 
+
+    try:
+        api_response = api_instance.delete_poll(tenant_id, comment_id)
+        print("The response of DefaultApi->delete_poll:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->delete_poll: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **comment_id** | **str**|  | 
+
+### Return type
+
+[**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_poll_vote**
+> DeletePollVoteResponse delete_poll_vote(tenant_id, id)
+
+Retract a vote. The option it was cast on gives its tally back.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.delete_poll_vote_response import DeletePollVoteResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    id = 'id_example' # str | 
+
+    try:
+        api_response = api_instance.delete_poll_vote(tenant_id, id)
+        print("The response of DefaultApi->delete_poll_vote:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->delete_poll_vote: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **id** | **str**|  | 
+
+### Return type
+
+[**DeletePollVoteResponse**](DeletePollVoteResponse.md)
 
 ### Authorization
 
@@ -3382,6 +3798,86 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **delete_webhook**
+> APIEmptyResponse delete_webhook(tenant_id, id)
+
+Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be
+deleted here; dashboard-managed webhooks are edited in the dashboard.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.api_empty_response import APIEmptyResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    id = 'id_example' # str | 
+
+    try:
+        api_response = api_instance.delete_webhook(tenant_id, id)
+        print("The response of DefaultApi->delete_webhook:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->delete_webhook: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **id** | **str**|  | 
+
+### Return type
+
+[**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **flag_comment**
 > FlagCommentResponse flag_comment(tenant_id, id, options)
 
@@ -3500,15 +3996,22 @@ configuration.api_key['api_key'] = os.environ["API_KEY"]
 with client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = client.DefaultApi(api_client)
-    tenant_id = 'tenant_id_example' # str | 
-    limit = 3.4 # float |  (optional)
-    skip = 3.4 # float |  (optional)
-    order = client.SORTDIR() # SORTDIR |  (optional)
-    after = 3.4 # float |  (optional)
-    before = 3.4 # float |  (optional)
+    tenant_id = 'tenant_id_example' # str | The tenant to read audit logs for.
+    limit = 56 # int | How many logs to return. Max 10000, defaults to 1000. (optional)
+    skip = 56 # int | How many logs to skip, for paging. (optional)
+    order = client.SORTDIR() # SORTDIR | Sort direction on the event time. Defaults to DESC (newest first). (optional)
+    after = 56 # int |  (optional)
+    before = 56 # int |  (optional)
+    username = 'username_example' # str | Only return events performed by this username. (optional)
+    ip = 'ip_example' # str | Only return events from this IP address. (optional)
+    crud_type = 'crud_type_example' # str | Only return events of this type: c, r, u, d, or login. (optional)
+    resource_name = 'resource_name_example' # str | Only return events for this resource, e.g. User or Moderator. (optional)
+    target_id = 'target_id_example' # str | Only return events whose affected object has this id. (optional)
+    target = 'target_example' # str | Case-insensitive substring match on the affected object's label, e.g. a username or email. (optional)
+    include_managed_tenants = True # bool | Also return events from tenants this tenant manages. (optional)
 
     try:
-        api_response = api_instance.get_audit_logs(tenant_id, GetAuditLogsOptions(limit=limit, skip=skip, order=order, after=after, before=before))
+        api_response = api_instance.get_audit_logs(tenant_id, GetAuditLogsOptions(limit=limit, skip=skip, order=order, after=after, before=before, username=username, ip=ip, crud_type=crud_type, resource_name=resource_name, target_id=target_id, target=target, include_managed_tenants=include_managed_tenants))
         print("The response of DefaultApi->get_audit_logs:\n")
         pprint(api_response)
     except Exception as e:
@@ -3522,12 +4025,19 @@ with client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tenant_id** | **str**|  | 
- **limit** | **float**|  | [optional] 
- **skip** | **float**|  | [optional] 
- **order** | [**SORTDIR**](.md)|  | [optional] 
- **after** | **float**|  | [optional] 
- **before** | **float**|  | [optional] 
+ **tenant_id** | **str**| The tenant to read audit logs for. | 
+ **limit** | **int**| How many logs to return. Max 10000, defaults to 1000. | [optional] 
+ **skip** | **int**| How many logs to skip, for paging. | [optional] 
+ **order** | [**SORTDIR**](.md)| Sort direction on the event time. Defaults to DESC (newest first). | [optional] 
+ **after** | **int**|  | [optional] 
+ **before** | **int**|  | [optional] 
+ **username** | **str**| Only return events performed by this username. | [optional] 
+ **ip** | **str**| Only return events from this IP address. | [optional] 
+ **crud_type** | **str**| Only return events of this type: c, r, u, d, or login. | [optional] 
+ **resource_name** | **str**| Only return events for this resource, e.g. User or Moderator. | [optional] 
+ **target_id** | **str**| Only return events whose affected object has this id. | [optional] 
+ **target** | **str**| Case-insensitive substring match on the affected object&#39;s label, e.g. a username or email. | [optional] 
+ **include_managed_tenants** | **bool**| Also return events from tenants this tenant manages. | [optional] 
 
 ### Return type
 
@@ -3548,6 +4058,167 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
 **0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_batch_job**
+> GetBatchJobAPIResponse get_batch_job(tenant_id, id)
+
+Status, progress and, once done, the result of one batch job.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.get_batch_job_api_response import GetBatchJobAPIResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    id = 'id_example' # str | 
+
+    try:
+        api_response = api_instance.get_batch_job(tenant_id, id)
+        print("The response of DefaultApi->get_batch_job:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_batch_job: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **id** | **str**|  | 
+
+### Return type
+
+[**GetBatchJobAPIResponse**](GetBatchJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_batch_jobs**
+> GetBatchJobsAPIResponse get_batch_jobs(tenant_id, options)
+
+The tenant's batch jobs (imports, exports, page migrations...), newest first.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.api.default_api import GetBatchJobsOptions
+from client.models.get_batch_jobs_api_response import GetBatchJobsAPIResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    type = 'type_example' # str | Only jobs of this type, for example migrate-pages. (optional)
+    status = 'status_example' # str | Only jobs in this status: requested, running, success or failed. (optional)
+    skip = 56 # int | How many jobs to skip, for paging. (optional)
+
+    try:
+        api_response = api_instance.get_batch_jobs(tenant_id, GetBatchJobsOptions(type=type, status=status, skip=skip))
+        print("The response of DefaultApi->get_batch_jobs:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_batch_jobs: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **type** | **str**| Only jobs of this type, for example migrate-pages. | [optional] 
+ **status** | **str**| Only jobs in this status: requested, running, success or failed. | [optional] 
+ **skip** | **int**| How many jobs to skip, for paging. | [optional] 
+
+### Return type
+
+[**GetBatchJobsAPIResponse**](GetBatchJobsAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4436,6 +5107,84 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_me**
+> GetMeResponse get_me(tenant_id)
+
+Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it.
+Integrations use this to test a connection and label it.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.get_me_response import GetMeResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+
+    try:
+        api_response = api_instance.get_me(tenant_id)
+        print("The response of DefaultApi->get_me:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_me: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+
+### Return type
+
+[**GetMeResponse**](GetMeResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_moderator**
 > GetModeratorResponse get_moderator(tenant_id, id)
 
@@ -4840,6 +5589,168 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_page_likes**
+> GetPageLikesAPIResponse get_page_likes(tenant_id, url_id, include_user_info=include_user_info)
+
+Like count for a page, optionally with the users who liked it.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.get_page_likes_api_response import GetPageLikesAPIResponse
+from client.models.page_react_include_user_info import PageReactIncludeUserInfo
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    url_id = 'url_id_example' # str | 
+    include_user_info = client.PageReactIncludeUserInfo() # PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them. (optional)
+
+    try:
+        api_response = api_instance.get_page_likes(tenant_id, url_id, include_user_info=include_user_info)
+        print("The response of DefaultApi->get_page_likes:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_page_likes: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **url_id** | **str**|  | 
+ **include_user_info** | [**PageReactIncludeUserInfo**](.md)| \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | [optional] 
+
+### Return type
+
+[**GetPageLikesAPIResponse**](GetPageLikesAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_page_reacts**
+> GetPageReactsAPIResponse get_page_reacts(tenant_id, url_id, include_user_info=include_user_info)
+
+Custom react counts for a page, optionally with the users who reacted.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.get_page_reacts_api_response import GetPageReactsAPIResponse
+from client.models.page_react_include_user_info import PageReactIncludeUserInfo
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    url_id = 'url_id_example' # str | 
+    include_user_info = client.PageReactIncludeUserInfo() # PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them. (optional)
+
+    try:
+        api_response = api_instance.get_page_reacts(tenant_id, url_id, include_user_info=include_user_info)
+        print("The response of DefaultApi->get_page_reacts:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_page_reacts: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **url_id** | **str**|  | 
+ **include_user_info** | [**PageReactIncludeUserInfo**](.md)| \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | [optional] 
+
+### Return type
+
+[**GetPageReactsAPIResponse**](GetPageReactsAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_pages**
 > GetPagesAPIResponse get_pages(tenant_id)
 
@@ -5073,6 +5984,251 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetPendingWebhookEventsResponse**](GetPendingWebhookEventsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_poll**
+> GetPollResponse get_poll(tenant_id, comment_id)
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.get_poll_response import GetPollResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    comment_id = 'comment_id_example' # str | 
+
+    try:
+        api_response = api_instance.get_poll(tenant_id, comment_id)
+        print("The response of DefaultApi->get_poll:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_poll: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **comment_id** | **str**|  | 
+
+### Return type
+
+[**GetPollResponse**](GetPollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_poll_vote**
+> GetPollVoteResponse get_poll_vote(tenant_id, id)
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.get_poll_vote_response import GetPollVoteResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    id = 'id_example' # str | 
+
+    try:
+        api_response = api_instance.get_poll_vote(tenant_id, id)
+        print("The response of DefaultApi->get_poll_vote:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_poll_vote: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **id** | **str**|  | 
+
+### Return type
+
+[**GetPollVoteResponse**](GetPollVoteResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_poll_votes**
+> GetPollVotesResponse get_poll_votes(tenant_id, comment_id, options)
+
+The individual votes behind one poll's tallies, oldest first.
+
+A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That
+keeps every query on the indexes the collection already has.
+
+Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.api.default_api import GetPollVotesOptions
+from client.models.get_poll_votes_response import GetPollVotesResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    comment_id = 'comment_id_example' # str | 
+    voter_id = 'voter_id_example' # str |  (optional)
+    option_id = 'option_id_example' # str |  (optional)
+    skip = 56 # int |  (optional)
+
+    try:
+        api_response = api_instance.get_poll_votes(tenant_id, comment_id, GetPollVotesOptions(voter_id=voter_id, option_id=option_id, skip=skip))
+        print("The response of DefaultApi->get_poll_votes:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_poll_votes: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **comment_id** | **str**|  | 
+ **voter_id** | **str**|  | [optional] 
+ **option_id** | **str**|  | [optional] 
+ **skip** | **int**|  | [optional] 
+
+### Return type
+
+[**GetPollVotesResponse**](GetPollVotesResponse.md)
 
 ### Authorization
 
@@ -7064,6 +8220,259 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_webhook_sample_payloads**
+> GetWebhookSamplePayloadsResponse get_webhook_sample_payloads(tenant_id, options)
+
+Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier
+sample data). Every event delivers the same comment object, so `event` only has to be valid.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.api.default_api import GetWebhookSamplePayloadsOptions
+from client.models.get_webhook_sample_payloads_response import GetWebhookSamplePayloadsResponse
+from client.models.webhook_event_name import WebhookEventName
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    event = client.WebhookEventName() # WebhookEventName |  (optional)
+    limit = 3.4 # float |  (optional)
+
+    try:
+        api_response = api_instance.get_webhook_sample_payloads(tenant_id, GetWebhookSamplePayloadsOptions(event=event, limit=limit))
+        print("The response of DefaultApi->get_webhook_sample_payloads:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_webhook_sample_payloads: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **event** | [**WebhookEventName**](.md)|  | [optional] 
+ **limit** | **float**|  | [optional] 
+
+### Return type
+
+[**GetWebhookSamplePayloadsResponse**](GetWebhookSamplePayloadsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_webhooks**
+> GetWebhooksResponse get_webhooks(tenant_id, options)
+
+Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.api.default_api import GetWebhooksOptions
+from client.models.get_webhooks_response import GetWebhooksResponse
+from client.models.webhook_event_name import WebhookEventName
+from client.models.webhook_source import WebhookSource
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    event = client.WebhookEventName() # WebhookEventName |  (optional)
+    domain = 'domain_example' # str |  (optional)
+    source = client.WebhookSource() # WebhookSource |  (optional)
+    skip = 3.4 # float |  (optional)
+
+    try:
+        api_response = api_instance.get_webhooks(tenant_id, GetWebhooksOptions(event=event, domain=domain, source=source, skip=skip))
+        print("The response of DefaultApi->get_webhooks:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->get_webhooks: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **event** | [**WebhookEventName**](.md)|  | [optional] 
+ **domain** | **str**|  | [optional] 
+ **source** | [**WebhookSource**](.md)|  | [optional] 
+ **skip** | **float**|  | [optional] 
+
+### Return type
+
+[**GetWebhooksResponse**](GetWebhooksResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **migrate_pages**
+> QueuePageMigrationJobAPIResponse migrate_pages(tenant_id, migrate_api_pages_data)
+
+Queues a batch job that moves comments, pages and related records from one urlId or domain to another.
+"urlId" migrations only match the exact urlId. "domain" migrations find/replace the value inside every urlId and url.
+Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.migrate_api_pages_data import MigrateAPIPagesData
+from client.models.queue_page_migration_job_api_response import QueuePageMigrationJobAPIResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    migrate_api_pages_data = client.MigrateAPIPagesData() # MigrateAPIPagesData | 
+
+    try:
+        api_response = api_instance.migrate_pages(tenant_id, migrate_api_pages_data)
+        print("The response of DefaultApi->migrate_pages:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->migrate_pages: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **migrate_api_pages_data** | [**MigrateAPIPagesData**](MigrateAPIPagesData.md)|  | 
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](QueuePageMigrationJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **patch_domain_config**
 > PatchDomainConfigResponse patch_domain_config(tenant_id, domain_to_update, patch_domain_config_params)
 
@@ -7302,6 +8711,89 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **patch_poll**
+> SavePollResponse patch_poll(tenant_id, comment_id, comment_poll_patch)
+
+Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it,
+or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.comment_poll_patch import CommentPollPatch
+from client.models.save_poll_response import SavePollResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    comment_id = 'comment_id_example' # str | 
+    comment_poll_patch = client.CommentPollPatch() # CommentPollPatch | 
+
+    try:
+        api_response = api_instance.patch_poll(tenant_id, comment_id, comment_poll_patch)
+        print("The response of DefaultApi->patch_poll:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->patch_poll: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **comment_id** | **str**|  | 
+ **comment_poll_patch** | [**CommentPollPatch**](CommentPollPatch.md)|  | 
+
+### Return type
+
+[**SavePollResponse**](SavePollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **patch_sso_user**
 > PatchSSOUserAPIResponse patch_sso_user(tenant_id, id, update_apisso_user_data, update_comments=update_comments)
 
@@ -7459,6 +8951,96 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **put_poll**
+> SavePollResponse put_poll(tenant_id, comment_id, comment_poll_put_input, replace_votes=replace_votes)
+
+Attach a poll to a comment, or set the full state of the poll it already has.
+
+Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the
+new label and position), an option sent without an id is added, and existing options left out of the list
+are removed along with the votes cast on them.
+
+Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.comment_poll_put_input import CommentPollPutInput
+from client.models.save_poll_response import SavePollResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    comment_id = 'comment_id_example' # str | 
+    comment_poll_put_input = client.CommentPollPutInput() # CommentPollPutInput | 
+    replace_votes = True # bool |  (optional)
+
+    try:
+        api_response = api_instance.put_poll(tenant_id, comment_id, comment_poll_put_input, replace_votes=replace_votes)
+        print("The response of DefaultApi->put_poll:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->put_poll: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **comment_id** | **str**|  | 
+ **comment_poll_put_input** | [**CommentPollPutInput**](CommentPollPutInput.md)|  | 
+ **replace_votes** | **bool**|  | [optional] 
+
+### Return type
+
+[**SavePollResponse**](SavePollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**0** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -8280,6 +9862,86 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
 **0** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **undo_page_migrations**
+> QueuePageMigrationJobAPIResponse undo_page_migrations(tenant_id, undo_id)
+
+Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days.
+Records changed since the migration are left alone, so a later edit is never overwritten.
+Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+
+### Example
+
+* Api Key Authentication (api_key):
+
+```python
+import client
+from client.models.queue_page_migration_job_api_response import QueuePageMigrationJobAPIResponse
+from client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://fastcomments.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = client.Configuration(
+    host = "https://fastcomments.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_key
+configuration.api_key['api_key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = client.DefaultApi(api_client)
+    tenant_id = 'tenant_id_example' # str | 
+    undo_id = 'undo_id_example' # str | 
+
+    try:
+        api_response = api_instance.undo_page_migrations(tenant_id, undo_id)
+        print("The response of DefaultApi->undo_page_migrations:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DefaultApi->undo_page_migrations: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenant_id** | **str**|  | 
+ **undo_id** | **str**|  | 
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](QueuePageMigrationJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

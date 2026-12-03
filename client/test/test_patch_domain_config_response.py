@@ -35,14 +35,14 @@ class TestPatchDomainConfigResponse(unittest.TestCase):
         model = PatchDomainConfigResponse()
         if include_optional:
             return PatchDomainConfigResponse(
-                configuration = client.models.configuration.configuration(),
-                status = client.models.status.status(),
+                configuration = client.models.configuration.Configuration(),
+                status = client.models.status.Status(),
                 reason = '',
                 code = ''
             )
         else:
             return PatchDomainConfigResponse(
-                status = client.models.status.status(),
+                status = client.models.status.Status(),
         )
         """
 

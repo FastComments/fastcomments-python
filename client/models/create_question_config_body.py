@@ -19,7 +19,9 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from client.models.question_config_custom_options_inner import QuestionConfigCustomOptionsInner
+from client.models.create_question_config_body_custom_options_inner import CreateQuestionConfigBodyCustomOptionsInner
+from client.models.question_condition import QuestionCondition
+from client.models.sub_question_condition import SubQuestionCondition
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,19 +33,22 @@ class CreateQuestionConfigBody(BaseModel):
     name: StrictStr
     question: StrictStr
     help_text: Optional[StrictStr] = Field(default=None, alias="helpText")
-    type: StrictStr
+    type: StrictStr = Field(description="One of nps, slider, star, thumbs, choice, multi, emoji, scale. choice, multi, emoji and scale take their labels from customOptions (choice/multi 2-20 options, emoji/scale 3-7).")
     num_stars: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="numStars")
     min: Optional[Union[StrictFloat, StrictInt]] = None
     max: Optional[Union[StrictFloat, StrictInt]] = None
     default_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="defaultValue")
     label_negative: Optional[StrictStr] = Field(default=None, alias="labelNegative")
     label_positive: Optional[StrictStr] = Field(default=None, alias="labelPositive")
-    custom_options: Optional[List[QuestionConfigCustomOptionsInner]] = Field(default=None, alias="customOptions")
+    custom_options: Optional[List[CreateQuestionConfigBodyCustomOptionsInner]] = Field(default=None, alias="customOptions")
     sub_question_ids: Optional[List[StrictStr]] = Field(default=None, alias="subQuestionIds")
     always_show_sub_questions: Optional[StrictBool] = Field(default=None, alias="alwaysShowSubQuestions")
+    sub_question_conditions: Optional[List[SubQuestionCondition]] = Field(default=None, description="Show a sub-question only when this question's answer matches its rule.", alias="subQuestionConditions")
+    comment_box_condition: Optional[QuestionCondition] = Field(default=None, alias="commentBoxCondition")
+    comment_box_prompt: Optional[StrictStr] = Field(default=None, description="Comment box placeholder when commentBoxCondition reveals it.", alias="commentBoxPrompt")
     reporting_order: Union[StrictFloat, StrictInt] = Field(alias="reportingOrder")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "question", "helpText", "type", "numStars", "min", "max", "defaultValue", "labelNegative", "labelPositive", "customOptions", "subQuestionIds", "alwaysShowSubQuestions", "reportingOrder"]
+    __properties: ClassVar[List[str]] = ["name", "question", "helpText", "type", "numStars", "min", "max", "defaultValue", "labelNegative", "labelPositive", "customOptions", "subQuestionIds", "alwaysShowSubQuestions", "subQuestionConditions", "commentBoxCondition", "commentBoxPrompt", "reportingOrder"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,9 +95,17 @@ class CreateQuestionConfigBody(BaseModel):
         _items = []
         if self.custom_options:
             for _item_custom_options in self.custom_options:
-                if _item_custom_options:
-                    _items.append(_item_custom_options.to_dict())
+                _items.append(_item_custom_options.to_dict() if _item_custom_options is not None else None)
             _dict['customOptions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in sub_question_conditions (list)
+        _items = []
+        if self.sub_question_conditions:
+            for _item_sub_question_conditions in self.sub_question_conditions:
+                _items.append(_item_sub_question_conditions.to_dict() if _item_sub_question_conditions is not None else None)
+            _dict['subQuestionConditions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of comment_box_condition
+        if self.comment_box_condition:
+            _dict['commentBoxCondition'] = self.comment_box_condition.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -120,9 +133,12 @@ class CreateQuestionConfigBody(BaseModel):
             "defaultValue": obj.get("defaultValue"),
             "labelNegative": obj.get("labelNegative"),
             "labelPositive": obj.get("labelPositive"),
-            "customOptions": [QuestionConfigCustomOptionsInner.from_dict(_item) for _item in obj["customOptions"]] if obj.get("customOptions") is not None else None,
+            "customOptions": [CreateQuestionConfigBodyCustomOptionsInner.from_dict(_item) for _item in obj["customOptions"]] if obj.get("customOptions") is not None else None,
             "subQuestionIds": obj.get("subQuestionIds"),
             "alwaysShowSubQuestions": obj.get("alwaysShowSubQuestions"),
+            "subQuestionConditions": [SubQuestionCondition.from_dict(_item) for _item in obj["subQuestionConditions"]] if obj.get("subQuestionConditions") is not None else None,
+            "commentBoxCondition": QuestionCondition.from_dict(obj["commentBoxCondition"]) if obj.get("commentBoxCondition") is not None else None,
+            "commentBoxPrompt": obj.get("commentBoxPrompt"),
             "reportingOrder": obj.get("reportingOrder")
         })
         # store additional fields in additional_properties

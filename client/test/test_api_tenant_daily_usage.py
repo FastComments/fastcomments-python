@@ -58,24 +58,10 @@ class TestAPITenantDailyUsage(unittest.TestCase):
         else:
             return APITenantDailyUsage(
                 id = '',
-                tenant_id = '',
                 year_number = 1.337,
                 month_number = 1.337,
                 day_number = 1.337,
-                comment_fetch_count = 1.337,
-                comment_create_count = 1.337,
-                conversation_create_count = 1.337,
-                vote_count = 1.337,
-                account_created_count = 1.337,
-                user_mention_search = 1.337,
-                hash_tag_search = 1.337,
-                gif_search_trending = 1.337,
-                gif_search = 1.337,
-                api_credits_used = 1.337,
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                billed = True,
-                ignored = True,
-                api_error_count = 1.337,
         )
         """
 

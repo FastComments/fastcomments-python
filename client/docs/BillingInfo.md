@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **country** | **str** |  | 
 **currency** | **str** | Currency for invoices. | [optional] 
 **email** | **str** | Email for invoices. | [optional] 
+**vat_id** | **str** | VAT / Tax ID for invoices. Only persisted once Stripe has accepted it. | [optional] 
 
 ## Example
 

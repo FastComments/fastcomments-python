@@ -35,6 +35,14 @@ class TestGetV2PageReacts(unittest.TestCase):
         model = GetV2PageReacts()
         if include_optional:
             return GetV2PageReacts(
+                users = [
+                    client.models.page_custom_react_user.PageCustomReactUser(
+                        avatar_src = '', 
+                        display_name = '', 
+                        username = '', 
+                        user_id = '', 
+                        react_id = '', )
+                    ],
                 reacted_ids = [
                     ''
                     ],

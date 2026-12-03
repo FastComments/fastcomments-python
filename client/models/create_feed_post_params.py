@@ -82,15 +82,13 @@ class CreateFeedPostParams(BaseModel):
         _items = []
         if self.media:
             for _item_media in self.media:
-                if _item_media:
-                    _items.append(_item_media.to_dict())
+                _items.append(_item_media.to_dict() if _item_media is not None else None)
             _dict['media'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
             for _item_links in self.links:
-                if _item_links:
-                    _items.append(_item_links.to_dict())
+                _items.append(_item_links.to_dict() if _item_links is not None else None)
             _dict['links'] = _items
         return _dict
 

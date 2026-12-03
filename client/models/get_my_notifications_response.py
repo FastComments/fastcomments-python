@@ -79,8 +79,7 @@ class GetMyNotificationsResponse(BaseModel):
         _items = []
         if self.notifications:
             for _item_notifications in self.notifications:
-                if _item_notifications:
-                    _items.append(_item_notifications.to_dict())
+                _items.append(_item_notifications.to_dict() if _item_notifications is not None else None)
             _dict['notifications'] = _items
         return _dict
 

@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**users** | [**List[PageCustomReactUser]**](PageCustomReactUser.md) | One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts. | [optional] 
 **reacted_ids** | **List[str]** |  | [optional] 
 **counts** | **Dict[str, float]** | Construct a type with a set of properties K of type T | [optional] 
 **status** | [**APIStatus**](APIStatus.md) |  | 

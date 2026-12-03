@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from client.models.api_status import APIStatus
-from client.models.user import User
+from client.models.api_tenant_user import APITenantUser
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetTenantUsersResponse(BaseModel):
     GetTenantUsersResponse
     """ # noqa: E501
     status: APIStatus
-    tenant_users: List[User] = Field(alias="tenantUsers")
+    tenant_users: List[APITenantUser] = Field(alias="tenantUsers")
     __properties: ClassVar[List[str]] = ["status", "tenantUsers"]
 
     model_config = ConfigDict(
@@ -76,8 +76,7 @@ class GetTenantUsersResponse(BaseModel):
         _items = []
         if self.tenant_users:
             for _item_tenant_users in self.tenant_users:
-                if _item_tenant_users:
-                    _items.append(_item_tenant_users.to_dict())
+                _items.append(_item_tenant_users.to_dict() if _item_tenant_users is not None else None)
             _dict['tenantUsers'] = _items
         return _dict
 
@@ -92,7 +91,7 @@ class GetTenantUsersResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "tenantUsers": [User.from_dict(_item) for _item in obj["tenantUsers"]] if obj.get("tenantUsers") is not None else None
+            "tenantUsers": [APITenantUser.from_dict(_item) for _item in obj["tenantUsers"]] if obj.get("tenantUsers") is not None else None
         })
         return _obj
 

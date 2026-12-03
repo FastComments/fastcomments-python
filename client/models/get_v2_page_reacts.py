@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from client.models.api_status import APIStatus
+from client.models.page_custom_react_user import PageCustomReactUser
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,10 +29,11 @@ class GetV2PageReacts(BaseModel):
     """
     GetV2PageReacts
     """ # noqa: E501
+    users: Optional[List[PageCustomReactUser]] = Field(default=None, description="One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.")
     reacted_ids: Optional[List[StrictStr]] = Field(default=None, alias="reactedIds")
     counts: Optional[Dict[str, Union[StrictFloat, StrictInt]]] = Field(default=None, description="Construct a type with a set of properties K of type T")
     status: APIStatus
-    __properties: ClassVar[List[str]] = ["reactedIds", "counts", "status"]
+    __properties: ClassVar[List[str]] = ["users", "reactedIds", "counts", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +74,12 @@ class GetV2PageReacts(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in users (list)
+        _items = []
+        if self.users:
+            for _item_users in self.users:
+                _items.append(_item_users.to_dict() if _item_users is not None else None)
+            _dict['users'] = _items
         return _dict
 
     @classmethod
@@ -84,6 +92,7 @@ class GetV2PageReacts(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "users": [PageCustomReactUser.from_dict(_item) for _item in obj["users"]] if obj.get("users") is not None else None,
             "reactedIds": obj.get("reactedIds"),
             "counts": obj.get("counts"),
             "status": obj.get("status")

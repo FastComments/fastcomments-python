@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
+from client.models.api_pending_webhook_event import APIPendingWebhookEvent
 from client.models.api_status import APIStatus
-from client.models.pending_comment_to_sync_outbound import PendingCommentToSyncOutbound
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetPendingWebhookEventsResponse(BaseModel):
     GetPendingWebhookEventsResponse
     """ # noqa: E501
     status: APIStatus
-    pending_webhook_events: List[PendingCommentToSyncOutbound] = Field(alias="pendingWebhookEvents")
+    pending_webhook_events: List[APIPendingWebhookEvent] = Field(alias="pendingWebhookEvents")
     __properties: ClassVar[List[str]] = ["status", "pendingWebhookEvents"]
 
     model_config = ConfigDict(
@@ -76,8 +76,7 @@ class GetPendingWebhookEventsResponse(BaseModel):
         _items = []
         if self.pending_webhook_events:
             for _item_pending_webhook_events in self.pending_webhook_events:
-                if _item_pending_webhook_events:
-                    _items.append(_item_pending_webhook_events.to_dict())
+                _items.append(_item_pending_webhook_events.to_dict() if _item_pending_webhook_events is not None else None)
             _dict['pendingWebhookEvents'] = _items
         return _dict
 
@@ -92,7 +91,7 @@ class GetPendingWebhookEventsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "pendingWebhookEvents": [PendingCommentToSyncOutbound.from_dict(_item) for _item in obj["pendingWebhookEvents"]] if obj.get("pendingWebhookEvents") is not None else None
+            "pendingWebhookEvents": [APIPendingWebhookEvent.from_dict(_item) for _item in obj["pendingWebhookEvents"]] if obj.get("pendingWebhookEvents") is not None else None
         })
         return _obj
 

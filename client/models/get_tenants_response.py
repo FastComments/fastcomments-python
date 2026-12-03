@@ -76,8 +76,7 @@ class GetTenantsResponse(BaseModel):
         _items = []
         if self.tenants:
             for _item_tenants in self.tenants:
-                if _item_tenants:
-                    _items.append(_item_tenants.to_dict())
+                _items.append(_item_tenants.to_dict() if _item_tenants is not None else None)
             _dict['tenants'] = _items
         return _dict
 

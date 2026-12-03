@@ -55,10 +55,11 @@ class APITenant(BaseModel):
     send_profane_to_spam: Optional[StrictBool] = Field(default=None, alias="sendProfaneToSpam")
     has_flex_pricing: Optional[StrictBool] = Field(default=None, alias="hasFlexPricing")
     has_auditing: Optional[StrictBool] = Field(default=None, alias="hasAuditing")
+    has_debranding: Optional[StrictBool] = Field(default=None, alias="hasDebranding")
     flex_last_billed_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="flexLastBilledAmount")
     de_anon_ip_addr: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="deAnonIpAddr")
     meta: Optional[Dict[str, StrictStr]] = Field(default=None, description="Construct a type with a set of properties K of type T")
-    __properties: ClassVar[List[str]] = ["id", "name", "email", "signUpDate", "packageId", "paymentFrequency", "billingInfoValid", "billingHandledExternally", "createdBy", "isSetup", "domainConfiguration", "billingInfo", "stripeCustomerId", "stripeSubscriptionId", "stripePlanId", "enableProfanityFilter", "enableSpamFilter", "lastBillingIssueReminderDate", "removeUnverifiedComments", "unverifiedCommentsTTLms", "commentsRequireApproval", "autoApproveCommentOnVerification", "sendProfaneToSpam", "hasFlexPricing", "hasAuditing", "flexLastBilledAmount", "deAnonIpAddr", "meta"]
+    __properties: ClassVar[List[str]] = ["id", "name", "email", "signUpDate", "packageId", "paymentFrequency", "billingInfoValid", "billingHandledExternally", "createdBy", "isSetup", "domainConfiguration", "billingInfo", "stripeCustomerId", "stripeSubscriptionId", "stripePlanId", "enableProfanityFilter", "enableSpamFilter", "lastBillingIssueReminderDate", "removeUnverifiedComments", "unverifiedCommentsTTLms", "commentsRequireApproval", "autoApproveCommentOnVerification", "sendProfaneToSpam", "hasFlexPricing", "hasAuditing", "hasDebranding", "flexLastBilledAmount", "deAnonIpAddr", "meta"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,8 +104,7 @@ class APITenant(BaseModel):
         _items = []
         if self.domain_configuration:
             for _item_domain_configuration in self.domain_configuration:
-                if _item_domain_configuration:
-                    _items.append(_item_domain_configuration.to_dict())
+                _items.append(_item_domain_configuration.to_dict() if _item_domain_configuration is not None else None)
             _dict['domainConfiguration'] = _items
         # override the default output from pydantic by calling `to_dict()` of billing_info
         if self.billing_info:
@@ -151,6 +151,7 @@ class APITenant(BaseModel):
             "sendProfaneToSpam": obj.get("sendProfaneToSpam"),
             "hasFlexPricing": obj.get("hasFlexPricing"),
             "hasAuditing": obj.get("hasAuditing"),
+            "hasDebranding": obj.get("hasDebranding"),
             "flexLastBilledAmount": obj.get("flexLastBilledAmount"),
             "deAnonIpAddr": obj.get("deAnonIpAddr"),
             "meta": obj.get("meta")

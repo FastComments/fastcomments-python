@@ -37,7 +37,6 @@ class CreateTenantBody(BaseModel):
     payment_frequency: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="paymentFrequency")
     billing_info_valid: Optional[StrictBool] = Field(default=None, alias="billingInfoValid")
     billing_handled_externally: Optional[StrictBool] = Field(default=None, alias="billingHandledExternally")
-    created_by: Optional[StrictStr] = Field(default=None, alias="createdBy")
     is_setup: Optional[StrictBool] = Field(default=None, alias="isSetup")
     billing_info: Optional[BillingInfo] = Field(default=None, alias="billingInfo")
     stripe_customer_id: Optional[StrictStr] = Field(default=None, alias="stripeCustomerId")
@@ -52,7 +51,7 @@ class CreateTenantBody(BaseModel):
     send_profane_to_spam: Optional[StrictBool] = Field(default=None, alias="sendProfaneToSpam")
     de_anon_ip_addr: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="deAnonIpAddr")
     meta: Optional[Dict[str, StrictStr]] = Field(default=None, description="Construct a type with a set of properties K of type T")
-    __properties: ClassVar[List[str]] = ["name", "domainConfiguration", "email", "signUpDate", "packageId", "paymentFrequency", "billingInfoValid", "billingHandledExternally", "createdBy", "isSetup", "billingInfo", "stripeCustomerId", "stripeSubscriptionId", "stripePlanId", "enableProfanityFilter", "enableSpamFilter", "removeUnverifiedComments", "unverifiedCommentsTTLms", "commentsRequireApproval", "autoApproveCommentOnVerification", "sendProfaneToSpam", "deAnonIpAddr", "meta"]
+    __properties: ClassVar[List[str]] = ["name", "domainConfiguration", "email", "signUpDate", "packageId", "paymentFrequency", "billingInfoValid", "billingHandledExternally", "isSetup", "billingInfo", "stripeCustomerId", "stripeSubscriptionId", "stripePlanId", "enableProfanityFilter", "enableSpamFilter", "removeUnverifiedComments", "unverifiedCommentsTTLms", "commentsRequireApproval", "autoApproveCommentOnVerification", "sendProfaneToSpam", "deAnonIpAddr", "meta"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,8 +96,7 @@ class CreateTenantBody(BaseModel):
         _items = []
         if self.domain_configuration:
             for _item_domain_configuration in self.domain_configuration:
-                if _item_domain_configuration:
-                    _items.append(_item_domain_configuration.to_dict())
+                _items.append(_item_domain_configuration.to_dict() if _item_domain_configuration is not None else None)
             _dict['domainConfiguration'] = _items
         # override the default output from pydantic by calling `to_dict()` of billing_info
         if self.billing_info:
@@ -123,7 +121,6 @@ class CreateTenantBody(BaseModel):
             "paymentFrequency": obj.get("paymentFrequency"),
             "billingInfoValid": obj.get("billingInfoValid"),
             "billingHandledExternally": obj.get("billingHandledExternally"),
-            "createdBy": obj.get("createdBy"),
             "isSetup": obj.get("isSetup"),
             "billingInfo": BillingInfo.from_dict(obj["billingInfo"]) if obj.get("billingInfo") is not None else None,
             "stripeCustomerId": obj.get("stripeCustomerId"),

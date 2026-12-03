@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
+from client.models.api_hash_tag import APIHashTag
 from client.models.api_status import APIStatus
-from client.models.tenant_hash_tag import TenantHashTag
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetHashTagsResponse(BaseModel):
     GetHashTagsResponse
     """ # noqa: E501
     status: APIStatus
-    hash_tags: List[TenantHashTag] = Field(alias="hashTags")
+    hash_tags: List[APIHashTag] = Field(alias="hashTags")
     __properties: ClassVar[List[str]] = ["status", "hashTags"]
 
     model_config = ConfigDict(
@@ -76,8 +76,7 @@ class GetHashTagsResponse(BaseModel):
         _items = []
         if self.hash_tags:
             for _item_hash_tags in self.hash_tags:
-                if _item_hash_tags:
-                    _items.append(_item_hash_tags.to_dict())
+                _items.append(_item_hash_tags.to_dict() if _item_hash_tags is not None else None)
             _dict['hashTags'] = _items
         return _dict
 
@@ -92,7 +91,7 @@ class GetHashTagsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "hashTags": [TenantHashTag.from_dict(_item) for _item in obj["hashTags"]] if obj.get("hashTags") is not None else None
+            "hashTags": [APIHashTag.from_dict(_item) for _item in obj["hashTags"]] if obj.get("hashTags") is not None else None
         })
         return _obj
 

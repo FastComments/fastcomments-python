@@ -19,9 +19,10 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from client.models.comment_poll_input import CommentPollInput
 from client.models.comment_user_hash_tag_info import CommentUserHashTagInfo
 from client.models.comment_user_mention_info import CommentUserMentionInfo
-from client.models.gif_search_response_images_inner_inner import GifSearchResponseImagesInnerInner
+from client.models.record_string_string_or_number_or_number_array_value import RecordStringStringOrNumberOrNumberArrayValue
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -53,10 +54,11 @@ class CommentData(BaseModel):
     from_offline_restore: Optional[StrictBool] = Field(default=None, alias="fromOfflineRestore")
     autoplay_delay_ms: Optional[StrictInt] = Field(default=None, alias="autoplayDelayMS")
     feedback_ids: Optional[List[StrictStr]] = Field(default=None, alias="feedbackIds")
-    question_values: Optional[Dict[str, GifSearchResponseImagesInnerInner]] = Field(default=None, description="Construct a type with a set of properties K of type T", alias="questionValues")
+    question_values: Optional[Dict[str, RecordStringStringOrNumberOrNumberArrayValue]] = Field(default=None, description="Construct a type with a set of properties K of type T", alias="questionValues")
+    poll: Optional[CommentPollInput] = None
     tos: Optional[StrictBool] = None
     bot_id: Optional[StrictStr] = Field(default=None, alias="botId")
-    __properties: ClassVar[List[str]] = ["date", "localDateString", "localDateHours", "commenterName", "commenterEmail", "commenterLink", "comment", "productId", "userId", "avatarSrc", "parentId", "mentions", "hashTags", "pageTitle", "isFromMyAccountPage", "url", "urlId", "meta", "moderationGroupIds", "rating", "fromOfflineRestore", "autoplayDelayMS", "feedbackIds", "questionValues", "tos", "botId"]
+    __properties: ClassVar[List[str]] = ["date", "localDateString", "localDateHours", "commenterName", "commenterEmail", "commenterLink", "comment", "productId", "userId", "avatarSrc", "parentId", "mentions", "hashTags", "pageTitle", "isFromMyAccountPage", "url", "urlId", "meta", "moderationGroupIds", "rating", "fromOfflineRestore", "autoplayDelayMS", "feedbackIds", "questionValues", "poll", "tos", "botId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,23 +103,23 @@ class CommentData(BaseModel):
         _items = []
         if self.mentions:
             for _item_mentions in self.mentions:
-                if _item_mentions:
-                    _items.append(_item_mentions.to_dict())
+                _items.append(_item_mentions.to_dict() if _item_mentions is not None else None)
             _dict['mentions'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in hash_tags (list)
         _items = []
         if self.hash_tags:
             for _item_hash_tags in self.hash_tags:
-                if _item_hash_tags:
-                    _items.append(_item_hash_tags.to_dict())
+                _items.append(_item_hash_tags.to_dict() if _item_hash_tags is not None else None)
             _dict['hashTags'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in question_values (dict)
         _field_dict = {}
         if self.question_values:
             for _key_question_values in self.question_values:
-                if self.question_values[_key_question_values]:
-                    _field_dict[_key_question_values] = self.question_values[_key_question_values].to_dict()
+                _field_dict[_key_question_values] = self.question_values[_key_question_values].to_dict() if self.question_values[_key_question_values] is not None else None
             _dict['questionValues'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of poll
+        if self.poll:
+            _dict['poll'] = self.poll.to_dict()
         # set to None if commenter_email (nullable) is None
         # and model_fields_set contains the field
         if self.commenter_email is None and "commenter_email" in self.model_fields_set:
@@ -179,11 +181,12 @@ class CommentData(BaseModel):
             "autoplayDelayMS": obj.get("autoplayDelayMS"),
             "feedbackIds": obj.get("feedbackIds"),
             "questionValues": dict(
-                (_k, GifSearchResponseImagesInnerInner.from_dict(_v))
+                (_k, RecordStringStringOrNumberOrNumberArrayValue.from_dict(_v))
                 for _k, _v in obj["questionValues"].items()
             )
             if obj.get("questionValues") is not None
             else None,
+            "poll": CommentPollInput.from_dict(obj["poll"]) if obj.get("poll") is not None else None,
             "tos": obj.get("tos"),
             "botId": obj.get("botId")
         })

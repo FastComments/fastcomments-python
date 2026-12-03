@@ -36,14 +36,17 @@ class TestGetQuestionResultResponse(unittest.TestCase):
         if include_optional:
             return GetQuestionResultResponse(
                 status = 'success',
-                question_result = client.models.question_result.QuestionResult(
-                    _id = '', 
+                question_result = client.models.api_question_result.APIQuestionResult(
+                    id = '', 
                     tenant_id = '', 
                     url_id = '', 
                     anon_user_id = '', 
                     user_id = '', 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     value = 56, 
+                    values = [
+                        1.337
+                        ], 
                     comment_id = '', 
                     question_id = '', 
                     meta = [
@@ -52,20 +55,22 @@ class TestGetQuestionResultResponse(unittest.TestCase):
                             values = [
                                 ''
                                 ], )
-                        ], 
-                    ip_hash = '', )
+                        ], )
             )
         else:
             return GetQuestionResultResponse(
                 status = 'success',
-                question_result = client.models.question_result.QuestionResult(
-                    _id = '', 
+                question_result = client.models.api_question_result.APIQuestionResult(
+                    id = '', 
                     tenant_id = '', 
                     url_id = '', 
                     anon_user_id = '', 
                     user_id = '', 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     value = 56, 
+                    values = [
+                        1.337
+                        ], 
                     comment_id = '', 
                     question_id = '', 
                     meta = [
@@ -74,8 +79,7 @@ class TestGetQuestionResultResponse(unittest.TestCase):
                             values = [
                                 ''
                                 ], )
-                        ], 
-                    ip_hash = '', ),
+                        ], ),
         )
         """
 

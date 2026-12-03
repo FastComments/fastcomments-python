@@ -37,7 +37,7 @@ class TestBulkCreateHashTagsBody(unittest.TestCase):
             return BulkCreateHashTagsBody(
                 tenant_id = '',
                 tags = [
-                    client.models.bulk_create_hash_tags_body_tags_inner.BulkCreateHashTagsBody_tags_inner(
+                    client.models.bulk_create_hash_tags_body_tags_inner.BulkCreateHashTagsBodyTagsInner(
                         url = '', 
                         tag = '', )
                     ]
@@ -45,7 +45,7 @@ class TestBulkCreateHashTagsBody(unittest.TestCase):
         else:
             return BulkCreateHashTagsBody(
                 tags = [
-                    client.models.bulk_create_hash_tags_body_tags_inner.BulkCreateHashTagsBody_tags_inner(
+                    client.models.bulk_create_hash_tags_body_tags_inner.BulkCreateHashTagsBodyTagsInner(
                         url = '', 
                         tag = '', )
                     ],

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**email_template** | [**CustomEmailTemplate**](CustomEmailTemplate.md) |  | 
+**email_template** | [**APICustomEmailTemplate**](APICustomEmailTemplate.md) |  | 
 
 ## Example
 

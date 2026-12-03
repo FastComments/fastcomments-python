@@ -8,16 +8,19 @@ Name | Type | Description | Notes
 **name** | **str** |  | 
 **question** | **str** |  | 
 **help_text** | **str** |  | [optional] 
-**type** | **str** |  | 
+**type** | **str** | One of nps, slider, star, thumbs, choice, multi, emoji, scale. choice, multi, emoji and scale take their labels from customOptions (choice/multi 2-20 options, emoji/scale 3-7). | 
 **num_stars** | **float** |  | [optional] 
 **min** | **float** |  | [optional] 
 **max** | **float** |  | [optional] 
 **default_value** | **float** |  | [optional] 
 **label_negative** | **str** |  | [optional] 
 **label_positive** | **str** |  | [optional] 
-**custom_options** | [**List[QuestionConfigCustomOptionsInner]**](QuestionConfigCustomOptionsInner.md) |  | [optional] 
+**custom_options** | [**List[CreateQuestionConfigBodyCustomOptionsInner]**](CreateQuestionConfigBodyCustomOptionsInner.md) |  | [optional] 
 **sub_question_ids** | **List[str]** |  | [optional] 
 **always_show_sub_questions** | **bool** |  | [optional] 
+**sub_question_conditions** | [**List[SubQuestionCondition]**](SubQuestionCondition.md) | Show a sub-question only when this question&#39;s answer matches its rule. | [optional] 
+**comment_box_condition** | [**QuestionCondition**](QuestionCondition.md) |  | [optional] 
+**comment_box_prompt** | **str** | Comment box placeholder when commentBoxCondition reveals it. | [optional] 
 **reporting_order** | **float** |  | 
 
 ## Example

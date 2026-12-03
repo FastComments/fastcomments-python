@@ -24,6 +24,8 @@ from client.models.change_comment_pin_status_response import ChangeCommentPinSta
 from client.models.check_blocked_comments_response import CheckBlockedCommentsResponse
 from client.models.comment_data import CommentData
 from client.models.comment_text_update_request import CommentTextUpdateRequest
+from client.models.comment_translations_request import CommentTranslationsRequest
+from client.models.comment_translations_response import CommentTranslationsResponse
 from client.models.create_feed_post_params import CreateFeedPostParams
 from client.models.create_feed_post_response import CreateFeedPostResponse
 from client.models.create_v1_page_react import CreateV1PageReact
@@ -36,6 +38,7 @@ from client.models.get_event_log_response import GetEventLogResponse
 from client.models.get_gifs_search_response import GetGifsSearchResponse
 from client.models.get_gifs_trending_response import GetGifsTrendingResponse
 from client.models.get_my_notifications_response import GetMyNotificationsResponse
+from client.models.get_poll_voter_names_success_response import GetPollVoterNamesSuccessResponse
 from client.models.get_public_pages_response import GetPublicPagesResponse
 from client.models.get_translations_response import GetTranslationsResponse
 from client.models.get_user_notification_count_response import GetUserNotificationCountResponse
@@ -44,6 +47,7 @@ from client.models.get_v1_page_likes import GetV1PageLikes
 from client.models.get_v2_page_react_users_response import GetV2PageReactUsersResponse
 from client.models.get_v2_page_reacts import GetV2PageReacts
 from client.models.gif_get_large_response import GifGetLargeResponse
+from client.models.page_react_include_user_info import PageReactIncludeUserInfo
 from client.models.page_users_info_response import PageUsersInfoResponse
 from client.models.page_users_offline_response import PageUsersOfflineResponse
 from client.models.page_users_online_response import PageUsersOnlineResponse
@@ -69,6 +73,8 @@ from client.models.upload_image_response import UploadImageResponse
 from client.models.user_reacts_response import UserReactsResponse
 from client.models.vote_body_params import VoteBodyParams
 from client.models.vote_delete_response import VoteDeleteResponse
+from client.models.vote_poll_body import VotePollBody
+from client.models.vote_poll_response import VotePollResponse
 from client.models.vote_response import VoteResponse
 
 from client.api_client import ApiClient, RequestSerialized
@@ -83,6 +89,7 @@ class CreateCommentPublicOptions(BaseModel):
     """Optional parameters for create_comment_public."""
     session_id: Optional[StrictStr] = None
     sso: Optional[StrictStr] = None
+    locale: Optional[StrictStr] = None
 
 
 from pydantic import BaseModel
@@ -91,6 +98,24 @@ from pydantic import BaseModel
 class CreateFeedPostPublicOptions(BaseModel):
     """Optional parameters for create_feed_post_public."""
     broadcast_id: Optional[StrictStr] = None
+    sso: Optional[StrictStr] = None
+
+
+from pydantic import BaseModel
+
+
+class CreateV1PageReactOptions(BaseModel):
+    """Optional parameters for create_v1_page_react."""
+    title: Optional[StrictStr] = None
+    sso: Optional[StrictStr] = None
+
+
+from pydantic import BaseModel
+
+
+class CreateV2PageReactOptions(BaseModel):
+    """Optional parameters for create_v2_page_react."""
+    title: Optional[StrictStr] = None
     sso: Optional[StrictStr] = None
 
 
@@ -175,6 +200,8 @@ class GetCommentsPublicOptions(BaseModel):
     custom_config_str: Optional[StrictStr] = None
     after_comment_id: Optional[StrictStr] = None
     before_comment_id: Optional[StrictStr] = None
+    question_id: Optional[StrictStr] = None
+    question_value: Optional[StrictInt] = None
 
 
 from pydantic import BaseModel
@@ -243,6 +270,17 @@ class GetPagesPublicOptions(BaseModel):
 from pydantic import BaseModel
 
 
+class GetPollVotersOptions(BaseModel):
+    """Optional parameters for get_poll_voters."""
+    url_id: Optional[StrictStr] = None
+    page: Optional[StrictInt] = None
+    search: Optional[StrictStr] = None
+    sso: Optional[StrictStr] = None
+
+
+from pydantic import BaseModel
+
+
 class GetTranslationsOptions(BaseModel):
     """Optional parameters for get_translations."""
     locale: Optional[StrictStr] = None
@@ -274,6 +312,24 @@ class GetUserReactsPublicOptions(BaseModel):
     """Optional parameters for get_user_reacts_public."""
     post_ids: Optional[List[StrictStr]] = None
     sso: Optional[StrictStr] = None
+
+
+from pydantic import BaseModel
+
+
+class GetV1PageLikesOptions(BaseModel):
+    """Optional parameters for get_v1_page_likes."""
+    sso: Optional[StrictStr] = None
+    include_user_info: Annotated[Optional[PageReactIncludeUserInfo], Field(description="When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles.")] = None
+
+
+from pydantic import BaseModel
+
+
+class GetV2PageReactsOptions(BaseModel):
+    """Optional parameters for get_v2_page_reacts."""
+    sso: Optional[StrictStr] = None
+    include_user_info: Annotated[Optional[PageReactIncludeUserInfo], Field(description="When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles.")] = None
 
 
 from pydantic import BaseModel
@@ -322,6 +378,15 @@ class SetCommentTextOptions(BaseModel):
 from pydantic import BaseModel
 
 
+class TranslateCommentsOptions(BaseModel):
+    """Optional parameters for translate_comments."""
+    sso: Optional[StrictStr] = None
+    locale: Optional[StrictStr] = None
+
+
+from pydantic import BaseModel
+
+
 class UpdateFeedPostPublicOptions(BaseModel):
     """Optional parameters for update_feed_post_public."""
     broadcast_id: Optional[StrictStr] = None
@@ -343,6 +408,16 @@ from pydantic import BaseModel
 class VoteCommentOptions(BaseModel):
     """Optional parameters for vote_comment."""
     session_id: Optional[StrictStr] = None
+    sso: Optional[StrictStr] = None
+
+
+from pydantic import BaseModel
+
+
+class VotePollOptions(BaseModel):
+    """Optional parameters for vote_poll."""
+    url_id: Optional[StrictStr] = None
+    broadcast_id: Optional[StrictStr] = None
     sso: Optional[StrictStr] = None
 
 
@@ -425,6 +500,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BlockSuccess",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -503,6 +579,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BlockSuccess",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -581,6 +658,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BlockSuccess",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -608,7 +686,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -635,7 +713,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -644,7 +722,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -654,7 +732,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -740,6 +818,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CheckBlockedCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -814,6 +893,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CheckBlockedCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -888,6 +968,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CheckBlockedCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -914,7 +995,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -941,7 +1022,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1034,6 +1115,7 @@ class PublicApi:
             comment_data=comment_data,
             session_id=options.session_id if options is not None else None,
             sso=options.sso if options is not None else None,
+            locale=options.locale if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1042,6 +1124,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SaveCommentsResponseWithPresence",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1117,6 +1200,7 @@ class PublicApi:
             comment_data=comment_data,
             session_id=options.session_id if options is not None else None,
             sso=options.sso if options is not None else None,
+            locale=options.locale if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1125,6 +1209,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SaveCommentsResponseWithPresence",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1200,6 +1285,7 @@ class PublicApi:
             comment_data=comment_data,
             session_id=options.session_id if options is not None else None,
             sso=options.sso if options is not None else None,
+            locale=options.locale if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1208,6 +1294,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SaveCommentsResponseWithPresence",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1224,6 +1311,7 @@ class PublicApi:
         comment_data,
         session_id,
         sso,
+        locale,
         _request_auth,
         _content_type,
         _headers,
@@ -1237,7 +1325,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1264,6 +1352,10 @@ class PublicApi:
             
             _query_params.append(('sso', sso))
             
+        if locale is not None:
+            
+            _query_params.append(('locale', locale))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -1272,7 +1364,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1281,7 +1373,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1291,7 +1383,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1378,6 +1470,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1453,6 +1546,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1528,6 +1622,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1555,7 +1650,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1582,7 +1677,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1591,7 +1686,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1601,7 +1696,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1630,7 +1725,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
-        title: Optional[StrictStr] = None,
+        options: Optional[CreateV1PageReactOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1651,8 +1746,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
-        :param title: (optional)
-        :type title: str, optional
+        :param options: Optional parameters for this operation.
+        :type options: CreateV1PageReactOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1678,7 +1773,8 @@ class PublicApi:
         _param = self._create_v1_page_react_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
-            title=title,
+            title=options.title if options is not None else None,
+            sso=options.sso if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1687,6 +1783,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1704,7 +1801,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
-        title: Optional[StrictStr] = None,
+        options: Optional[CreateV1PageReactOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1725,8 +1822,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
-        :param title: (optional)
-        :type title: str, optional
+        :param options: Optional parameters for this operation.
+        :type options: CreateV1PageReactOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1752,7 +1849,8 @@ class PublicApi:
         _param = self._create_v1_page_react_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
-            title=title,
+            title=options.title if options is not None else None,
+            sso=options.sso if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1761,6 +1859,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1778,7 +1877,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
-        title: Optional[StrictStr] = None,
+        options: Optional[CreateV1PageReactOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1799,8 +1898,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
-        :param title: (optional)
-        :type title: str, optional
+        :param options: Optional parameters for this operation.
+        :type options: CreateV1PageReactOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1826,7 +1925,8 @@ class PublicApi:
         _param = self._create_v1_page_react_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
-            title=title,
+            title=options.title if options is not None else None,
+            sso=options.sso if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1835,6 +1935,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1848,6 +1949,7 @@ class PublicApi:
         tenant_id,
         url_id,
         title,
+        sso,
         _request_auth,
         _content_type,
         _headers,
@@ -1861,7 +1963,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1880,13 +1982,17 @@ class PublicApi:
             
             _query_params.append(('title', title))
             
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1922,7 +2028,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
-        title: Optional[StrictStr] = None,
+        options: Optional[CreateV2PageReactOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1945,8 +2051,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
-        :param title: (optional)
-        :type title: str, optional
+        :param options: Optional parameters for this operation.
+        :type options: CreateV2PageReactOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1973,7 +2079,8 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
-            title=title,
+            title=options.title if options is not None else None,
+            sso=options.sso if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1982,6 +2089,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2000,7 +2108,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
-        title: Optional[StrictStr] = None,
+        options: Optional[CreateV2PageReactOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2023,8 +2131,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
-        :param title: (optional)
-        :type title: str, optional
+        :param options: Optional parameters for this operation.
+        :type options: CreateV2PageReactOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2051,7 +2159,8 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
-            title=title,
+            title=options.title if options is not None else None,
+            sso=options.sso if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2060,6 +2169,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2078,7 +2188,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
-        title: Optional[StrictStr] = None,
+        options: Optional[CreateV2PageReactOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2101,8 +2211,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
-        :param title: (optional)
-        :type title: str, optional
+        :param options: Optional parameters for this operation.
+        :type options: CreateV2PageReactOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2129,7 +2239,8 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
-            title=title,
+            title=options.title if options is not None else None,
+            sso=options.sso if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2138,6 +2249,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2152,6 +2264,7 @@ class PublicApi:
         url_id,
         id,
         title,
+        sso,
         _request_auth,
         _content_type,
         _headers,
@@ -2165,7 +2278,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2188,13 +2301,17 @@ class PublicApi:
             
             _query_params.append(('title', title))
             
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2291,6 +2408,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPIDeleteCommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2370,6 +2488,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPIDeleteCommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2449,6 +2568,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPIDeleteCommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2477,7 +2597,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2508,7 +2628,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2613,6 +2733,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteDeleteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2700,6 +2821,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteDeleteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2787,6 +2909,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteDeleteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2817,7 +2940,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2854,7 +2977,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2947,6 +3070,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DeleteFeedPostPublicResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3022,6 +3146,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DeleteFeedPostPublicResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3097,6 +3222,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DeleteFeedPostPublicResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3124,7 +3250,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3151,7 +3277,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3186,6 +3312,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3206,6 +3333,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3231,6 +3360,7 @@ class PublicApi:
         _param = self._delete_v1_page_react_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3239,6 +3369,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3256,6 +3387,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3276,6 +3408,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3301,6 +3435,7 @@ class PublicApi:
         _param = self._delete_v1_page_react_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3309,6 +3444,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3326,6 +3462,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3346,6 +3483,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3371,6 +3510,7 @@ class PublicApi:
         _param = self._delete_v1_page_react_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3379,6 +3519,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3391,6 +3532,7 @@ class PublicApi:
         self,
         tenant_id,
         url_id,
+        sso,
         _request_auth,
         _content_type,
         _headers,
@@ -3404,7 +3546,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3419,13 +3561,17 @@ class PublicApi:
             
             _query_params.append(('urlId', url_id))
             
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3461,6 +3607,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3483,6 +3630,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3509,6 +3658,7 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3517,6 +3667,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3535,6 +3686,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3557,6 +3709,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3583,6 +3737,7 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3591,6 +3746,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3609,6 +3765,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3631,6 +3788,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3657,6 +3816,7 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3665,6 +3825,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateV1PageReact",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3678,6 +3839,7 @@ class PublicApi:
         tenant_id,
         url_id,
         id,
+        sso,
         _request_auth,
         _content_type,
         _headers,
@@ -3691,7 +3853,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3710,13 +3872,17 @@ class PublicApi:
             
             _query_params.append(('id', id))
             
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3812,6 +3978,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3890,6 +4057,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3968,6 +4136,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3995,7 +4164,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4024,7 +4193,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4117,6 +4286,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPIGetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4192,6 +4362,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPIGetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4267,6 +4438,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPIGetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4294,7 +4466,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4321,7 +4493,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4417,6 +4589,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentVoteUserNamesSuccessResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4495,6 +4668,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentVoteUserNamesSuccessResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4573,6 +4747,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentVoteUserNamesSuccessResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4600,7 +4775,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4627,7 +4802,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4717,6 +4892,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentsForUserResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4789,6 +4965,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentsForUserResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4861,6 +5038,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentsForUserResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4891,7 +5069,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4934,7 +5112,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5044,6 +5222,8 @@ class PublicApi:
             custom_config_str=options.custom_config_str if options is not None else None,
             after_comment_id=options.after_comment_id if options is not None else None,
             before_comment_id=options.before_comment_id if options is not None else None,
+            question_id=options.question_id if options is not None else None,
+            question_value=options.question_value if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5052,6 +5232,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentsResponseWithPresencePublicComment",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5144,6 +5325,8 @@ class PublicApi:
             custom_config_str=options.custom_config_str if options is not None else None,
             after_comment_id=options.after_comment_id if options is not None else None,
             before_comment_id=options.before_comment_id if options is not None else None,
+            question_id=options.question_id if options is not None else None,
+            question_value=options.question_value if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5152,6 +5335,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentsResponseWithPresencePublicComment",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5244,6 +5428,8 @@ class PublicApi:
             custom_config_str=options.custom_config_str if options is not None else None,
             after_comment_id=options.after_comment_id if options is not None else None,
             before_comment_id=options.before_comment_id if options is not None else None,
+            question_id=options.question_id if options is not None else None,
+            question_value=options.question_value if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5252,6 +5438,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentsResponseWithPresencePublicComment",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5290,6 +5477,8 @@ class PublicApi:
         custom_config_str,
         after_comment_id,
         before_comment_id,
+        question_id,
+        question_value,
         _request_auth,
         _content_type,
         _headers,
@@ -5304,7 +5493,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5423,13 +5612,21 @@ class PublicApi:
             
             _query_params.append(('beforeCommentId', before_comment_id))
             
+        if question_id is not None:
+            
+            _query_params.append(('questionId', question_id))
+            
+        if question_value is not None:
+            
+            _query_params.append(('questionValue', question_value))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5530,6 +5727,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetEventLogResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5613,6 +5811,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetEventLogResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5696,6 +5895,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetEventLogResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5724,7 +5924,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5757,7 +5957,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5851,6 +6051,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicFeedPostsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5927,6 +6128,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicFeedPostsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6003,6 +6205,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicFeedPostsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6034,7 +6237,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6075,7 +6278,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6167,6 +6370,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FeedPostsStatsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6241,6 +6445,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FeedPostsStatsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6315,6 +6520,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FeedPostsStatsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6342,7 +6548,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6367,7 +6573,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6456,6 +6662,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GifGetLargeResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6527,6 +6734,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GifGetLargeResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6598,6 +6806,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GifGetLargeResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6623,7 +6832,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6644,7 +6853,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6739,6 +6948,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetGifsSearchResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6816,6 +7026,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetGifsSearchResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6893,6 +7104,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetGifsSearchResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6921,7 +7133,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6954,7 +7166,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -7215,7 +7427,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -7244,7 +7456,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -7345,6 +7557,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetEventLogResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7428,6 +7641,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetEventLogResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7511,6 +7725,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetEventLogResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7539,7 +7754,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -7572,7 +7787,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -7668,6 +7883,7 @@ class PublicApi:
             '200': "PageUsersOfflineResponse",
             '403': "APIError",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7746,6 +7962,7 @@ class PublicApi:
             '200': "PageUsersOfflineResponse",
             '403': "APIError",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7824,6 +8041,7 @@ class PublicApi:
             '200': "PageUsersOfflineResponse",
             '403': "APIError",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7851,7 +8069,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -7880,7 +8098,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -7976,6 +8194,7 @@ class PublicApi:
             '200': "PageUsersOnlineResponse",
             '403': "APIError",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8054,6 +8273,7 @@ class PublicApi:
             '200': "PageUsersOnlineResponse",
             '403': "APIError",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8132,6 +8352,7 @@ class PublicApi:
             '200': "PageUsersOnlineResponse",
             '403': "APIError",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8159,7 +8380,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -8188,7 +8409,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -8281,6 +8502,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetPublicPagesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8356,6 +8578,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetPublicPagesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8431,6 +8654,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetPublicPagesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8460,7 +8684,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -8497,7 +8721,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -8512,6 +8736,325 @@ class PublicApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/pages/{tenantId}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_poll_voters(
+        self,
+        tenant_id: StrictStr,
+        comment_id: StrictStr,
+        options: Optional[GetPollVotersOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GetPollVoterNamesSuccessResponse:
+        """get_poll_voters
+
+        Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param comment_id: (required)
+        :type comment_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetPollVotersOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_poll_voters_serialize(
+            tenant_id=tenant_id,
+            comment_id=comment_id,
+            url_id=options.url_id if options is not None else None,
+            page=options.page if options is not None else None,
+            search=options.search if options is not None else None,
+            sso=options.sso if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetPollVoterNamesSuccessResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_poll_voters_with_http_info(
+        self,
+        tenant_id: StrictStr,
+        comment_id: StrictStr,
+        options: Optional[GetPollVotersOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[GetPollVoterNamesSuccessResponse]:
+        """get_poll_voters
+
+        Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param comment_id: (required)
+        :type comment_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetPollVotersOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_poll_voters_serialize(
+            tenant_id=tenant_id,
+            comment_id=comment_id,
+            url_id=options.url_id if options is not None else None,
+            page=options.page if options is not None else None,
+            search=options.search if options is not None else None,
+            sso=options.sso if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetPollVoterNamesSuccessResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_poll_voters_without_preload_content(
+        self,
+        tenant_id: StrictStr,
+        comment_id: StrictStr,
+        options: Optional[GetPollVotersOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """get_poll_voters
+
+        Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param comment_id: (required)
+        :type comment_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetPollVotersOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_poll_voters_serialize(
+            tenant_id=tenant_id,
+            comment_id=comment_id,
+            url_id=options.url_id if options is not None else None,
+            page=options.page if options is not None else None,
+            search=options.search if options is not None else None,
+            sso=options.sso if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetPollVoterNamesSuccessResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_poll_voters_serialize(
+        self,
+        tenant_id,
+        comment_id,
+        url_id,
+        page,
+        search,
+        sso,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenantId'] = tenant_id
+        if comment_id is not None:
+            _path_params['commentId'] = comment_id
+        # process the query parameters
+        if url_id is not None:
+            
+            _query_params.append(('urlId', url_id))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/polls/{tenantId}/{commentId}/voters',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -8592,6 +9135,7 @@ class PublicApi:
             '200': "GetTranslationsResponse",
             '422': "APIError",
             '500': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8669,6 +9213,7 @@ class PublicApi:
             '200': "GetTranslationsResponse",
             '422': "APIError",
             '500': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8746,6 +9291,7 @@ class PublicApi:
             '200': "GetTranslationsResponse",
             '422': "APIError",
             '500': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8773,7 +9319,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -8800,7 +9346,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -8888,6 +9434,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserNotificationCountResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8958,6 +9505,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserNotificationCountResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9028,6 +9576,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserNotificationCountResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9053,7 +9602,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -9076,7 +9625,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -9174,6 +9723,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMyNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9254,6 +9804,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMyNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9334,6 +9885,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMyNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9369,7 +9921,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -9432,7 +9984,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -9525,6 +10077,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserPresenceStatusesResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9600,6 +10153,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserPresenceStatusesResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9675,6 +10229,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserPresenceStatusesResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9701,7 +10256,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -9728,7 +10283,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -9817,6 +10372,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UserReactsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9888,6 +10444,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UserReactsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9959,6 +10516,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UserReactsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9986,7 +10544,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -10011,7 +10569,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -10101,6 +10659,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PageUsersInfoResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10173,6 +10732,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PageUsersInfoResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10245,6 +10805,7 @@ class PublicApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PageUsersInfoResponse",
             '422': "APIError",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10270,7 +10831,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -10291,7 +10852,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -10326,6 +10887,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        options: Optional[GetV1PageLikesOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10346,6 +10908,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetV1PageLikesOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -10371,6 +10935,8 @@ class PublicApi:
         _param = self._get_v1_page_likes_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=options.sso if options is not None else None,
+            include_user_info=options.include_user_info if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -10379,6 +10945,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1PageLikes",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10396,6 +10963,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        options: Optional[GetV1PageLikesOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10416,6 +10984,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetV1PageLikesOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -10441,6 +11011,8 @@ class PublicApi:
         _param = self._get_v1_page_likes_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=options.sso if options is not None else None,
+            include_user_info=options.include_user_info if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -10449,6 +11021,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1PageLikes",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10466,6 +11039,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        options: Optional[GetV1PageLikesOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10486,6 +11060,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetV1PageLikesOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -10511,6 +11087,8 @@ class PublicApi:
         _param = self._get_v1_page_likes_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=options.sso if options is not None else None,
+            include_user_info=options.include_user_info if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -10519,6 +11097,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1PageLikes",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10531,6 +11110,8 @@ class PublicApi:
         self,
         tenant_id,
         url_id,
+        sso,
+        include_user_info,
         _request_auth,
         _content_type,
         _headers,
@@ -10544,7 +11125,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -10559,13 +11140,21 @@ class PublicApi:
             
             _query_params.append(('urlId', url_id))
             
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
+        if include_user_info is not None:
+            
+            _query_params.append(('includeUserInfo', include_user_info.value))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -10601,6 +11190,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10623,6 +11213,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -10649,6 +11241,7 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -10657,6 +11250,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV2PageReactUsersResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10675,6 +11269,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10697,6 +11292,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -10723,6 +11320,7 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -10731,6 +11329,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV2PageReactUsersResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10749,6 +11348,7 @@ class PublicApi:
         tenant_id: StrictStr,
         url_id: StrictStr,
         id: StrictStr,
+        sso: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10771,6 +11371,8 @@ class PublicApi:
         :type url_id: str
         :param id: (required)
         :type id: str
+        :param sso: (optional)
+        :type sso: str, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -10797,6 +11399,7 @@ class PublicApi:
             tenant_id=tenant_id,
             url_id=url_id,
             id=id,
+            sso=sso,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -10805,6 +11408,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV2PageReactUsersResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10818,6 +11422,7 @@ class PublicApi:
         tenant_id,
         url_id,
         id,
+        sso,
         _request_auth,
         _content_type,
         _headers,
@@ -10831,7 +11436,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -10850,13 +11455,17 @@ class PublicApi:
             
             _query_params.append(('id', id))
             
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -10891,6 +11500,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        options: Optional[GetV2PageReactsOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10911,6 +11521,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetV2PageReactsOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -10936,6 +11548,8 @@ class PublicApi:
         _param = self._get_v2_page_reacts_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=options.sso if options is not None else None,
+            include_user_info=options.include_user_info if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -10944,6 +11558,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV2PageReacts",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10961,6 +11576,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        options: Optional[GetV2PageReactsOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -10981,6 +11597,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetV2PageReactsOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -11006,6 +11624,8 @@ class PublicApi:
         _param = self._get_v2_page_reacts_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=options.sso if options is not None else None,
+            include_user_info=options.include_user_info if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -11014,6 +11634,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV2PageReacts",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11031,6 +11652,7 @@ class PublicApi:
         self,
         tenant_id: StrictStr,
         url_id: StrictStr,
+        options: Optional[GetV2PageReactsOptions] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11051,6 +11673,8 @@ class PublicApi:
         :type tenant_id: str
         :param url_id: (required)
         :type url_id: str
+        :param options: Optional parameters for this operation.
+        :type options: GetV2PageReactsOptions, optional
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -11076,6 +11700,8 @@ class PublicApi:
         _param = self._get_v2_page_reacts_serialize(
             tenant_id=tenant_id,
             url_id=url_id,
+            sso=options.sso if options is not None else None,
+            include_user_info=options.include_user_info if options is not None else None,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -11084,6 +11710,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV2PageReacts",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11096,6 +11723,8 @@ class PublicApi:
         self,
         tenant_id,
         url_id,
+        sso,
+        include_user_info,
         _request_auth,
         _content_type,
         _headers,
@@ -11109,7 +11738,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -11124,13 +11753,21 @@ class PublicApi:
             
             _query_params.append(('urlId', url_id))
             
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
+        if include_user_info is not None:
+            
+            _query_params.append(('includeUserInfo', include_user_info.value))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -11226,6 +11863,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11304,6 +11942,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11382,6 +12021,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11409,7 +12049,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -11436,7 +12076,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -11663,7 +12303,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -11678,7 +12318,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -11774,6 +12414,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ChangeCommentPinStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11852,6 +12493,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ChangeCommentPinStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11930,6 +12572,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ChangeCommentPinStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11957,7 +12600,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -11984,7 +12627,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -12082,6 +12725,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ReactFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12162,6 +12806,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ReactFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12242,6 +12887,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ReactFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12271,7 +12917,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -12304,7 +12950,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -12313,7 +12959,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -12323,7 +12969,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -12405,6 +13051,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResetUserNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12475,6 +13122,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResetUserNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12545,6 +13193,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResetUserNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12570,7 +13219,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -12593,7 +13242,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -12686,6 +13335,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResetUserNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12761,6 +13411,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResetUserNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12836,6 +13487,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ResetUserNotificationsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12866,7 +13518,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -12909,7 +13561,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -13004,6 +13656,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchUsersResult",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13081,6 +13734,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchUsersResult",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13158,6 +13812,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchUsersResult",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13188,7 +13843,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -13225,7 +13880,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -13326,6 +13981,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPISetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13409,6 +14065,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPISetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13492,6 +14149,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PublicAPISetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13521,7 +14179,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -13554,7 +14212,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -13563,7 +14221,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -13573,7 +14231,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -13582,6 +14240,339 @@ class PublicApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/comments/{tenantId}/{commentId}/update-text',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def translate_comments(
+        self,
+        tenant_id: StrictStr,
+        url_id: StrictStr,
+        comment_translations_request: CommentTranslationsRequest,
+        options: Optional[TranslateCommentsOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CommentTranslationsResponse:
+        """translate_comments
+
+        Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param url_id: (required)
+        :type url_id: str
+        :param comment_translations_request: (required)
+        :type comment_translations_request: CommentTranslationsRequest
+        :param options: Optional parameters for this operation.
+        :type options: TranslateCommentsOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._translate_comments_serialize(
+            tenant_id=tenant_id,
+            url_id=url_id,
+            comment_translations_request=comment_translations_request,
+            sso=options.sso if options is not None else None,
+            locale=options.locale if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CommentTranslationsResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def translate_comments_with_http_info(
+        self,
+        tenant_id: StrictStr,
+        url_id: StrictStr,
+        comment_translations_request: CommentTranslationsRequest,
+        options: Optional[TranslateCommentsOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CommentTranslationsResponse]:
+        """translate_comments
+
+        Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param url_id: (required)
+        :type url_id: str
+        :param comment_translations_request: (required)
+        :type comment_translations_request: CommentTranslationsRequest
+        :param options: Optional parameters for this operation.
+        :type options: TranslateCommentsOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._translate_comments_serialize(
+            tenant_id=tenant_id,
+            url_id=url_id,
+            comment_translations_request=comment_translations_request,
+            sso=options.sso if options is not None else None,
+            locale=options.locale if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CommentTranslationsResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def translate_comments_without_preload_content(
+        self,
+        tenant_id: StrictStr,
+        url_id: StrictStr,
+        comment_translations_request: CommentTranslationsRequest,
+        options: Optional[TranslateCommentsOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """translate_comments
+
+        Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param url_id: (required)
+        :type url_id: str
+        :param comment_translations_request: (required)
+        :type comment_translations_request: CommentTranslationsRequest
+        :param options: Optional parameters for this operation.
+        :type options: TranslateCommentsOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._translate_comments_serialize(
+            tenant_id=tenant_id,
+            url_id=url_id,
+            comment_translations_request=comment_translations_request,
+            sso=options.sso if options is not None else None,
+            locale=options.locale if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CommentTranslationsResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _translate_comments_serialize(
+        self,
+        tenant_id,
+        url_id,
+        comment_translations_request,
+        sso,
+        locale,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenantId'] = tenant_id
+        # process the query parameters
+        if url_id is not None:
+            
+            _query_params.append(('urlId', url_id))
+            
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
+        if locale is not None:
+            
+            _query_params.append(('locale', locale))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if comment_translations_request is not None:
+            _body_params = comment_translations_request
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/comments/{tenantId}/translations',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -13663,6 +14654,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UnblockSuccess",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13741,6 +14733,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UnblockSuccess",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13819,6 +14812,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UnblockSuccess",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13846,7 +14840,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -13873,7 +14867,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -13882,7 +14876,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -13892,7 +14886,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -13982,6 +14976,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14060,6 +15055,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14138,6 +15134,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14165,7 +15162,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -14192,7 +15189,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -14288,6 +15285,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ChangeCommentPinStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14366,6 +15364,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ChangeCommentPinStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14444,6 +15443,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ChangeCommentPinStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14471,7 +15471,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -14498,7 +15498,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -14595,6 +15595,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14674,6 +15675,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14753,6 +15755,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "CreateFeedPostResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -14781,7 +15784,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -14810,7 +15813,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -14819,7 +15822,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -14829,7 +15832,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -14924,6 +15927,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationCommentSubscriptionStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15007,6 +16011,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationCommentSubscriptionStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15090,6 +16095,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationCommentSubscriptionStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15118,7 +16124,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -15149,7 +16155,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -15254,6 +16260,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationPageSubscriptionStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15341,6 +16348,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationPageSubscriptionStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15428,6 +16436,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationPageSubscriptionStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15457,7 +16466,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -15494,7 +16503,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -15590,6 +16599,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15668,6 +16678,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15746,6 +16757,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateUserNotificationStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15773,7 +16785,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -15800,7 +16812,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -16073,7 +17085,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -16100,7 +17112,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -16109,7 +17121,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -16119,7 +17131,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -16218,6 +17230,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -16305,6 +17318,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -16392,6 +17406,7 @@ class PublicApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -16422,7 +17437,7 @@ class PublicApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -16459,7 +17474,7 @@ class PublicApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -16468,7 +17483,7 @@ class PublicApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -16478,7 +17493,7 @@ class PublicApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -16487,6 +17502,342 @@ class PublicApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/comments/{tenantId}/{commentId}/vote',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def vote_poll(
+        self,
+        tenant_id: StrictStr,
+        comment_id: StrictStr,
+        vote_poll_body: VotePollBody,
+        options: Optional[VotePollOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> VotePollResponse:
+        """vote_poll
+
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param comment_id: (required)
+        :type comment_id: str
+        :param vote_poll_body: (required)
+        :type vote_poll_body: VotePollBody
+        :param options: Optional parameters for this operation.
+        :type options: VotePollOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._vote_poll_serialize(
+            tenant_id=tenant_id,
+            comment_id=comment_id,
+            vote_poll_body=vote_poll_body,
+            url_id=options.url_id if options is not None else None,
+            broadcast_id=options.broadcast_id if options is not None else None,
+            sso=options.sso if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "VotePollResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def vote_poll_with_http_info(
+        self,
+        tenant_id: StrictStr,
+        comment_id: StrictStr,
+        vote_poll_body: VotePollBody,
+        options: Optional[VotePollOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[VotePollResponse]:
+        """vote_poll
+
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param comment_id: (required)
+        :type comment_id: str
+        :param vote_poll_body: (required)
+        :type vote_poll_body: VotePollBody
+        :param options: Optional parameters for this operation.
+        :type options: VotePollOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._vote_poll_serialize(
+            tenant_id=tenant_id,
+            comment_id=comment_id,
+            vote_poll_body=vote_poll_body,
+            url_id=options.url_id if options is not None else None,
+            broadcast_id=options.broadcast_id if options is not None else None,
+            sso=options.sso if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "VotePollResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def vote_poll_without_preload_content(
+        self,
+        tenant_id: StrictStr,
+        comment_id: StrictStr,
+        vote_poll_body: VotePollBody,
+        options: Optional[VotePollOptions] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """vote_poll
+
+
+        :param tenant_id: (required)
+        :type tenant_id: str
+        :param comment_id: (required)
+        :type comment_id: str
+        :param vote_poll_body: (required)
+        :type vote_poll_body: VotePollBody
+        :param options: Optional parameters for this operation.
+        :type options: VotePollOptions, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._vote_poll_serialize(
+            tenant_id=tenant_id,
+            comment_id=comment_id,
+            vote_poll_body=vote_poll_body,
+            url_id=options.url_id if options is not None else None,
+            broadcast_id=options.broadcast_id if options is not None else None,
+            sso=options.sso if options is not None else None,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "VotePollResponse",
+            'default': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _vote_poll_serialize(
+        self,
+        tenant_id,
+        comment_id,
+        vote_poll_body,
+        url_id,
+        broadcast_id,
+        sso,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if tenant_id is not None:
+            _path_params['tenantId'] = tenant_id
+        if comment_id is not None:
+            _path_params['commentId'] = comment_id
+        # process the query parameters
+        if url_id is not None:
+            
+            _query_params.append(('urlId', url_id))
+            
+        if broadcast_id is not None:
+            
+            _query_params.append(('broadcastId', broadcast_id))
+            
+        if sso is not None:
+            
+            _query_params.append(('sso', sso))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if vote_poll_body is not None:
+            _body_params = vote_poll_body
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/polls/{tenantId}/{commentId}/vote',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

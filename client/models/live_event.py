@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from client.models.comment_poll_update import CommentPollUpdate
 from client.models.comment_user_badge_info import CommentUserBadgeInfo
 from client.models.feed_post import FeedPost
 from client.models.live_event_extra_info import LiveEventExtraInfo
@@ -44,6 +45,8 @@ class LiveEvent(BaseModel):
     vote: Optional[PubSubVote] = None
     comment: Optional[PubSubComment] = None
     feed_post: Optional[FeedPost] = Field(default=None, alias="feedPost")
+    comment_id: Optional[StrictStr] = Field(default=None, alias="commentId")
+    poll: Optional[CommentPollUpdate] = None
     extra_info: Optional[LiveEventExtraInfo] = Field(default=None, alias="extraInfo")
     config: Optional[Dict[str, Any]] = None
     is_closed: Optional[StrictBool] = Field(default=None, alias="isClosed")
@@ -51,7 +54,7 @@ class LiveEvent(BaseModel):
     ul: Optional[List[StrictStr]] = None
     sc: Optional[StrictInt] = None
     changes: Optional[Dict[str, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["type", "timestamp", "ts", "broadcastId", "userId", "badges", "notification", "vote", "comment", "feedPost", "extraInfo", "config", "isClosed", "uj", "ul", "sc", "changes"]
+    __properties: ClassVar[List[str]] = ["type", "timestamp", "ts", "broadcastId", "userId", "badges", "notification", "vote", "comment", "feedPost", "commentId", "poll", "extraInfo", "config", "isClosed", "uj", "ul", "sc", "changes"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,8 +99,7 @@ class LiveEvent(BaseModel):
         _items = []
         if self.badges:
             for _item_badges in self.badges:
-                if _item_badges:
-                    _items.append(_item_badges.to_dict())
+                _items.append(_item_badges.to_dict() if _item_badges is not None else None)
             _dict['badges'] = _items
         # override the default output from pydantic by calling `to_dict()` of notification
         if self.notification:
@@ -111,6 +113,9 @@ class LiveEvent(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of feed_post
         if self.feed_post:
             _dict['feedPost'] = self.feed_post.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of poll
+        if self.poll:
+            _dict['poll'] = self.poll.to_dict()
         # override the default output from pydantic by calling `to_dict()` of extra_info
         if self.extra_info:
             _dict['extraInfo'] = self.extra_info.to_dict()
@@ -136,6 +141,8 @@ class LiveEvent(BaseModel):
             "vote": PubSubVote.from_dict(obj["vote"]) if obj.get("vote") is not None else None,
             "comment": PubSubComment.from_dict(obj["comment"]) if obj.get("comment") is not None else None,
             "feedPost": FeedPost.from_dict(obj["feedPost"]) if obj.get("feedPost") is not None else None,
+            "commentId": obj.get("commentId"),
+            "poll": CommentPollUpdate.from_dict(obj["poll"]) if obj.get("poll") is not None else None,
             "extraInfo": LiveEventExtraInfo.from_dict(obj["extraInfo"]) if obj.get("extraInfo") is not None else None,
             "config": obj.get("config"),
             "isClosed": obj.get("isClosed"),

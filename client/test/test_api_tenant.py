@@ -73,7 +73,8 @@ class TestAPITenant(unittest.TestCase):
                     zip = '', 
                     country = '', 
                     currency = '', 
-                    email = '', ),
+                    email = '', 
+                    vat_id = '', ),
                 stripe_customer_id = '',
                 stripe_subscription_id = '',
                 stripe_plan_id = '',
@@ -87,6 +88,7 @@ class TestAPITenant(unittest.TestCase):
                 send_profane_to_spam = True,
                 has_flex_pricing = True,
                 has_auditing = True,
+                has_debranding = True,
                 flex_last_billed_amount = 1.337,
                 de_anon_ip_addr = 1.337,
                 meta = {

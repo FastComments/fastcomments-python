@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**badges** | [**List[UserBadge]**](UserBadge.md) |  | 
+**badges** | [**List[ModerationUserBadge]**](ModerationUserBadge.md) |  | 
 **status** | [**APIStatus**](APIStatus.md) |  | 
 
 ## Example

@@ -133,13 +133,23 @@ class TestLiveEvent(unittest.TestCase):
                         'key' : 56
                         }, 
                     comment_count = 56, ),
-                extra_info = client.models.live_event_extra_info.LiveEvent_extraInfo(
+                comment_id = '',
+                poll = client.models.comment_poll_update.CommentPollUpdate(
+                    options = [
+                        client.models.comment_poll_option.CommentPollOption(
+                            id = '', 
+                            label = '', 
+                            votes = 56, )
+                        ], 
+                    total_votes = 56, 
+                    closes_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
+                extra_info = client.models.live_event_extra_info.LiveEventExtraInfo(
                     comment_positions = {
-                        'key' : client.models.record_string__before_string_or_null__after_string_or_null___value.Record_string__before_string_or_null__after_string_or_null___value(
+                        'key' : client.models.record_string_before_string_or_null_after_string_or_null_value.RecordStringBeforeStringOrNullAfterStringOrNullValue(
                             after = '', 
                             before = '', )
                         }, ),
-                config = None,
+                config = { },
                 is_closed = True,
                 uj = [
                     ''

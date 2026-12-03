@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **vote** | [**PubSubVote**](PubSubVote.md) |  | [optional] 
 **comment** | [**PubSubComment**](PubSubComment.md) |  | [optional] 
 **feed_post** | [**FeedPost**](FeedPost.md) |  | [optional] 
+**comment_id** | **str** |  | [optional] 
+**poll** | [**CommentPollUpdate**](CommentPollUpdate.md) |  | [optional] 
 **extra_info** | [**LiveEventExtraInfo**](LiveEventExtraInfo.md) |  | [optional] 
 **config** | **object** |  | [optional] 
 **is_closed** | **bool** |  | [optional] 

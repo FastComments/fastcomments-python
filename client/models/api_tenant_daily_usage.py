@@ -19,7 +19,7 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,24 +29,24 @@ class APITenantDailyUsage(BaseModel):
     APITenantDailyUsage
     """ # noqa: E501
     id: StrictStr
-    tenant_id: StrictStr = Field(alias="tenantId")
+    tenant_id: Optional[StrictStr] = Field(default=None, alias="tenantId")
     year_number: Union[StrictFloat, StrictInt] = Field(alias="yearNumber")
     month_number: Union[StrictFloat, StrictInt] = Field(alias="monthNumber")
     day_number: Union[StrictFloat, StrictInt] = Field(alias="dayNumber")
-    comment_fetch_count: Union[StrictFloat, StrictInt] = Field(alias="commentFetchCount")
-    comment_create_count: Union[StrictFloat, StrictInt] = Field(alias="commentCreateCount")
-    conversation_create_count: Union[StrictFloat, StrictInt] = Field(alias="conversationCreateCount")
-    vote_count: Union[StrictFloat, StrictInt] = Field(alias="voteCount")
-    account_created_count: Union[StrictFloat, StrictInt] = Field(alias="accountCreatedCount")
-    user_mention_search: Union[StrictFloat, StrictInt] = Field(alias="userMentionSearch")
-    hash_tag_search: Union[StrictFloat, StrictInt] = Field(alias="hashTagSearch")
-    gif_search_trending: Union[StrictFloat, StrictInt] = Field(alias="gifSearchTrending")
-    gif_search: Union[StrictFloat, StrictInt] = Field(alias="gifSearch")
-    api_credits_used: Union[StrictFloat, StrictInt] = Field(alias="apiCreditsUsed")
+    comment_fetch_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="commentFetchCount")
+    comment_create_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="commentCreateCount")
+    conversation_create_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="conversationCreateCount")
+    vote_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="voteCount")
+    account_created_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="accountCreatedCount")
+    user_mention_search: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="userMentionSearch")
+    hash_tag_search: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="hashTagSearch")
+    gif_search_trending: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="gifSearchTrending")
+    gif_search: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="gifSearch")
+    api_credits_used: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="apiCreditsUsed")
     created_at: datetime = Field(alias="createdAt")
-    billed: StrictBool
-    ignored: StrictBool
-    api_error_count: Union[StrictFloat, StrictInt] = Field(alias="apiErrorCount")
+    billed: Optional[StrictBool] = None
+    ignored: Optional[StrictBool] = None
+    api_error_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="apiErrorCount")
     __properties: ClassVar[List[str]] = ["id", "tenantId", "yearNumber", "monthNumber", "dayNumber", "commentFetchCount", "commentCreateCount", "conversationCreateCount", "voteCount", "accountCreatedCount", "userMentionSearch", "hashTagSearch", "gifSearchTrending", "gifSearch", "apiCreditsUsed", "createdAt", "billed", "ignored", "apiErrorCount"]
 
     model_config = ConfigDict(

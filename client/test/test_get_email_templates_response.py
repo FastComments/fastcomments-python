@@ -37,8 +37,8 @@ class TestGetEmailTemplatesResponse(unittest.TestCase):
             return GetEmailTemplatesResponse(
                 status = 'success',
                 email_templates = [
-                    client.models.custom_email_template.CustomEmailTemplate(
-                        _id = '', 
+                    client.models.api_custom_email_template.APICustomEmailTemplate(
+                        id = '', 
                         tenant_id = '', 
                         email_template_id = '', 
                         display_name = '', 
@@ -47,20 +47,17 @@ class TestGetEmailTemplatesResponse(unittest.TestCase):
                         updated_by_user_id = '', 
                         domain = '', 
                         ejs = '', 
-                        translation_overrides_by_locale = {
-                            'key' : {
-                                'key' : ''
-                                }
-                            }, 
-                        test_data = null, )
+                        translation_overrides_by_locale = null, 
+                        test_data = null, 
+                        verified_redirect_url = '', )
                     ]
             )
         else:
             return GetEmailTemplatesResponse(
                 status = 'success',
                 email_templates = [
-                    client.models.custom_email_template.CustomEmailTemplate(
-                        _id = '', 
+                    client.models.api_custom_email_template.APICustomEmailTemplate(
+                        id = '', 
                         tenant_id = '', 
                         email_template_id = '', 
                         display_name = '', 
@@ -69,12 +66,9 @@ class TestGetEmailTemplatesResponse(unittest.TestCase):
                         updated_by_user_id = '', 
                         domain = '', 
                         ejs = '', 
-                        translation_overrides_by_locale = {
-                            'key' : {
-                                'key' : ''
-                                }
-                            }, 
-                        test_data = null, )
+                        translation_overrides_by_locale = null, 
+                        test_data = null, 
+                        verified_redirect_url = '', )
                     ],
         )
         """

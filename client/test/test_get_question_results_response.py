@@ -37,14 +37,17 @@ class TestGetQuestionResultsResponse(unittest.TestCase):
             return GetQuestionResultsResponse(
                 status = 'success',
                 question_results = [
-                    client.models.question_result.QuestionResult(
-                        _id = '', 
+                    client.models.api_question_result.APIQuestionResult(
+                        id = '', 
                         tenant_id = '', 
                         url_id = '', 
                         anon_user_id = '', 
                         user_id = '', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         value = 56, 
+                        values = [
+                            1.337
+                            ], 
                         comment_id = '', 
                         question_id = '', 
                         meta = [
@@ -53,22 +56,24 @@ class TestGetQuestionResultsResponse(unittest.TestCase):
                                 values = [
                                     ''
                                     ], )
-                            ], 
-                        ip_hash = '', )
+                            ], )
                     ]
             )
         else:
             return GetQuestionResultsResponse(
                 status = 'success',
                 question_results = [
-                    client.models.question_result.QuestionResult(
-                        _id = '', 
+                    client.models.api_question_result.APIQuestionResult(
+                        id = '', 
                         tenant_id = '', 
                         url_id = '', 
                         anon_user_id = '', 
                         user_id = '', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         value = 56, 
+                        values = [
+                            1.337
+                            ], 
                         comment_id = '', 
                         question_id = '', 
                         meta = [
@@ -77,8 +82,7 @@ class TestGetQuestionResultsResponse(unittest.TestCase):
                                 values = [
                                     ''
                                     ], )
-                            ], 
-                        ip_hash = '', )
+                            ], )
                     ],
         )
         """

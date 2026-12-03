@@ -37,8 +37,8 @@ class TestGetNotificationsResponse(unittest.TestCase):
             return GetNotificationsResponse(
                 status = 'success',
                 notifications = [
-                    client.models.user_notification.UserNotification(
-                        _id = '', 
+                    client.models.api_user_notification.APIUserNotification(
+                        id = '', 
                         tenant_id = '', 
                         user_id = '', 
                         anon_user_id = '', 
@@ -48,8 +48,6 @@ class TestGetNotificationsResponse(unittest.TestCase):
                         related_object_type = 0, 
                         related_object_id = '', 
                         viewed = True, 
-                        is_unread_message = True, 
-                        sent = True, 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         type = 0, 
                         from_comment_id = '', 
@@ -57,25 +55,15 @@ class TestGetNotificationsResponse(unittest.TestCase):
                         from_user_name = '', 
                         from_user_id = '', 
                         from_user_avatar_src = '', 
-                        opted_out = True, 
-                        count = 56, 
-                        related_ids = [
-                            ''
-                            ], 
-                        from_user_ids = [
-                            ''
-                            ], 
-                        from_user_names = [
-                            ''
-                            ], )
+                        opted_out = True, )
                     ]
             )
         else:
             return GetNotificationsResponse(
                 status = 'success',
                 notifications = [
-                    client.models.user_notification.UserNotification(
-                        _id = '', 
+                    client.models.api_user_notification.APIUserNotification(
+                        id = '', 
                         tenant_id = '', 
                         user_id = '', 
                         anon_user_id = '', 
@@ -85,8 +73,6 @@ class TestGetNotificationsResponse(unittest.TestCase):
                         related_object_type = 0, 
                         related_object_id = '', 
                         viewed = True, 
-                        is_unread_message = True, 
-                        sent = True, 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         type = 0, 
                         from_comment_id = '', 
@@ -94,17 +80,7 @@ class TestGetNotificationsResponse(unittest.TestCase):
                         from_user_name = '', 
                         from_user_id = '', 
                         from_user_avatar_src = '', 
-                        opted_out = True, 
-                        count = 56, 
-                        related_ids = [
-                            ''
-                            ], 
-                        from_user_ids = [
-                            ''
-                            ], 
-                        from_user_names = [
-                            ''
-                            ], )
+                        opted_out = True, )
                     ],
         )
         """

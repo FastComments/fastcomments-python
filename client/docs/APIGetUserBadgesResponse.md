@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**user_badges** | [**List[UserBadge]**](UserBadge.md) |  | 
+**user_badges** | [**List[APIUserBadge]**](APIUserBadge.md) |  | 
 
 ## Example
 

@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
+from client.models.api_hash_tag import APIHashTag
 from client.models.api_status import APIStatus
-from client.models.tenant_hash_tag import TenantHashTag
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class CreateHashTagResponse(BaseModel):
     CreateHashTagResponse
     """ # noqa: E501
     status: APIStatus
-    hash_tag: TenantHashTag = Field(alias="hashTag")
+    hash_tag: APIHashTag = Field(alias="hashTag")
     __properties: ClassVar[List[str]] = ["status", "hashTag"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class CreateHashTagResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "hashTag": TenantHashTag.from_dict(obj["hashTag"]) if obj.get("hashTag") is not None else None
+            "hashTag": APIHashTag.from_dict(obj["hashTag"]) if obj.get("hashTag") is not None else None
         })
         return _obj
 

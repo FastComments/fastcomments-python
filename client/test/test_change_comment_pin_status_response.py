@@ -36,7 +36,7 @@ class TestChangeCommentPinStatusResponse(unittest.TestCase):
         if include_optional:
             return ChangeCommentPinStatusResponse(
                 comment_positions = {
-                    'key' : client.models.record_string__before_string_or_null__after_string_or_null___value.Record_string__before_string_or_null__after_string_or_null___value(
+                    'key' : client.models.record_string_before_string_or_null_after_string_or_null_value.RecordStringBeforeStringOrNullAfterStringOrNullValue(
                         after = '', 
                         before = '', )
                     },
@@ -45,7 +45,7 @@ class TestChangeCommentPinStatusResponse(unittest.TestCase):
         else:
             return ChangeCommentPinStatusResponse(
                 comment_positions = {
-                    'key' : client.models.record_string__before_string_or_null__after_string_or_null___value.Record_string__before_string_or_null__after_string_or_null___value(
+                    'key' : client.models.record_string_before_string_or_null_after_string_or_null_value.RecordStringBeforeStringOrNullAfterStringOrNullValue(
                         after = '', 
                         before = '', )
                     },

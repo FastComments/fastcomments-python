@@ -17,6 +17,10 @@ Name | Type | Description | Notes
 **description** | **str** |  | [optional] 
 **server_start_date** | **datetime** |  | [optional] 
 **object_details** | **Dict[str, object]** | Construct a type with a set of properties K of type T | [optional] 
+**target_id** | **str** |  | [optional] 
+**target_label** | **str** |  | [optional] 
+**ua** | **str** |  | [optional] 
+**s_id_hashed** | **str** |  | [optional] 
 
 ## Example
 

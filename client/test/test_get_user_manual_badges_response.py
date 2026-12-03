@@ -36,52 +36,52 @@ class TestGetUserManualBadgesResponse(unittest.TestCase):
         if include_optional:
             return GetUserManualBadgesResponse(
                 badges = [
-                    client.models.user_badge.UserBadge(
-                        _id = '', 
-                        user_id = '', 
-                        badge_id = '', 
-                        from_tenant_id = '', 
+                    client.models.moderation_user_badge.ModerationUserBadge(
+                        order = 56, 
+                        displayed_on_comments = True, 
+                        url_id = '', 
+                        css_class = '', 
+                        text_color = '', 
+                        border_color = '', 
+                        background_color = '', 
+                        display_src = '', 
+                        display_label = '', 
+                        description = '', 
+                        veteran_user_threshold_millis = 56, 
+                        threshold = 56, 
+                        received_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         type = 56, 
-                        threshold = 56, 
-                        description = '', 
-                        display_label = '', 
-                        display_src = '', 
-                        background_color = '', 
-                        border_color = '', 
-                        text_color = '', 
-                        css_class = '', 
-                        veteran_user_threshold_millis = 56, 
-                        displayed_on_comments = True, 
-                        received_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        order = 56, 
-                        url_id = '', )
+                        from_tenant_id = '', 
+                        badge_id = '', 
+                        user_id = '', 
+                        _id = '', )
                     ],
                 status = 'success'
             )
         else:
             return GetUserManualBadgesResponse(
                 badges = [
-                    client.models.user_badge.UserBadge(
-                        _id = '', 
-                        user_id = '', 
-                        badge_id = '', 
-                        from_tenant_id = '', 
+                    client.models.moderation_user_badge.ModerationUserBadge(
+                        order = 56, 
+                        displayed_on_comments = True, 
+                        url_id = '', 
+                        css_class = '', 
+                        text_color = '', 
+                        border_color = '', 
+                        background_color = '', 
+                        display_src = '', 
+                        display_label = '', 
+                        description = '', 
+                        veteran_user_threshold_millis = 56, 
+                        threshold = 56, 
+                        received_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         type = 56, 
-                        threshold = 56, 
-                        description = '', 
-                        display_label = '', 
-                        display_src = '', 
-                        background_color = '', 
-                        border_color = '', 
-                        text_color = '', 
-                        css_class = '', 
-                        veteran_user_threshold_millis = 56, 
-                        displayed_on_comments = True, 
-                        received_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        order = 56, 
-                        url_id = '', )
+                        from_tenant_id = '', 
+                        badge_id = '', 
+                        user_id = '', 
+                        _id = '', )
                     ],
                 status = 'success',
         )

@@ -92,6 +92,12 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_create_agent_tenant(self) -> None:
+        """Test case for create_agent_tenant
+
+        """
+        pass
+
     def test_create_email_template(self) -> None:
         """Test case for create_email_template
 
@@ -106,6 +112,12 @@ class TestDefaultApi(unittest.TestCase):
 
     def test_create_moderator(self) -> None:
         """Test case for create_moderator
+
+        """
+        pass
+
+    def test_create_poll_vote(self) -> None:
+        """Test case for create_poll_vote
 
         """
         pass
@@ -164,6 +176,12 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_create_webhook(self) -> None:
+        """Test case for create_webhook
+
+        """
+        pass
+
     def test_delete_comment(self) -> None:
         """Test case for delete_comment
 
@@ -214,6 +232,18 @@ class TestDefaultApi(unittest.TestCase):
 
     def test_delete_pending_webhook_event(self) -> None:
         """Test case for delete_pending_webhook_event
+
+        """
+        pass
+
+    def test_delete_poll(self) -> None:
+        """Test case for delete_poll
+
+        """
+        pass
+
+    def test_delete_poll_vote(self) -> None:
+        """Test case for delete_poll_vote
 
         """
         pass
@@ -272,6 +302,12 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_webhook(self) -> None:
+        """Test case for delete_webhook
+
+        """
+        pass
+
     def test_flag_comment(self) -> None:
         """Test case for flag_comment
 
@@ -280,6 +316,18 @@ class TestDefaultApi(unittest.TestCase):
 
     def test_get_audit_logs(self) -> None:
         """Test case for get_audit_logs
+
+        """
+        pass
+
+    def test_get_batch_job(self) -> None:
+        """Test case for get_batch_job
+
+        """
+        pass
+
+    def test_get_batch_jobs(self) -> None:
+        """Test case for get_batch_jobs
 
         """
         pass
@@ -350,6 +398,12 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_get_me(self) -> None:
+        """Test case for get_me
+
+        """
+        pass
+
     def test_get_moderator(self) -> None:
         """Test case for get_moderator
 
@@ -380,6 +434,18 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_get_page_likes(self) -> None:
+        """Test case for get_page_likes
+
+        """
+        pass
+
+    def test_get_page_reacts(self) -> None:
+        """Test case for get_page_reacts
+
+        """
+        pass
+
     def test_get_pages(self) -> None:
         """Test case for get_pages
 
@@ -394,6 +460,24 @@ class TestDefaultApi(unittest.TestCase):
 
     def test_get_pending_webhook_events(self) -> None:
         """Test case for get_pending_webhook_events
+
+        """
+        pass
+
+    def test_get_poll(self) -> None:
+        """Test case for get_poll
+
+        """
+        pass
+
+    def test_get_poll_vote(self) -> None:
+        """Test case for get_poll_vote
+
+        """
+        pass
+
+    def test_get_poll_votes(self) -> None:
+        """Test case for get_poll_votes
 
         """
         pass
@@ -548,6 +632,24 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_get_webhook_sample_payloads(self) -> None:
+        """Test case for get_webhook_sample_payloads
+
+        """
+        pass
+
+    def test_get_webhooks(self) -> None:
+        """Test case for get_webhooks
+
+        """
+        pass
+
+    def test_migrate_pages(self) -> None:
+        """Test case for migrate_pages
+
+        """
+        pass
+
     def test_patch_domain_config(self) -> None:
         """Test case for patch_domain_config
 
@@ -566,6 +668,12 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_patch_poll(self) -> None:
+        """Test case for patch_poll
+
+        """
+        pass
+
     def test_patch_sso_user(self) -> None:
         """Test case for patch_sso_user
 
@@ -574,6 +682,12 @@ class TestDefaultApi(unittest.TestCase):
 
     def test_put_domain_config(self) -> None:
         """Test case for put_domain_config
+
+        """
+        pass
+
+    def test_put_poll(self) -> None:
+        """Test case for put_poll
 
         """
         pass
@@ -634,6 +748,12 @@ class TestDefaultApi(unittest.TestCase):
 
     def test_un_flag_comment(self) -> None:
         """Test case for un_flag_comment
+
+        """
+        pass
+
+    def test_undo_page_migrations(self) -> None:
+        """Test case for undo_page_migrations
 
         """
         pass

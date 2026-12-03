@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**feed_posts** | [**List[FeedPost]**](FeedPost.md) |  | 
+**feed_posts** | [**List[APIFeedPost]**](APIFeedPost.md) |  | 
 
 ## Example
 

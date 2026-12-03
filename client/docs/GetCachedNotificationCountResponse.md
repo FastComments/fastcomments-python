@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**data** | [**UserNotificationCount**](UserNotificationCount.md) |  | 
+**data** | [**APIUserNotificationCount**](APIUserNotificationCount.md) |  | 
 
 ## Example
 

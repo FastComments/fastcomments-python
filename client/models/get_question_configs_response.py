@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
+from client.models.api_question_config import APIQuestionConfig
 from client.models.api_status import APIStatus
-from client.models.question_config import QuestionConfig
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetQuestionConfigsResponse(BaseModel):
     GetQuestionConfigsResponse
     """ # noqa: E501
     status: APIStatus
-    question_configs: List[QuestionConfig] = Field(alias="questionConfigs")
+    question_configs: List[APIQuestionConfig] = Field(alias="questionConfigs")
     __properties: ClassVar[List[str]] = ["status", "questionConfigs"]
 
     model_config = ConfigDict(
@@ -76,8 +76,7 @@ class GetQuestionConfigsResponse(BaseModel):
         _items = []
         if self.question_configs:
             for _item_question_configs in self.question_configs:
-                if _item_question_configs:
-                    _items.append(_item_question_configs.to_dict())
+                _items.append(_item_question_configs.to_dict() if _item_question_configs is not None else None)
             _dict['questionConfigs'] = _items
         return _dict
 
@@ -92,7 +91,7 @@ class GetQuestionConfigsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "questionConfigs": [QuestionConfig.from_dict(_item) for _item in obj["questionConfigs"]] if obj.get("questionConfigs") is not None else None
+            "questionConfigs": [APIQuestionConfig.from_dict(_item) for _item in obj["questionConfigs"]] if obj.get("questionConfigs") is not None else None
         })
         return _obj
 

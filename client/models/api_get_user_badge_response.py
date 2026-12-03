@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from client.models.api_status import APIStatus
-from client.models.user_badge import UserBadge
+from client.models.api_user_badge import APIUserBadge
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class APIGetUserBadgeResponse(BaseModel):
     APIGetUserBadgeResponse
     """ # noqa: E501
     status: APIStatus
-    user_badge: UserBadge = Field(alias="userBadge")
+    user_badge: APIUserBadge = Field(alias="userBadge")
     __properties: ClassVar[List[str]] = ["status", "userBadge"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class APIGetUserBadgeResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "userBadge": UserBadge.from_dict(obj["userBadge"]) if obj.get("userBadge") is not None else None
+            "userBadge": APIUserBadge.from_dict(obj["userBadge"]) if obj.get("userBadge") is not None else None
         })
         return _obj
 

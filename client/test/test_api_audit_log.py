@@ -48,7 +48,11 @@ class TestAPIAuditLog(unittest.TestCase):
                 server_start_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 object_details = {
                     'key' : null
-                    }
+                    },
+                target_id = '',
+                target_label = '',
+                ua = '',
+                s_id_hashed = ''
             )
         else:
             return APIAuditLog(

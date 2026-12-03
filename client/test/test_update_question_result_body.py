@@ -39,6 +39,9 @@ class TestUpdateQuestionResultBody(unittest.TestCase):
                 anon_user_id = '',
                 user_id = '',
                 value = 1.337,
+                values = [
+                    1.337
+                    ],
                 comment_id = '',
                 question_id = '',
                 meta = [

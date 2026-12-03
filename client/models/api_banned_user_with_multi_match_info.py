@@ -83,8 +83,7 @@ class APIBannedUserWithMultiMatchInfo(BaseModel):
         _items = []
         if self.matches:
             for _item_matches in self.matches:
-                if _item_matches:
-                    _items.append(_item_matches.to_dict())
+                _items.append(_item_matches.to_dict() if _item_matches is not None else None)
             _dict['matches'] = _items
         # set to None if user_id (nullable) is None
         # and model_fields_set contains the field

@@ -35,6 +35,7 @@ class TestGetTranslationsResponse(unittest.TestCase):
         model = GetTranslationsResponse()
         if include_optional:
             return GetTranslationsResponse(
+                locale = '',
                 translations = {
                     'key' : ''
                     },
@@ -42,6 +43,7 @@ class TestGetTranslationsResponse(unittest.TestCase):
             )
         else:
             return GetTranslationsResponse(
+                locale = '',
                 translations = {
                     'key' : ''
                     },

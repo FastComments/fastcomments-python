@@ -37,6 +37,9 @@ class TestCreateQuestionResultBody(unittest.TestCase):
             return CreateQuestionResultBody(
                 url_id = '',
                 value = 1.337,
+                values = [
+                    1.337
+                    ],
                 question_id = '',
                 anon_user_id = '',
                 user_id = '',
@@ -52,7 +55,6 @@ class TestCreateQuestionResultBody(unittest.TestCase):
         else:
             return CreateQuestionResultBody(
                 url_id = '',
-                value = 1.337,
                 question_id = '',
         )
         """

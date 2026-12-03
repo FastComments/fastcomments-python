@@ -28,6 +28,7 @@ class ImportedSiteType(int, Enum):
     """
     NUMBER_0 = 0
     NUMBER_1 = 1
+    NUMBER_2 = 2
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

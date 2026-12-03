@@ -23,10 +23,13 @@ from client.models.comment_html_rendering_mode import CommentHTMLRenderingMode
 from client.models.comment_question_results_rendering_type import CommentQuestionResultsRenderingType
 from client.models.comment_questions_required import CommentQuestionsRequired
 from client.models.comment_thread_deletion_mode import CommentThreadDeletionMode
+from client.models.comment_translation_mode import CommentTranslationMode
 from client.models.commenter_name_formats import CommenterNameFormats
 from client.models.gif_rating import GifRating
 from client.models.image_content_profanity_level import ImageContentProfanityLevel
 from client.models.mention_auto_complete_mode import MentionAutoCompleteMode
+from client.models.poll_creation_mode import PollCreationMode
+from client.models.poll_voting_mode import PollVotingMode
 from client.models.question_rendering_type import QuestionRenderingType
 from client.models.question_sub_question_visibility import QuestionSubQuestionVisibility
 from client.models.question_when_save import QuestionWhenSave
@@ -50,10 +53,16 @@ class CustomConfigParameters(BaseModel):
     allow_anon_flag: Optional[StrictBool] = Field(default=None, alias="allowAnonFlag")
     allow_anon_votes: Optional[StrictBool] = Field(default=None, alias="allowAnonVotes")
     allowed_languages: Optional[List[StrictStr]] = Field(default=None, alias="allowedLanguages")
+    allow_simple_sso_admins: Optional[StrictBool] = Field(default=None, description="Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email.", alias="allowSimpleSSOAdmins")
+    auto_generate_username: Optional[StrictBool] = Field(default=None, description="Serve each new visitor a unique generated username as the prefilled defaultUsername.", alias="autoGenerateUsername")
+    auto_verify_simple_sso_comments: Optional[StrictBool] = Field(default=None, description="Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link.", alias="autoVerifySimpleSSOComments")
     collapse_replies: Optional[StrictBool] = Field(default=None, alias="collapseReplies")
     comment_count_format: Optional[StrictStr] = Field(default=None, alias="commentCountFormat")
     comment_html_rendering_mode: Optional[CommentHTMLRenderingMode] = Field(default=None, alias="commentHTMLRenderingMode")
+    comments_require_approval: Optional[StrictBool] = Field(default=None, description="Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped.", alias="commentsRequireApproval")
     comment_thread_delete_mode: Optional[CommentThreadDeletionMode] = Field(default=None, alias="commentThreadDeleteMode")
+    poll_creation: Optional[PollCreationMode] = Field(default=None, alias="pollCreation")
+    poll_voting: Optional[PollVotingMode] = Field(default=None, alias="pollVoting")
     commenter_name_format: Optional[CommenterNameFormats] = Field(default=None, alias="commenterNameFormat")
     count_above_toggle: Optional[StrictInt] = Field(default=None, alias="countAboveToggle")
     custom_css: Optional[StrictStr] = Field(default=None, alias="customCSS")
@@ -132,7 +141,8 @@ class CustomConfigParameters(BaseModel):
     ticket_max_file_size: Optional[StrictInt] = Field(default=None, alias="ticketMaxFileSize")
     ticket_auto_assign_user_ids: Optional[List[StrictStr]] = Field(default=None, alias="ticketAutoAssignUserIds")
     tos: Optional[TOSConfig] = None
-    __properties: ClassVar[List[str]] = ["absoluteAndRelativeDates", "absoluteDates", "allowAnon", "allowAnonFlag", "allowAnonVotes", "allowedLanguages", "collapseReplies", "commentCountFormat", "commentHTMLRenderingMode", "commentThreadDeleteMode", "commenterNameFormat", "countAboveToggle", "customCSS", "defaultAvatarSrc", "defaultSortDirection", "defaultUsername", "disableAutoAdminMigration", "disableAutoHashTagCreation", "disableBlocking", "disableCommenterCommentDelete", "disableCommenterCommentEdit", "disableEmailInputs", "disableLiveCommenting", "disableNotificationBell", "disableProfileComments", "disableProfileDirectMessages", "disableProfiles", "disableSuccessMessage", "disableToolbar", "disableUnverifiedLabel", "disableVoting", "enableCommenterLinks", "enableSearch", "enableSpoilers", "enableThirdPartyCookieBypass", "enableViewCounts", "enableVoteList", "enableWYSIWYG", "gifRating", "hasDarkBackground", "headerHTML", "hideAvatars", "hideCommentsUnderCountTextFormat", "imageContentProfanityLevel", "inputAfterComments", "limitCommentsByGroups", "locale", "maxCommentCharacterLength", "maxCommentCreatedCountPUPM", "noCustomConfig", "mentionAutoCompleteMode", "noImageUploads", "allowEmbeds", "allowedEmbedDomains", "noStyles", "pageSize", "readonly", "noNewRootComments", "requireSSO", "enableFChat", "enableResizeHandle", "restrictedLinkDomains", "showBadgesInTopBar", "showCommentSaveSuccess", "showLiveRightAway", "showQuestion", "spamRules", "ssoSecLvl", "translations", "useShowCommentsToggle", "useSingleLineCommentInput", "voteStyle", "widgetQuestionId", "widgetQuestionResultsStyle", "widgetQuestionShowBreakdown", "widgetQuestionStyle", "widgetQuestionWhenToSave", "widgetQuestionsRequired", "widgetSubQuestionVisibility", "wrap", "usersListLocation", "usersListIncludeOffline", "ticketBaseUrl", "ticketKBSearchEndpoint", "ticketFileUploadsEnabled", "ticketMaxFileSize", "ticketAutoAssignUserIds", "tos"]
+    comment_translation: Optional[CommentTranslationMode] = Field(default=None, alias="commentTranslation")
+    __properties: ClassVar[List[str]] = ["absoluteAndRelativeDates", "absoluteDates", "allowAnon", "allowAnonFlag", "allowAnonVotes", "allowedLanguages", "allowSimpleSSOAdmins", "autoGenerateUsername", "autoVerifySimpleSSOComments", "collapseReplies", "commentCountFormat", "commentHTMLRenderingMode", "commentsRequireApproval", "commentThreadDeleteMode", "pollCreation", "pollVoting", "commenterNameFormat", "countAboveToggle", "customCSS", "defaultAvatarSrc", "defaultSortDirection", "defaultUsername", "disableAutoAdminMigration", "disableAutoHashTagCreation", "disableBlocking", "disableCommenterCommentDelete", "disableCommenterCommentEdit", "disableEmailInputs", "disableLiveCommenting", "disableNotificationBell", "disableProfileComments", "disableProfileDirectMessages", "disableProfiles", "disableSuccessMessage", "disableToolbar", "disableUnverifiedLabel", "disableVoting", "enableCommenterLinks", "enableSearch", "enableSpoilers", "enableThirdPartyCookieBypass", "enableViewCounts", "enableVoteList", "enableWYSIWYG", "gifRating", "hasDarkBackground", "headerHTML", "hideAvatars", "hideCommentsUnderCountTextFormat", "imageContentProfanityLevel", "inputAfterComments", "limitCommentsByGroups", "locale", "maxCommentCharacterLength", "maxCommentCreatedCountPUPM", "noCustomConfig", "mentionAutoCompleteMode", "noImageUploads", "allowEmbeds", "allowedEmbedDomains", "noStyles", "pageSize", "readonly", "noNewRootComments", "requireSSO", "enableFChat", "enableResizeHandle", "restrictedLinkDomains", "showBadgesInTopBar", "showCommentSaveSuccess", "showLiveRightAway", "showQuestion", "spamRules", "ssoSecLvl", "translations", "useShowCommentsToggle", "useSingleLineCommentInput", "voteStyle", "widgetQuestionId", "widgetQuestionResultsStyle", "widgetQuestionShowBreakdown", "widgetQuestionStyle", "widgetQuestionWhenToSave", "widgetQuestionsRequired", "widgetSubQuestionVisibility", "wrap", "usersListLocation", "usersListIncludeOffline", "ticketBaseUrl", "ticketKBSearchEndpoint", "ticketFileUploadsEnabled", "ticketMaxFileSize", "ticketAutoAssignUserIds", "tos", "commentTranslation"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -177,8 +187,7 @@ class CustomConfigParameters(BaseModel):
         _items = []
         if self.spam_rules:
             for _item_spam_rules in self.spam_rules:
-                if _item_spam_rules:
-                    _items.append(_item_spam_rules.to_dict())
+                _items.append(_item_spam_rules.to_dict() if _item_spam_rules is not None else None)
             _dict['spamRules'] = _items
         # override the default output from pydantic by calling `to_dict()` of tos
         if self.tos:
@@ -197,6 +206,16 @@ class CustomConfigParameters(BaseModel):
         # and model_fields_set contains the field
         if self.comment_thread_delete_mode is None and "comment_thread_delete_mode" in self.model_fields_set:
             _dict['commentThreadDeleteMode'] = None
+
+        # set to None if poll_creation (nullable) is None
+        # and model_fields_set contains the field
+        if self.poll_creation is None and "poll_creation" in self.model_fields_set:
+            _dict['pollCreation'] = None
+
+        # set to None if poll_voting (nullable) is None
+        # and model_fields_set contains the field
+        if self.poll_voting is None and "poll_voting" in self.model_fields_set:
+            _dict['pollVoting'] = None
 
         # set to None if commenter_name_format (nullable) is None
         # and model_fields_set contains the field
@@ -273,6 +292,11 @@ class CustomConfigParameters(BaseModel):
         if self.translations is None and "translations" in self.model_fields_set:
             _dict['translations'] = None
 
+        # set to None if comment_translation (nullable) is None
+        # and model_fields_set contains the field
+        if self.comment_translation is None and "comment_translation" in self.model_fields_set:
+            _dict['commentTranslation'] = None
+
         return _dict
 
     @classmethod
@@ -291,10 +315,16 @@ class CustomConfigParameters(BaseModel):
             "allowAnonFlag": obj.get("allowAnonFlag"),
             "allowAnonVotes": obj.get("allowAnonVotes"),
             "allowedLanguages": obj.get("allowedLanguages"),
+            "allowSimpleSSOAdmins": obj.get("allowSimpleSSOAdmins"),
+            "autoGenerateUsername": obj.get("autoGenerateUsername"),
+            "autoVerifySimpleSSOComments": obj.get("autoVerifySimpleSSOComments"),
             "collapseReplies": obj.get("collapseReplies"),
             "commentCountFormat": obj.get("commentCountFormat"),
             "commentHTMLRenderingMode": obj.get("commentHTMLRenderingMode"),
+            "commentsRequireApproval": obj.get("commentsRequireApproval"),
             "commentThreadDeleteMode": obj.get("commentThreadDeleteMode"),
+            "pollCreation": obj.get("pollCreation"),
+            "pollVoting": obj.get("pollVoting"),
             "commenterNameFormat": obj.get("commenterNameFormat"),
             "countAboveToggle": obj.get("countAboveToggle"),
             "customCSS": obj.get("customCSS"),
@@ -372,7 +402,8 @@ class CustomConfigParameters(BaseModel):
             "ticketFileUploadsEnabled": obj.get("ticketFileUploadsEnabled"),
             "ticketMaxFileSize": obj.get("ticketMaxFileSize"),
             "ticketAutoAssignUserIds": obj.get("ticketAutoAssignUserIds"),
-            "tos": TOSConfig.from_dict(obj["tos"]) if obj.get("tos") is not None else None
+            "tos": TOSConfig.from_dict(obj["tos"]) if obj.get("tos") is not None else None,
+            "commentTranslation": obj.get("commentTranslation")
         })
         return _obj
 

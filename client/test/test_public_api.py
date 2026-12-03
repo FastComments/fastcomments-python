@@ -182,6 +182,12 @@ class TestPublicApi(unittest.TestCase):
         """
         pass
 
+    def test_get_poll_voters(self) -> None:
+        """Test case for get_poll_voters
+
+        """
+        pass
+
     def test_get_translations(self) -> None:
         """Test case for get_translations
 
@@ -284,6 +290,12 @@ class TestPublicApi(unittest.TestCase):
         """
         pass
 
+    def test_translate_comments(self) -> None:
+        """Test case for translate_comments
+
+        """
+        pass
+
     def test_un_block_comment_public(self) -> None:
         """Test case for un_block_comment_public
 
@@ -334,6 +346,12 @@ class TestPublicApi(unittest.TestCase):
 
     def test_vote_comment(self) -> None:
         """Test case for vote_comment
+
+        """
+        pass
+
+    def test_vote_poll(self) -> None:
+        """Test case for vote_poll
 
         """
         pass

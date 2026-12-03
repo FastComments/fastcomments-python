@@ -35,14 +35,14 @@ class TestGetDomainConfigsResponse(unittest.TestCase):
         model = GetDomainConfigsResponse()
         if include_optional:
             return GetDomainConfigsResponse(
-                configurations = client.models.configurations.configurations(),
-                status = client.models.status.status(),
+                configurations = client.models.configurations.Configurations(),
+                status = client.models.status.Status(),
                 reason = '',
                 code = ''
             )
         else:
             return GetDomainConfigsResponse(
-                status = client.models.status.status(),
+                status = client.models.status.Status(),
         )
         """
 

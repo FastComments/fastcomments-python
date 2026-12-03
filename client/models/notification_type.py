@@ -39,6 +39,8 @@ class NotificationType(int, Enum):
     NUMBER_82 = 82
     NUMBER_9 = 9
     NUMBER_10 = 10
+    NUMBER_11 = 11
+    NUMBER_12 = 12
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

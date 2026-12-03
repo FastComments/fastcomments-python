@@ -36,7 +36,7 @@ class TestModerationAPIGetCommentsResponse(unittest.TestCase):
         if include_optional:
             return ModerationAPIGetCommentsResponse(
                 status = 'success',
-                translations = None,
+                translations = { },
                 comments = [
                     client.models.moderation_api_comment.ModerationAPIComment(
                         is_local_deleted = True, 
@@ -118,7 +118,7 @@ class TestModerationAPIGetCommentsResponse(unittest.TestCase):
         else:
             return ModerationAPIGetCommentsResponse(
                 status = 'success',
-                translations = None,
+                translations = { },
                 comments = [
                     client.models.moderation_api_comment.ModerationAPIComment(
                         is_local_deleted = True, 

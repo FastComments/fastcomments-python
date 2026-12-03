@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**badges** | [**List[TenantBadge]**](TenantBadge.md) |  | 
+**badges** | [**List[ModerationTenantBadge]**](ModerationTenantBadge.md) |  | 
 **status** | [**APIStatus**](APIStatus.md) |  | 
 
 ## Example

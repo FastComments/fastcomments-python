@@ -76,8 +76,7 @@ class GetAuditLogsResponse(BaseModel):
         _items = []
         if self.audit_logs:
             for _item_audit_logs in self.audit_logs:
-                if _item_audit_logs:
-                    _items.append(_item_audit_logs.to_dict())
+                _items.append(_item_audit_logs.to_dict() if _item_audit_logs is not None else None)
             _dict['auditLogs'] = _items
         return _dict
 

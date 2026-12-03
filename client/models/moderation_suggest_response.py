@@ -78,15 +78,13 @@ class ModerationSuggestResponse(BaseModel):
         _items = []
         if self.pages:
             for _item_pages in self.pages:
-                if _item_pages:
-                    _items.append(_item_pages.to_dict())
+                _items.append(_item_pages.to_dict() if _item_pages is not None else None)
             _dict['pages'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in users (list)
         _items = []
         if self.users:
             for _item_users in self.users:
-                if _item_users:
-                    _items.append(_item_users.to_dict())
+                _items.append(_item_users.to_dict() if _item_users is not None else None)
             _dict['users'] = _items
         return _dict
 

@@ -74,8 +74,7 @@ class BulkAggregateQuestionResultsRequest(BaseModel):
         _items = []
         if self.aggregations:
             for _item_aggregations in self.aggregations:
-                if _item_aggregations:
-                    _items.append(_item_aggregations.to_dict())
+                _items.append(_item_aggregations.to_dict() if _item_aggregations is not None else None)
             _dict['aggregations'] = _items
         return _dict
 

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**moderators** | [**List[Moderator]**](Moderator.md) |  | 
+**moderators** | [**List[APIModerator]**](APIModerator.md) |  | 
 
 ## Example
 

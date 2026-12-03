@@ -76,8 +76,7 @@ class GetEmailTemplateDefinitionsResponse(BaseModel):
         _items = []
         if self.definitions:
             for _item_definitions in self.definitions:
-                if _item_definitions:
-                    _items.append(_item_definitions.to_dict())
+                _items.append(_item_definitions.to_dict() if _item_definitions is not None else None)
             _dict['definitions'] = _items
         return _dict
 

@@ -32,11 +32,12 @@ class UpdateQuestionResultBody(BaseModel):
     anon_user_id: Optional[StrictStr] = Field(default=None, alias="anonUserId")
     user_id: Optional[StrictStr] = Field(default=None, alias="userId")
     value: Optional[Union[StrictFloat, StrictInt]] = None
+    values: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="Selected option indexes for multi-choice questions.")
     comment_id: Optional[StrictStr] = Field(default=None, alias="commentId")
     question_id: Optional[StrictStr] = Field(default=None, alias="questionId")
     meta: Optional[List[MetaItem]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["urlId", "anonUserId", "userId", "value", "commentId", "questionId", "meta"]
+    __properties: ClassVar[List[str]] = ["urlId", "anonUserId", "userId", "value", "values", "commentId", "questionId", "meta"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,8 +84,7 @@ class UpdateQuestionResultBody(BaseModel):
         _items = []
         if self.meta:
             for _item_meta in self.meta:
-                if _item_meta:
-                    _items.append(_item_meta.to_dict())
+                _items.append(_item_meta.to_dict() if _item_meta is not None else None)
             _dict['meta'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
@@ -112,6 +112,7 @@ class UpdateQuestionResultBody(BaseModel):
             "anonUserId": obj.get("anonUserId"),
             "userId": obj.get("userId"),
             "value": obj.get("value"),
+            "values": obj.get("values"),
             "commentId": obj.get("commentId"),
             "questionId": obj.get("questionId"),
             "meta": [MetaItem.from_dict(_item) for _item in obj["meta"]] if obj.get("meta") is not None else None

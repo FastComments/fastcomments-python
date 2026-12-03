@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**tenant_packages** | [**List[TenantPackage]**](TenantPackage.md) |  | 
+**tenant_packages** | [**List[APITenantPackage]**](APITenantPackage.md) |  | 
 
 ## Example
 

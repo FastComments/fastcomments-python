@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
+from client.models.api_moderator import APIModerator
 from client.models.api_status import APIStatus
-from client.models.moderator import Moderator
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class CreateModeratorResponse(BaseModel):
     CreateModeratorResponse
     """ # noqa: E501
     status: APIStatus
-    moderator: Moderator
+    moderator: APIModerator
     __properties: ClassVar[List[str]] = ["status", "moderator"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class CreateModeratorResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "moderator": Moderator.from_dict(obj["moderator"]) if obj.get("moderator") is not None else None
+            "moderator": APIModerator.from_dict(obj["moderator"]) if obj.get("moderator") is not None else None
         })
         return _obj
 

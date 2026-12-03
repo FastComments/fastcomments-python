@@ -42,7 +42,6 @@ class TestUpdateTenantBody(unittest.TestCase):
                 payment_frequency = 1.337,
                 billing_info_valid = True,
                 billing_handled_externally = True,
-                created_by = '',
                 is_setup = True,
                 domain_configuration = [
                     client.models.api_domain_configuration.APIDomainConfiguration(
@@ -72,7 +71,8 @@ class TestUpdateTenantBody(unittest.TestCase):
                     zip = '', 
                     country = '', 
                     currency = '', 
-                    email = '', ),
+                    email = '', 
+                    vat_id = '', ),
                 stripe_customer_id = '',
                 stripe_subscription_id = '',
                 stripe_plan_id = '',

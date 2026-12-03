@@ -6,7 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url_id** | **str** |  | 
-**value** | **float** |  | 
+**value** | **float** | Required unless values is given. For multi-choice questions this is derived from values. | [optional] 
+**values** | **List[float]** | Selected option indexes for multi-choice questions. | [optional] 
 **question_id** | **str** |  | 
 **anon_user_id** | **str** |  | [optional] 
 **user_id** | **str** |  | [optional] 

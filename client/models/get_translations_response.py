@@ -28,9 +28,10 @@ class GetTranslationsResponse(BaseModel):
     """
     GetTranslationsResponse
     """ # noqa: E501
+    locale: StrictStr = Field(description="The locale the translations were resolved for. Clients use it to set text direction.")
     translations: Dict[str, StrictStr] = Field(description="Construct a type with a set of properties K of type T")
     status: APIStatus
-    __properties: ClassVar[List[str]] = ["translations", "status"]
+    __properties: ClassVar[List[str]] = ["locale", "translations", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +84,7 @@ class GetTranslationsResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "locale": obj.get("locale"),
             "translations": obj.get("translations"),
             "status": obj.get("status")
         })

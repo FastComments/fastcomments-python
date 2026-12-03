@@ -39,7 +39,7 @@ class TestAggregateResponse(unittest.TestCase):
                 data = [
                     null
                     ],
-                stats = client.models.aggregation_response_stats.AggregationResponse_stats(
+                stats = client.models.aggregation_response_stats.AggregationResponseStats(
                     time_ms = 56, 
                     scanned = 56, ),
                 reason = '',

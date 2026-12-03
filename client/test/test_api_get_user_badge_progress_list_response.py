@@ -37,36 +37,30 @@ class TestAPIGetUserBadgeProgressListResponse(unittest.TestCase):
             return APIGetUserBadgeProgressListResponse(
                 status = 'success',
                 user_badge_progresses = [
-                    client.models.user_badge_progress.UserBadgeProgress(
-                        _id = '', 
+                    client.models.api_user_badge_progress.APIUserBadgeProgress(
+                        id = '', 
                         tenant_id = '', 
                         user_id = '', 
                         first_comment_id = '', 
-                        first_comment_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        first_comment_date = 56, 
                         auto_trust_factor = 1.337, 
                         manual_trust_factor = 1.337, 
-                        progress = {
-                            'key' : 1.337
-                            }, 
-                        tos_accepted_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        progress = null, )
                     ]
             )
         else:
             return APIGetUserBadgeProgressListResponse(
                 status = 'success',
                 user_badge_progresses = [
-                    client.models.user_badge_progress.UserBadgeProgress(
-                        _id = '', 
+                    client.models.api_user_badge_progress.APIUserBadgeProgress(
+                        id = '', 
                         tenant_id = '', 
                         user_id = '', 
                         first_comment_id = '', 
-                        first_comment_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        first_comment_date = 56, 
                         auto_trust_factor = 1.337, 
                         manual_trust_factor = 1.337, 
-                        progress = {
-                            'key' : 1.337
-                            }, 
-                        tos_accepted_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        progress = null, )
                     ],
         )
         """

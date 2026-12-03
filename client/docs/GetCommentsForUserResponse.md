@@ -5,6 +5,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**status** | **str** |  | 
+**code** | **str** |  | [optional] 
+**reason** | **str** |  | [optional] 
+**comments** | [**List[PublicCommentWithPage]**](PublicCommentWithPage.md) |  | 
+**user** | [**UserSessionInfo**](UserSessionInfo.md) |  | [optional] 
+**includes_past_pages** | **bool** |  | [optional] 
+**is_demo** | **bool** |  | [optional] 
+**custom_config** | [**CustomConfigParameters**](CustomConfigParameters.md) |  | [optional] 
+**comment_count** | **int** |  | [optional] 
+**is_white_labeled** | **bool** |  | [optional] 
+**is_site_admin** | **bool** |  | [optional] 
+**is_prod** | **bool** |  | [optional] 
+**is_crawler** | **bool** |  | [optional] 
+**has_more** | **bool** |  | [optional] 
 **moderating_tenant_ids** | **List[str]** |  | [optional] 
 
 ## Example

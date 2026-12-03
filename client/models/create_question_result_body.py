@@ -29,14 +29,15 @@ class CreateQuestionResultBody(BaseModel):
     CreateQuestionResultBody
     """ # noqa: E501
     url_id: StrictStr = Field(alias="urlId")
-    value: Union[StrictFloat, StrictInt]
+    value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Required unless values is given. For multi-choice questions this is derived from values.")
+    values: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="Selected option indexes for multi-choice questions.")
     question_id: StrictStr = Field(alias="questionId")
     anon_user_id: Optional[StrictStr] = Field(default=None, alias="anonUserId")
     user_id: Optional[StrictStr] = Field(default=None, alias="userId")
     comment_id: Optional[StrictStr] = Field(default=None, alias="commentId")
     meta: Optional[List[MetaItem]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["urlId", "value", "questionId", "anonUserId", "userId", "commentId", "meta"]
+    __properties: ClassVar[List[str]] = ["urlId", "value", "values", "questionId", "anonUserId", "userId", "commentId", "meta"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,8 +84,7 @@ class CreateQuestionResultBody(BaseModel):
         _items = []
         if self.meta:
             for _item_meta in self.meta:
-                if _item_meta:
-                    _items.append(_item_meta.to_dict())
+                _items.append(_item_meta.to_dict() if _item_meta is not None else None)
             _dict['meta'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
@@ -110,6 +110,7 @@ class CreateQuestionResultBody(BaseModel):
         _obj = cls.model_validate({
             "urlId": obj.get("urlId"),
             "value": obj.get("value"),
+            "values": obj.get("values"),
             "questionId": obj.get("questionId"),
             "anonUserId": obj.get("anonUserId"),
             "userId": obj.get("userId"),

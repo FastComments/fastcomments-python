@@ -78,8 +78,7 @@ class GetPublicFeedPostsResponse(BaseModel):
         _items = []
         if self.feed_posts:
             for _item_feed_posts in self.feed_posts:
-                if _item_feed_posts:
-                    _items.append(_item_feed_posts.to_dict())
+                _items.append(_item_feed_posts.to_dict() if _item_feed_posts is not None else None)
             _dict['feedPosts'] = _items
         # override the default output from pydantic by calling `to_dict()` of user
         if self.user:

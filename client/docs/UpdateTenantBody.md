@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **payment_frequency** | **float** |  | [optional] 
 **billing_info_valid** | **bool** |  | [optional] 
 **billing_handled_externally** | **bool** |  | [optional] 
-**created_by** | **str** |  | [optional] 
 **is_setup** | **bool** |  | [optional] 
 **domain_configuration** | [**List[APIDomainConfiguration]**](APIDomainConfiguration.md) |  | [optional] 
 **billing_info** | [**BillingInfo**](BillingInfo.md) |  | [optional] 

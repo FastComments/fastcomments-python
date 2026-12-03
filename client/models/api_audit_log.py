@@ -28,7 +28,7 @@ class APIAuditLog(BaseModel):
     """
     APIAuditLog
     """ # noqa: E501
-    id: StrictStr = Field(alias="_id")
+    id: StrictStr
     user_id: Optional[StrictStr] = Field(default=None, alias="userId")
     username: Optional[StrictStr] = None
     resource_name: StrictStr = Field(alias="resourceName")
@@ -40,7 +40,11 @@ class APIAuditLog(BaseModel):
     description: Optional[StrictStr] = None
     server_start_date: Optional[datetime] = Field(default=None, alias="serverStartDate")
     object_details: Optional[Dict[str, Any]] = Field(default=None, description="Construct a type with a set of properties K of type T", alias="objectDetails")
-    __properties: ClassVar[List[str]] = ["_id", "userId", "username", "resourceName", "crudType", "from", "url", "ip", "when", "description", "serverStartDate", "objectDetails"]
+    target_id: Optional[StrictStr] = Field(default=None, alias="targetId")
+    target_label: Optional[StrictStr] = Field(default=None, alias="targetLabel")
+    ua: Optional[StrictStr] = None
+    s_id_hashed: Optional[StrictStr] = Field(default=None, alias="sIdHashed")
+    __properties: ClassVar[List[str]] = ["id", "userId", "username", "resourceName", "crudType", "from", "url", "ip", "when", "description", "serverStartDate", "objectDetails", "targetId", "targetLabel", "ua", "sIdHashed"]
 
     @field_validator('crud_type')
     def crud_type_validate_enum(cls, value):
@@ -108,6 +112,11 @@ class APIAuditLog(BaseModel):
         if self.ip is None and "ip" in self.model_fields_set:
             _dict['ip'] = None
 
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict['description'] = None
+
         # set to None if object_details (nullable) is None
         # and model_fields_set contains the field
         if self.object_details is None and "object_details" in self.model_fields_set:
@@ -125,7 +134,7 @@ class APIAuditLog(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "_id": obj.get("_id"),
+            "id": obj.get("id"),
             "userId": obj.get("userId"),
             "username": obj.get("username"),
             "resourceName": obj.get("resourceName"),
@@ -136,7 +145,11 @@ class APIAuditLog(BaseModel):
             "when": obj.get("when"),
             "description": obj.get("description"),
             "serverStartDate": obj.get("serverStartDate"),
-            "objectDetails": obj.get("objectDetails")
+            "objectDetails": obj.get("objectDetails"),
+            "targetId": obj.get("targetId"),
+            "targetLabel": obj.get("targetLabel"),
+            "ua": obj.get("ua"),
+            "sIdHashed": obj.get("sIdHashed")
         })
         return _obj
 

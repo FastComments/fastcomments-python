@@ -17,8 +17,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from client.models.custom_config_parameters import CustomConfigParameters
+from client.models.public_comment_with_page import PublicCommentWithPage
+from client.models.user_session_info import UserSessionInfo
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,8 +30,22 @@ class GetCommentsForUserResponse(BaseModel):
     """
     GetCommentsForUserResponse
     """ # noqa: E501
+    status: StrictStr
+    code: Optional[StrictStr] = None
+    reason: Optional[StrictStr] = None
+    comments: List[PublicCommentWithPage]
+    user: Optional[UserSessionInfo] = None
+    includes_past_pages: Optional[StrictBool] = Field(default=None, alias="includesPastPages")
+    is_demo: Optional[StrictBool] = Field(default=None, alias="isDemo")
+    custom_config: Optional[CustomConfigParameters] = Field(default=None, alias="customConfig")
+    comment_count: Optional[StrictInt] = Field(default=None, alias="commentCount")
+    is_white_labeled: Optional[StrictBool] = Field(default=None, alias="isWhiteLabeled")
+    is_site_admin: Optional[StrictBool] = Field(default=None, alias="isSiteAdmin")
+    is_prod: Optional[StrictBool] = Field(default=None, alias="isProd")
+    is_crawler: Optional[StrictBool] = Field(default=None, alias="isCrawler")
+    has_more: Optional[StrictBool] = Field(default=None, alias="hasMore")
     moderating_tenant_ids: Optional[List[StrictStr]] = Field(default=None, alias="moderatingTenantIds")
-    __properties: ClassVar[List[str]] = ["moderatingTenantIds"]
+    __properties: ClassVar[List[str]] = ["status", "code", "reason", "comments", "user", "includesPastPages", "isDemo", "customConfig", "commentCount", "isWhiteLabeled", "isSiteAdmin", "isProd", "isCrawler", "hasMore", "moderatingTenantIds"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -69,6 +86,23 @@ class GetCommentsForUserResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in comments (list)
+        _items = []
+        if self.comments:
+            for _item_comments in self.comments:
+                _items.append(_item_comments.to_dict() if _item_comments is not None else None)
+            _dict['comments'] = _items
+        # override the default output from pydantic by calling `to_dict()` of user
+        if self.user:
+            _dict['user'] = self.user.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of custom_config
+        if self.custom_config:
+            _dict['customConfig'] = self.custom_config.to_dict()
+        # set to None if user (nullable) is None
+        # and model_fields_set contains the field
+        if self.user is None and "user" in self.model_fields_set:
+            _dict['user'] = None
+
         return _dict
 
     @classmethod
@@ -81,6 +115,20 @@ class GetCommentsForUserResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "status": obj.get("status"),
+            "code": obj.get("code"),
+            "reason": obj.get("reason"),
+            "comments": [PublicCommentWithPage.from_dict(_item) for _item in obj["comments"]] if obj.get("comments") is not None else None,
+            "user": UserSessionInfo.from_dict(obj["user"]) if obj.get("user") is not None else None,
+            "includesPastPages": obj.get("includesPastPages"),
+            "isDemo": obj.get("isDemo"),
+            "customConfig": CustomConfigParameters.from_dict(obj["customConfig"]) if obj.get("customConfig") is not None else None,
+            "commentCount": obj.get("commentCount"),
+            "isWhiteLabeled": obj.get("isWhiteLabeled"),
+            "isSiteAdmin": obj.get("isSiteAdmin"),
+            "isProd": obj.get("isProd"),
+            "isCrawler": obj.get("isCrawler"),
+            "hasMore": obj.get("hasMore"),
             "moderatingTenantIds": obj.get("moderatingTenantIds")
         })
         return _obj

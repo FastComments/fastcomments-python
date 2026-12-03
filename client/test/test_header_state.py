@@ -36,7 +36,7 @@ class TestHeaderState(unittest.TestCase):
         if include_optional:
             return HeaderState(
                 status = 'success',
-                notification_type = None,
+                notification_type = { },
                 user_id = '',
                 user_id_ws = '',
                 notification_counts = [
@@ -61,7 +61,7 @@ class TestHeaderState(unittest.TestCase):
         else:
             return HeaderState(
                 status = 'success',
-                notification_type = None,
+                notification_type = { },
                 user_id = '',
                 user_id_ws = '',
                 notification_counts = [

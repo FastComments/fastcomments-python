@@ -37,8 +37,8 @@ class TestGetFeedPostsResponse(unittest.TestCase):
             return GetFeedPostsResponse(
                 status = 'success',
                 feed_posts = [
-                    client.models.feed_post.FeedPost(
-                        _id = '', 
+                    client.models.api_feed_post.APIFeedPost(
+                        id = '', 
                         tenant_id = '', 
                         title = '', 
                         from_user_id = '', 
@@ -49,9 +49,7 @@ class TestGetFeedPostsResponse(unittest.TestCase):
                             ''
                             ], 
                         weight = 1.337, 
-                        meta = {
-                            'key' : ''
-                            }, 
+                        meta = null, 
                         content_html = '', 
                         media = [
                             client.models.feed_post_media_item.FeedPostMediaItem(
@@ -72,9 +70,7 @@ class TestGetFeedPostsResponse(unittest.TestCase):
                                 url = '', )
                             ], 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        reacts = {
-                            'key' : 56
-                            }, 
+                        reacts = null, 
                         comment_count = 56, )
                     ]
             )
@@ -82,8 +78,8 @@ class TestGetFeedPostsResponse(unittest.TestCase):
             return GetFeedPostsResponse(
                 status = 'success',
                 feed_posts = [
-                    client.models.feed_post.FeedPost(
-                        _id = '', 
+                    client.models.api_feed_post.APIFeedPost(
+                        id = '', 
                         tenant_id = '', 
                         title = '', 
                         from_user_id = '', 
@@ -94,9 +90,7 @@ class TestGetFeedPostsResponse(unittest.TestCase):
                             ''
                             ], 
                         weight = 1.337, 
-                        meta = {
-                            'key' : ''
-                            }, 
+                        meta = null, 
                         content_html = '', 
                         media = [
                             client.models.feed_post_media_item.FeedPostMediaItem(
@@ -117,9 +111,7 @@ class TestGetFeedPostsResponse(unittest.TestCase):
                                 url = '', )
                             ], 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        reacts = {
-                            'key' : 56
-                            }, 
+                        reacts = null, 
                         comment_count = 56, )
                     ],
         )

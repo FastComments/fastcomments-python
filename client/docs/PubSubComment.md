@@ -34,6 +34,7 @@ Name | Type | Description | Notes
 **is_spam** | **bool** |  | [optional] 
 **anon_user_id** | **str** |  | [optional] 
 **feedback_ids** | **List[str]** |  | [optional] 
+**poll** | [**CommentPoll**](CommentPoll.md) |  | [optional] 
 **flag_count** | **int** |  | [optional] 
 **domain** | **str** |  | [optional] 
 **url** | **str** |  | 

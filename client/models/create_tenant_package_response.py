@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from client.models.api_status import APIStatus
-from client.models.tenant_package import TenantPackage
+from client.models.api_tenant_package import APITenantPackage
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class CreateTenantPackageResponse(BaseModel):
     CreateTenantPackageResponse
     """ # noqa: E501
     status: APIStatus
-    tenant_package: TenantPackage = Field(alias="tenantPackage")
+    tenant_package: APITenantPackage = Field(alias="tenantPackage")
     __properties: ClassVar[List[str]] = ["status", "tenantPackage"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class CreateTenantPackageResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "tenantPackage": TenantPackage.from_dict(obj["tenantPackage"]) if obj.get("tenantPackage") is not None else None
+            "tenantPackage": APITenantPackage.from_dict(obj["tenantPackage"]) if obj.get("tenantPackage") is not None else None
         })
         return _obj
 

@@ -49,6 +49,7 @@ class LiveEventType(str, Enum):
     DELETED_MINUS_TICKET = 'deleted-ticket'
     PAGE_MINUS_REACT = 'page-react'
     QUESTION_MINUS_RESULT = 'question-result'
+    POLL_MINUS_UPDATE = 'poll-update'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

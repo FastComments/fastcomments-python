@@ -35,6 +35,13 @@ class TestGetV1PageLikes(unittest.TestCase):
         model = GetV1PageLikes()
         if include_optional:
             return GetV1PageLikes(
+                users = [
+                    client.models.page_react_user.PageReactUser(
+                        avatar_src = '', 
+                        display_name = '', 
+                        username = '', 
+                        user_id = '', )
+                    ],
                 url_id_ws = '',
                 did_like = True,
                 comment_count = 56,

@@ -102,8 +102,7 @@ class GetCommentsResponseWithPresencePublicComment(BaseModel):
         _items = []
         if self.comments:
             for _item_comments in self.comments:
-                if _item_comments:
-                    _items.append(_item_comments.to_dict())
+                _items.append(_item_comments.to_dict() if _item_comments is not None else None)
             _dict['comments'] = _items
         # override the default output from pydantic by calling `to_dict()` of user
         if self.user:

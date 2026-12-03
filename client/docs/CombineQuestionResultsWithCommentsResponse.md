@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**data** | [**FindCommentsByRangeResponse**](FindCommentsByRangeResponse.md) |  | 
+**data** | [**APIQuestionResultsWithComments**](APIQuestionResultsWithComments.md) |  | 
 
 ## Example
 

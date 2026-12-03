@@ -35,7 +35,7 @@ class TestGetUserInternalProfileResponse(unittest.TestCase):
         model = GetUserInternalProfileResponse()
         if include_optional:
             return GetUserInternalProfileResponse(
-                profile = client.models.get_user_internal_profile_response_profile.GetUserInternalProfileResponse_profile(
+                profile = client.models.get_user_internal_profile_response_profile.GetUserInternalProfileResponseProfile(
                     commenter_name = '', 
                     first_comment_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     ip_hash = '', 
@@ -57,7 +57,7 @@ class TestGetUserInternalProfileResponse(unittest.TestCase):
             )
         else:
             return GetUserInternalProfileResponse(
-                profile = client.models.get_user_internal_profile_response_profile.GetUserInternalProfileResponse_profile(
+                profile = client.models.get_user_internal_profile_response_profile.GetUserInternalProfileResponseProfile(
                     commenter_name = '', 
                     first_comment_date = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     ip_hash = '', 

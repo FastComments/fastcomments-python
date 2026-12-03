@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**question_result** | [**QuestionResult**](QuestionResult.md) |  | 
+**question_result** | [**APIQuestionResult**](APIQuestionResult.md) |  | 
 
 ## Example
 

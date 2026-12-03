@@ -76,8 +76,7 @@ class BulkAggregateQuestionResultsResponse(BaseModel):
         _field_dict = {}
         if self.data:
             for _key_data in self.data:
-                if self.data[_key_data]:
-                    _field_dict[_key_data] = self.data[_key_data].to_dict()
+                _field_dict[_key_data] = self.data[_key_data].to_dict() if self.data[_key_data] is not None else None
             _dict['data'] = _field_dict
         return _dict
 

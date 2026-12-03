@@ -35,7 +35,8 @@ class BillingInfo(BaseModel):
     country: StrictStr
     currency: Optional[StrictStr] = Field(default=None, description="Currency for invoices.")
     email: Optional[StrictStr] = Field(default=None, description="Email for invoices.")
-    __properties: ClassVar[List[str]] = ["name", "address", "city", "state", "zip", "country", "currency", "email"]
+    vat_id: Optional[StrictStr] = Field(default=None, description="VAT / Tax ID for invoices. Only persisted once Stripe has accepted it.", alias="vatId")
+    __properties: ClassVar[List[str]] = ["name", "address", "city", "state", "zip", "country", "currency", "email", "vatId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +82,11 @@ class BillingInfo(BaseModel):
         if self.currency is None and "currency" in self.model_fields_set:
             _dict['currency'] = None
 
+        # set to None if vat_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.vat_id is None and "vat_id" in self.model_fields_set:
+            _dict['vatId'] = None
+
         return _dict
 
     @classmethod
@@ -100,7 +106,8 @@ class BillingInfo(BaseModel):
             "zip": obj.get("zip"),
             "country": obj.get("country"),
             "currency": obj.get("currency"),
-            "email": obj.get("email")
+            "email": obj.get("email"),
+            "vatId": obj.get("vatId")
         })
         return _obj
 

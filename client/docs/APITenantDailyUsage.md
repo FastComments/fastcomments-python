@@ -6,24 +6,24 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
-**tenant_id** | **str** |  | 
+**tenant_id** | **str** |  | [optional] 
 **year_number** | **float** |  | 
 **month_number** | **float** |  | 
 **day_number** | **float** |  | 
-**comment_fetch_count** | **float** |  | 
-**comment_create_count** | **float** |  | 
-**conversation_create_count** | **float** |  | 
-**vote_count** | **float** |  | 
-**account_created_count** | **float** |  | 
-**user_mention_search** | **float** |  | 
-**hash_tag_search** | **float** |  | 
-**gif_search_trending** | **float** |  | 
-**gif_search** | **float** |  | 
-**api_credits_used** | **float** |  | 
+**comment_fetch_count** | **float** |  | [optional] 
+**comment_create_count** | **float** |  | [optional] 
+**conversation_create_count** | **float** |  | [optional] 
+**vote_count** | **float** |  | [optional] 
+**account_created_count** | **float** |  | [optional] 
+**user_mention_search** | **float** |  | [optional] 
+**hash_tag_search** | **float** |  | [optional] 
+**gif_search_trending** | **float** |  | [optional] 
+**gif_search** | **float** |  | [optional] 
+**api_credits_used** | **float** |  | [optional] 
 **created_at** | **datetime** |  | 
-**billed** | **bool** |  | 
-**ignored** | **bool** |  | 
-**api_error_count** | **float** |  | 
+**billed** | **bool** |  | [optional] 
+**ignored** | **bool** |  | [optional] 
+**api_error_count** | **float** |  | [optional] 
 
 ## Example
 

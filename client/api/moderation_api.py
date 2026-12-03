@@ -467,6 +467,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteDeleteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -546,6 +547,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteDeleteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -625,6 +627,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteDeleteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -653,7 +656,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -684,7 +687,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -780,6 +783,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -858,6 +862,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -936,6 +941,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -969,7 +975,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1024,7 +1030,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1113,6 +1119,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationExportStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1184,6 +1191,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationExportStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1255,6 +1263,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationExportStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1281,7 +1290,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1308,7 +1317,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1402,6 +1411,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetCommentIdsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1478,6 +1488,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetCommentIdsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1554,6 +1565,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetCommentIdsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1585,7 +1597,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1632,7 +1644,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1724,6 +1736,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetBannedUsersFromCommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1798,6 +1811,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetBannedUsersFromCommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1872,6 +1886,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetBannedUsersFromCommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1898,7 +1913,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1923,7 +1938,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2015,6 +2030,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentBanStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2089,6 +2105,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentBanStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2163,6 +2180,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentBanStatusResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2189,7 +2207,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2214,7 +2232,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2306,6 +2324,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIChildCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2380,6 +2399,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIChildCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2454,6 +2474,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIChildCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2480,7 +2501,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2505,7 +2526,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2598,6 +2619,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPICountCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2673,6 +2695,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPICountCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2748,6 +2771,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPICountCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2778,7 +2802,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2821,7 +2845,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2909,6 +2933,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetBannedUsersCountResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2979,6 +3004,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetBannedUsersCountResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3049,6 +3075,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetBannedUsersCountResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3074,7 +3101,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3097,7 +3124,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3189,6 +3216,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetLogsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3263,6 +3291,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetLogsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3337,6 +3366,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIGetLogsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3363,7 +3393,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3388,7 +3418,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3476,6 +3506,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetTenantManualBadgesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3546,6 +3577,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetTenantManualBadgesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3616,6 +3648,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetTenantManualBadgesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3641,7 +3674,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3664,7 +3697,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3754,6 +3787,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserManualBadgesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3826,6 +3860,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserManualBadgesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3898,6 +3933,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserManualBadgesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3925,7 +3961,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3956,7 +3992,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4050,6 +4086,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPICommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4126,6 +4163,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPICommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4202,6 +4240,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPICommentResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4230,7 +4269,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4263,7 +4302,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4355,6 +4394,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4429,6 +4469,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4503,6 +4544,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4529,7 +4571,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4554,7 +4596,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4649,6 +4691,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PreBanSummary",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4726,6 +4769,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PreBanSummary",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4803,6 +4847,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PreBanSummary",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4832,7 +4877,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4869,7 +4914,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4960,6 +5005,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationCommentSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5033,6 +5079,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationCommentSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5106,6 +5153,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationCommentSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5134,7 +5182,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5169,7 +5217,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5258,6 +5306,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationPageSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5329,6 +5378,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationPageSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5400,6 +5450,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationPageSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5426,7 +5477,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5453,7 +5504,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5542,6 +5593,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationSiteSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5613,6 +5665,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationSiteSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5684,6 +5737,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationSiteSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5710,7 +5764,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5737,7 +5791,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5826,6 +5880,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationSuggestResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5897,6 +5952,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationSuggestResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5968,6 +6024,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationSuggestResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5994,7 +6051,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6021,7 +6078,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6110,6 +6167,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationUserSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6181,6 +6239,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationUserSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6252,6 +6311,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationUserSearchResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6278,7 +6338,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6305,7 +6365,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6394,6 +6454,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserTrustFactorResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6465,6 +6526,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserTrustFactorResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6536,6 +6598,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserTrustFactorResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6562,7 +6625,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6589,7 +6652,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6677,6 +6740,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIModerateGetUserBanPreferencesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6747,6 +6811,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIModerateGetUserBanPreferencesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6817,6 +6882,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIModerateGetUserBanPreferencesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6842,7 +6908,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -6865,7 +6931,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -6954,6 +7020,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserInternalProfileResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7025,6 +7092,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserInternalProfileResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7096,6 +7164,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserInternalProfileResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7122,7 +7191,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -7149,7 +7218,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -7246,6 +7315,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdjustVotesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7325,6 +7395,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdjustVotesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7404,6 +7475,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdjustVotesResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7432,7 +7504,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -7463,7 +7535,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -7472,7 +7544,7 @@ class ModerationApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -7482,7 +7554,7 @@ class ModerationApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -7569,6 +7641,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationExportResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7644,6 +7717,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationExportResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7719,6 +7793,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationExportResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7749,7 +7824,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -7792,7 +7867,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -7892,6 +7967,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BanUserFromCommentResult",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7974,6 +8050,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BanUserFromCommentResult",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8056,6 +8133,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BanUserFromCommentResult",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8090,7 +8168,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -8147,7 +8225,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -8239,6 +8317,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8313,6 +8392,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8387,6 +8467,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8413,7 +8494,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -8438,7 +8519,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -8447,7 +8528,7 @@ class ModerationApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -8457,7 +8538,7 @@ class ModerationApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -8546,6 +8627,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BulkPreBanSummary",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8623,6 +8705,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BulkPreBanSummary",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8700,6 +8783,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BulkPreBanSummary",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8729,7 +8813,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -8766,7 +8850,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -8775,7 +8859,7 @@ class ModerationApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -8785,7 +8869,7 @@ class ModerationApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -8871,6 +8955,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIChildCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8945,6 +9030,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIChildCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9019,6 +9105,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ModerationAPIChildCommentsResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9045,7 +9132,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -9070,7 +9157,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -9079,7 +9166,7 @@ class ModerationApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -9089,7 +9176,7 @@ class ModerationApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -9176,6 +9263,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9251,6 +9339,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9326,6 +9415,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9353,7 +9443,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -9382,7 +9472,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -9475,6 +9565,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostRemoveCommentApiResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9550,6 +9641,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostRemoveCommentApiResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9625,6 +9717,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostRemoveCommentApiResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9652,7 +9745,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -9681,7 +9774,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -9774,6 +9867,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9849,6 +9943,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9924,6 +10019,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9951,7 +10047,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -9980,7 +10076,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -10074,6 +10170,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetCommentApprovedResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10150,6 +10247,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetCommentApprovedResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10226,6 +10324,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetCommentApprovedResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10254,7 +10353,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -10287,7 +10386,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -10381,6 +10480,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10457,6 +10557,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10533,6 +10634,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10561,7 +10663,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -10594,7 +10696,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -10689,6 +10791,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10766,6 +10869,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10843,6 +10947,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10872,7 +10977,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -10909,7 +11014,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -11006,6 +11111,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11085,6 +11191,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11164,6 +11271,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetCommentTextResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11192,7 +11300,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -11223,7 +11331,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -11232,7 +11340,7 @@ class ModerationApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -11242,7 +11350,7 @@ class ModerationApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -11329,6 +11437,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11404,6 +11513,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11479,6 +11589,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11506,7 +11617,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -11535,7 +11646,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -11629,6 +11740,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11705,6 +11817,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11781,6 +11894,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VoteResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11809,7 +11923,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -11842,7 +11956,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -11937,6 +12051,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AwardUserBadgeResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12014,6 +12129,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AwardUserBadgeResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12091,6 +12207,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AwardUserBadgeResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12120,7 +12237,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -12159,7 +12276,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -12251,6 +12368,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12325,6 +12443,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12399,6 +12518,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12425,7 +12545,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -12452,7 +12572,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -12547,6 +12667,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RemoveUserBadgeResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12624,6 +12745,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RemoveUserBadgeResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12701,6 +12823,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RemoveUserBadgeResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12730,7 +12853,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -12769,7 +12892,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -12861,6 +12984,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -12935,6 +13059,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13009,6 +13134,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "APIEmptyResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13035,7 +13161,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -13062,7 +13188,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -13152,6 +13278,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetUserTrustFactorResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13224,6 +13351,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetUserTrustFactorResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13296,6 +13424,7 @@ class ModerationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SetUserTrustFactorResponse",
+            'default': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -13323,7 +13452,7 @@ class ModerationApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -13354,7 +13483,7 @@ class ModerationApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'

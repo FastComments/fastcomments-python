@@ -130,22 +130,19 @@ class APIComment(BaseModel):
         _items = []
         if self.badges:
             for _item_badges in self.badges:
-                if _item_badges:
-                    _items.append(_item_badges.to_dict())
+                _items.append(_item_badges.to_dict() if _item_badges is not None else None)
             _dict['badges'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in hash_tags (list)
         _items = []
         if self.hash_tags:
             for _item_hash_tags in self.hash_tags:
-                if _item_hash_tags:
-                    _items.append(_item_hash_tags.to_dict())
+                _items.append(_item_hash_tags.to_dict() if _item_hash_tags is not None else None)
             _dict['hashTags'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in mentions (list)
         _items = []
         if self.mentions:
             for _item_mentions in self.mentions:
-                if _item_mentions:
-                    _items.append(_item_mentions.to_dict())
+                _items.append(_item_mentions.to_dict() if _item_mentions is not None else None)
             _dict['mentions'] = _items
         # override the default output from pydantic by calling `to_dict()` of meta
         if self.meta:

@@ -74,8 +74,7 @@ class LiveEventExtraInfo(BaseModel):
         _field_dict = {}
         if self.comment_positions:
             for _key_comment_positions in self.comment_positions:
-                if self.comment_positions[_key_comment_positions]:
-                    _field_dict[_key_comment_positions] = self.comment_positions[_key_comment_positions].to_dict()
+                _field_dict[_key_comment_positions] = self.comment_positions[_key_comment_positions].to_dict() if self.comment_positions[_key_comment_positions] is not None else None
             _dict['commentPositions'] = _field_dict
         return _dict
 

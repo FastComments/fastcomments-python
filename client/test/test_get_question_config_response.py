@@ -36,12 +36,11 @@ class TestGetQuestionConfigResponse(unittest.TestCase):
         if include_optional:
             return GetQuestionConfigResponse(
                 status = 'success',
-                question_config = client.models.question_config.QuestionConfig(
-                    _id = '', 
+                question_config = client.models.api_question_config.APIQuestionConfig(
+                    id = '', 
                     tenant_id = '', 
                     name = '', 
                     question = '', 
-                    summary_label = '', 
                     help_text = '', 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     created_by = '', 
@@ -55,25 +54,32 @@ class TestGetQuestionConfigResponse(unittest.TestCase):
                     label_negative = '', 
                     label_positive = '', 
                     custom_options = [
-                        client.models.question_config_custom_options_inner.QuestionConfig_customOptions_inner(
-                            image_src = '', 
-                            name = '', )
+                        client.models.api_question_config_option.APIQuestionConfigOption(
+                            name = '', 
+                            image_src = '', )
                         ], 
                     sub_question_ids = [
                         ''
                         ], 
                     always_show_sub_questions = True, 
+                    sub_question_conditions = [
+                        client.models.sub_question_condition.SubQuestionCondition(
+                            operator = 'lt', 
+                            value = 1.337, 
+                            sub_question_id = '', )
+                        ], 
+                    comment_box_condition = null, 
+                    comment_box_prompt = '', 
                     reporting_order = 1.337, )
             )
         else:
             return GetQuestionConfigResponse(
                 status = 'success',
-                question_config = client.models.question_config.QuestionConfig(
-                    _id = '', 
+                question_config = client.models.api_question_config.APIQuestionConfig(
+                    id = '', 
                     tenant_id = '', 
                     name = '', 
                     question = '', 
-                    summary_label = '', 
                     help_text = '', 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     created_by = '', 
@@ -87,14 +93,22 @@ class TestGetQuestionConfigResponse(unittest.TestCase):
                     label_negative = '', 
                     label_positive = '', 
                     custom_options = [
-                        client.models.question_config_custom_options_inner.QuestionConfig_customOptions_inner(
-                            image_src = '', 
-                            name = '', )
+                        client.models.api_question_config_option.APIQuestionConfigOption(
+                            name = '', 
+                            image_src = '', )
                         ], 
                     sub_question_ids = [
                         ''
                         ], 
                     always_show_sub_questions = True, 
+                    sub_question_conditions = [
+                        client.models.sub_question_condition.SubQuestionCondition(
+                            operator = 'lt', 
+                            value = 1.337, 
+                            sub_question_id = '', )
+                        ], 
+                    comment_box_condition = null, 
+                    comment_box_prompt = '', 
                     reporting_order = 1.337, ),
         )
         """

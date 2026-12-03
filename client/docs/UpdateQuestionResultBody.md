@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **anon_user_id** | **str** |  | [optional] 
 **user_id** | **str** |  | [optional] 
 **value** | **float** |  | [optional] 
+**values** | **List[float]** | Selected option indexes for multi-choice questions. | [optional] 
 **comment_id** | **str** |  | [optional] 
 **question_id** | **str** |  | [optional] 
 **meta** | [**List[MetaItem]**](MetaItem.md) |  | [optional] 

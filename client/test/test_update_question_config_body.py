@@ -46,7 +46,7 @@ class TestUpdateQuestionConfigBody(unittest.TestCase):
                 label_negative = '',
                 label_positive = '',
                 custom_options = [
-                    client.models.question_config_custom_options_inner.QuestionConfig_customOptions_inner(
+                    client.models.create_question_config_body_custom_options_inner.CreateQuestionConfigBodyCustomOptionsInner(
                         image_src = '', 
                         name = '', )
                     ],
@@ -54,6 +54,16 @@ class TestUpdateQuestionConfigBody(unittest.TestCase):
                     ''
                     ],
                 always_show_sub_questions = True,
+                sub_question_conditions = [
+                    client.models.sub_question_condition.SubQuestionCondition(
+                        operator = 'lt', 
+                        value = 1.337, 
+                        sub_question_id = '', )
+                    ],
+                comment_box_condition = client.models.question_condition.QuestionCondition(
+                    operator = 'lt', 
+                    value = 1.337, ),
+                comment_box_prompt = '',
                 reporting_order = 1.337
             )
         else:

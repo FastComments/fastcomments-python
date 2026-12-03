@@ -42,7 +42,8 @@ class TestBillingInfo(unittest.TestCase):
                 zip = '',
                 country = '',
                 currency = '',
-                email = ''
+                email = '',
+                vat_id = ''
             )
         else:
             return BillingInfo(

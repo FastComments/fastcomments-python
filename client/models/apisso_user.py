@@ -29,16 +29,16 @@ class APISSOUser(BaseModel):
     """ # noqa: E501
     id: StrictStr
     username: StrictStr
-    website_url: StrictStr = Field(alias="websiteUrl")
-    email: StrictStr
-    sign_up_date: StrictInt = Field(alias="signUpDate")
-    created_from_url_id: StrictStr = Field(alias="createdFromUrlId")
-    login_count: StrictInt = Field(alias="loginCount")
-    avatar_src: StrictStr = Field(alias="avatarSrc")
-    opted_in_notifications: StrictBool = Field(alias="optedInNotifications")
-    opted_in_subscription_notifications: StrictBool = Field(alias="optedInSubscriptionNotifications")
-    display_label: StrictStr = Field(alias="displayLabel")
-    display_name: StrictStr = Field(alias="displayName")
+    website_url: Optional[StrictStr] = Field(default=None, alias="websiteUrl")
+    email: Optional[StrictStr] = None
+    sign_up_date: Optional[StrictInt] = Field(default=None, alias="signUpDate")
+    created_from_url_id: Optional[StrictStr] = Field(default=None, alias="createdFromUrlId")
+    login_count: Optional[StrictInt] = Field(default=None, alias="loginCount")
+    avatar_src: Optional[StrictStr] = Field(default=None, alias="avatarSrc")
+    opted_in_notifications: Optional[StrictBool] = Field(default=None, alias="optedInNotifications")
+    opted_in_subscription_notifications: Optional[StrictBool] = Field(default=None, alias="optedInSubscriptionNotifications")
+    display_label: Optional[StrictStr] = Field(default=None, alias="displayLabel")
+    display_name: Optional[StrictStr] = Field(default=None, alias="displayName")
     is_account_owner: Optional[StrictBool] = Field(default=None, alias="isAccountOwner")
     is_admin_admin: Optional[StrictBool] = Field(default=None, alias="isAdminAdmin")
     is_comment_moderator_admin: Optional[StrictBool] = Field(default=None, alias="isCommentModeratorAdmin")
@@ -88,6 +88,86 @@ class APISSOUser(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if website_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.website_url is None and "website_url" in self.model_fields_set:
+            _dict['websiteUrl'] = None
+
+        # set to None if email (nullable) is None
+        # and model_fields_set contains the field
+        if self.email is None and "email" in self.model_fields_set:
+            _dict['email'] = None
+
+        # set to None if created_from_url_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.created_from_url_id is None and "created_from_url_id" in self.model_fields_set:
+            _dict['createdFromUrlId'] = None
+
+        # set to None if avatar_src (nullable) is None
+        # and model_fields_set contains the field
+        if self.avatar_src is None and "avatar_src" in self.model_fields_set:
+            _dict['avatarSrc'] = None
+
+        # set to None if opted_in_notifications (nullable) is None
+        # and model_fields_set contains the field
+        if self.opted_in_notifications is None and "opted_in_notifications" in self.model_fields_set:
+            _dict['optedInNotifications'] = None
+
+        # set to None if opted_in_subscription_notifications (nullable) is None
+        # and model_fields_set contains the field
+        if self.opted_in_subscription_notifications is None and "opted_in_subscription_notifications" in self.model_fields_set:
+            _dict['optedInSubscriptionNotifications'] = None
+
+        # set to None if display_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.display_label is None and "display_label" in self.model_fields_set:
+            _dict['displayLabel'] = None
+
+        # set to None if display_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.display_name is None and "display_name" in self.model_fields_set:
+            _dict['displayName'] = None
+
+        # set to None if is_account_owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_account_owner is None and "is_account_owner" in self.model_fields_set:
+            _dict['isAccountOwner'] = None
+
+        # set to None if is_admin_admin (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_admin_admin is None and "is_admin_admin" in self.model_fields_set:
+            _dict['isAdminAdmin'] = None
+
+        # set to None if is_comment_moderator_admin (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_comment_moderator_admin is None and "is_comment_moderator_admin" in self.model_fields_set:
+            _dict['isCommentModeratorAdmin'] = None
+
+        # set to None if is_profile_activity_private (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_profile_activity_private is None and "is_profile_activity_private" in self.model_fields_set:
+            _dict['isProfileActivityPrivate'] = None
+
+        # set to None if is_profile_comments_private (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_profile_comments_private is None and "is_profile_comments_private" in self.model_fields_set:
+            _dict['isProfileCommentsPrivate'] = None
+
+        # set to None if is_profile_dm_disabled (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_profile_dm_disabled is None and "is_profile_dm_disabled" in self.model_fields_set:
+            _dict['isProfileDMDisabled'] = None
+
+        # set to None if has_blocked_users (nullable) is None
+        # and model_fields_set contains the field
+        if self.has_blocked_users is None and "has_blocked_users" in self.model_fields_set:
+            _dict['hasBlockedUsers'] = None
+
+        # set to None if group_ids (nullable) is None
+        # and model_fields_set contains the field
+        if self.group_ids is None and "group_ids" in self.model_fields_set:
+            _dict['groupIds'] = None
+
         return _dict
 
     @classmethod

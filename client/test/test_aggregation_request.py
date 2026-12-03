@@ -52,7 +52,7 @@ class TestAggregationRequest(unittest.TestCase):
                         alias = '', 
                         expand_array = True, )
                     ],
-                sort = client.models.aggregation_request_sort.AggregationRequest_sort(
+                sort = client.models.aggregation_request_sort.AggregationRequestSort(
                     dir = 'asc', 
                     field = '', )
             )

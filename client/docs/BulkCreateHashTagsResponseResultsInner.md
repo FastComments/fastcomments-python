@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**hash_tag** | [**TenantHashTag**](TenantHashTag.md) |  | [optional] 
+**hash_tag** | [**APIHashTag**](APIHashTag.md) |  | [optional] 
 **reason** | **str** |  | [optional] 
 **code** | **str** |  | [optional] 
 **secondary_code** | **str** |  | [optional] 

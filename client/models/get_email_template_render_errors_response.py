@@ -76,8 +76,7 @@ class GetEmailTemplateRenderErrorsResponse(BaseModel):
         _items = []
         if self.render_errors:
             for _item_render_errors in self.render_errors:
-                if _item_render_errors:
-                    _items.append(_item_render_errors.to_dict())
+                _items.append(_item_render_errors.to_dict() if _item_render_errors is not None else None)
             _dict['renderErrors'] = _items
         return _dict
 

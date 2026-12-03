@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from client.models.api_status import APIStatus
+from client.models.page_react_user import PageReactUser
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,12 +29,13 @@ class GetV1PageLikes(BaseModel):
     """
     GetV1PageLikes
     """ # noqa: E501
+    users: Optional[List[PageReactUser]] = Field(default=None, description="Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.")
     url_id_ws: StrictStr = Field(alias="urlIdWS")
     did_like: StrictBool = Field(alias="didLike")
     comment_count: StrictInt = Field(alias="commentCount")
     like_count: StrictInt = Field(alias="likeCount")
     status: APIStatus
-    __properties: ClassVar[List[str]] = ["urlIdWS", "didLike", "commentCount", "likeCount", "status"]
+    __properties: ClassVar[List[str]] = ["users", "urlIdWS", "didLike", "commentCount", "likeCount", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +76,12 @@ class GetV1PageLikes(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in users (list)
+        _items = []
+        if self.users:
+            for _item_users in self.users:
+                _items.append(_item_users.to_dict() if _item_users is not None else None)
+            _dict['users'] = _items
         return _dict
 
     @classmethod
@@ -86,6 +94,7 @@ class GetV1PageLikes(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "users": [PageReactUser.from_dict(_item) for _item in obj["users"]] if obj.get("users") is not None else None,
             "urlIdWS": obj.get("urlIdWS"),
             "didLike": obj.get("didLike"),
             "commentCount": obj.get("commentCount"),

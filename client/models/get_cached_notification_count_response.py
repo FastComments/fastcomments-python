@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
 from client.models.api_status import APIStatus
-from client.models.user_notification_count import UserNotificationCount
+from client.models.api_user_notification_count import APIUserNotificationCount
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetCachedNotificationCountResponse(BaseModel):
     GetCachedNotificationCountResponse
     """ # noqa: E501
     status: APIStatus
-    data: UserNotificationCount
+    data: APIUserNotificationCount
     __properties: ClassVar[List[str]] = ["status", "data"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class GetCachedNotificationCountResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "data": UserNotificationCount.from_dict(obj["data"]) if obj.get("data") is not None else None
+            "data": APIUserNotificationCount.from_dict(obj["data"]) if obj.get("data") is not None else None
         })
         return _obj
 

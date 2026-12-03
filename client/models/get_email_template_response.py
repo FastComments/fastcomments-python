@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
+from client.models.api_custom_email_template import APICustomEmailTemplate
 from client.models.api_status import APIStatus
-from client.models.custom_email_template import CustomEmailTemplate
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetEmailTemplateResponse(BaseModel):
     GetEmailTemplateResponse
     """ # noqa: E501
     status: APIStatus
-    email_template: CustomEmailTemplate = Field(alias="emailTemplate")
+    email_template: APICustomEmailTemplate = Field(alias="emailTemplate")
     __properties: ClassVar[List[str]] = ["status", "emailTemplate"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class GetEmailTemplateResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "emailTemplate": CustomEmailTemplate.from_dict(obj["emailTemplate"]) if obj.get("emailTemplate") is not None else None
+            "emailTemplate": APICustomEmailTemplate.from_dict(obj["emailTemplate"]) if obj.get("emailTemplate") is not None else None
         })
         return _obj
 

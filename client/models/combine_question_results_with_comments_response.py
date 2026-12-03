@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
+from client.models.api_question_results_with_comments import APIQuestionResultsWithComments
 from client.models.api_status import APIStatus
-from client.models.find_comments_by_range_response import FindCommentsByRangeResponse
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class CombineQuestionResultsWithCommentsResponse(BaseModel):
     CombineQuestionResultsWithCommentsResponse
     """ # noqa: E501
     status: APIStatus
-    data: FindCommentsByRangeResponse
+    data: APIQuestionResultsWithComments
     __properties: ClassVar[List[str]] = ["status", "data"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class CombineQuestionResultsWithCommentsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "data": FindCommentsByRangeResponse.from_dict(obj["data"]) if obj.get("data") is not None else None
+            "data": APIQuestionResultsWithComments.from_dict(obj["data"]) if obj.get("data") is not None else None
         })
         return _obj
 

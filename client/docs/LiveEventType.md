@@ -49,6 +49,8 @@
 
 * `QUESTION_MINUS_RESULT` (value: `'question-result'`)
 
+* `POLL_MINUS_UPDATE` (value: `'poll-update'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **url_id** | **str** |  | 
 **broadcast_id** | **str** |  | 
 **data** | **str** |  | 
+**domain** | **str** |  | [optional] 
 
 ## Example
 

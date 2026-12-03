@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from client.models.api_status import APIStatus
-from client.models.user_badge_progress import UserBadgeProgress
+from client.models.api_user_badge_progress import APIUserBadgeProgress
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class APIGetUserBadgeProgressListResponse(BaseModel):
     APIGetUserBadgeProgressListResponse
     """ # noqa: E501
     status: APIStatus
-    user_badge_progresses: List[UserBadgeProgress] = Field(alias="userBadgeProgresses")
+    user_badge_progresses: List[APIUserBadgeProgress] = Field(alias="userBadgeProgresses")
     __properties: ClassVar[List[str]] = ["status", "userBadgeProgresses"]
 
     model_config = ConfigDict(
@@ -76,8 +76,7 @@ class APIGetUserBadgeProgressListResponse(BaseModel):
         _items = []
         if self.user_badge_progresses:
             for _item_user_badge_progresses in self.user_badge_progresses:
-                if _item_user_badge_progresses:
-                    _items.append(_item_user_badge_progresses.to_dict())
+                _items.append(_item_user_badge_progresses.to_dict() if _item_user_badge_progresses is not None else None)
             _dict['userBadgeProgresses'] = _items
         return _dict
 
@@ -92,7 +91,7 @@ class APIGetUserBadgeProgressListResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "userBadgeProgresses": [UserBadgeProgress.from_dict(_item) for _item in obj["userBadgeProgresses"]] if obj.get("userBadgeProgresses") is not None else None
+            "userBadgeProgresses": [APIUserBadgeProgress.from_dict(_item) for _item in obj["userBadgeProgresses"]] if obj.get("userBadgeProgresses") is not None else None
         })
         return _obj
 

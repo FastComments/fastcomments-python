@@ -36,8 +36,8 @@ class TestGetCachedNotificationCountResponse(unittest.TestCase):
         if include_optional:
             return GetCachedNotificationCountResponse(
                 status = 'success',
-                data = client.models.user_notification_count.UserNotificationCount(
-                    _id = '', 
+                data = client.models.api_user_notification_count.APIUserNotificationCount(
+                    id = '', 
                     count = 1.337, 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     expire_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
@@ -45,8 +45,8 @@ class TestGetCachedNotificationCountResponse(unittest.TestCase):
         else:
             return GetCachedNotificationCountResponse(
                 status = 'success',
-                data = client.models.user_notification_count.UserNotificationCount(
-                    _id = '', 
+                data = client.models.api_user_notification_count.APIUserNotificationCount(
+                    id = '', 
                     count = 1.337, 
                     created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     expire_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),

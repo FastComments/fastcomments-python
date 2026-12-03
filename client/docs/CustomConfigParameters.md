@@ -11,10 +11,16 @@ Name | Type | Description | Notes
 **allow_anon_flag** | **bool** |  | [optional] 
 **allow_anon_votes** | **bool** |  | [optional] 
 **allowed_languages** | **List[str]** |  | [optional] 
+**allow_simple_sso_admins** | **bool** | Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email. | [optional] 
+**auto_generate_username** | **bool** | Serve each new visitor a unique generated username as the prefilled defaultUsername. | [optional] 
+**auto_verify_simple_sso_comments** | **bool** | Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link. | [optional] 
 **collapse_replies** | **bool** |  | [optional] 
 **comment_count_format** | **str** |  | [optional] 
 **comment_html_rendering_mode** | [**CommentHTMLRenderingMode**](CommentHTMLRenderingMode.md) |  | [optional] 
+**comments_require_approval** | **bool** | Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped. | [optional] 
 **comment_thread_delete_mode** | [**CommentThreadDeletionMode**](CommentThreadDeletionMode.md) |  | [optional] 
+**poll_creation** | [**PollCreationMode**](PollCreationMode.md) |  | [optional] 
+**poll_voting** | [**PollVotingMode**](PollVotingMode.md) |  | [optional] 
 **commenter_name_format** | [**CommenterNameFormats**](CommenterNameFormats.md) |  | [optional] 
 **count_above_toggle** | **int** |  | [optional] 
 **custom_css** | **str** |  | [optional] 
@@ -93,6 +99,7 @@ Name | Type | Description | Notes
 **ticket_max_file_size** | **int** |  | [optional] 
 **ticket_auto_assign_user_ids** | **List[str]** |  | [optional] 
 **tos** | [**TOSConfig**](TOSConfig.md) |  | [optional] 
+**comment_translation** | [**CommentTranslationMode**](CommentTranslationMode.md) |  | [optional] 
 
 ## Example
 

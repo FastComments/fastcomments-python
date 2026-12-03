@@ -7,16 +7,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **username** | **str** |  | 
-**website_url** | **str** |  | 
-**email** | **str** |  | 
-**sign_up_date** | **int** |  | 
-**created_from_url_id** | **str** |  | 
-**login_count** | **int** |  | 
-**avatar_src** | **str** |  | 
-**opted_in_notifications** | **bool** |  | 
-**opted_in_subscription_notifications** | **bool** |  | 
-**display_label** | **str** |  | 
-**display_name** | **str** |  | 
+**website_url** | **str** |  | [optional] 
+**email** | **str** |  | [optional] 
+**sign_up_date** | **int** |  | [optional] 
+**created_from_url_id** | **str** |  | [optional] 
+**login_count** | **int** |  | [optional] 
+**avatar_src** | **str** |  | [optional] 
+**opted_in_notifications** | **bool** |  | [optional] 
+**opted_in_subscription_notifications** | **bool** |  | [optional] 
+**display_label** | **str** |  | [optional] 
+**display_name** | **str** |  | [optional] 
 **is_account_owner** | **bool** |  | [optional] 
 **is_admin_admin** | **bool** |  | [optional] 
 **is_comment_moderator_admin** | **bool** |  | [optional] 

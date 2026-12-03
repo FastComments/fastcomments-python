@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
+from client.models.api_feed_post import APIFeedPost
 from client.models.api_status import APIStatus
-from client.models.feed_post import FeedPost
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class GetFeedPostsResponse(BaseModel):
     GetFeedPostsResponse
     """ # noqa: E501
     status: APIStatus
-    feed_posts: List[FeedPost] = Field(alias="feedPosts")
+    feed_posts: List[APIFeedPost] = Field(alias="feedPosts")
     __properties: ClassVar[List[str]] = ["status", "feedPosts"]
 
     model_config = ConfigDict(
@@ -76,8 +76,7 @@ class GetFeedPostsResponse(BaseModel):
         _items = []
         if self.feed_posts:
             for _item_feed_posts in self.feed_posts:
-                if _item_feed_posts:
-                    _items.append(_item_feed_posts.to_dict())
+                _items.append(_item_feed_posts.to_dict() if _item_feed_posts is not None else None)
             _dict['feedPosts'] = _items
         return _dict
 
@@ -92,7 +91,7 @@ class GetFeedPostsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
-            "feedPosts": [FeedPost.from_dict(_item) for _item in obj["feedPosts"]] if obj.get("feedPosts") is not None else None
+            "feedPosts": [APIFeedPost.from_dict(_item) for _item in obj["feedPosts"]] if obj.get("feedPosts") is not None else None
         })
         return _obj
 

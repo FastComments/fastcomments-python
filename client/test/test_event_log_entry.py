@@ -40,7 +40,8 @@ class TestEventLogEntry(unittest.TestCase):
                 tenant_id = '',
                 url_id = '',
                 broadcast_id = '',
-                data = ''
+                data = '',
+                domain = ''
             )
         else:
             return EventLogEntry(

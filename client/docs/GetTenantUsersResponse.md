@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**tenant_users** | [**List[User]**](User.md) |  | 
+**tenant_users** | [**List[APITenantUser]**](APITenantUser.md) |  | 
 
 ## Example
 

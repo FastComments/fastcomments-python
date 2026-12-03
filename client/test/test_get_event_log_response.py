@@ -42,7 +42,8 @@ class TestGetEventLogResponse(unittest.TestCase):
                         tenant_id = '', 
                         url_id = '', 
                         broadcast_id = '', 
-                        data = '', )
+                        data = '', 
+                        domain = '', )
                     ],
                 status = 'success'
             )
@@ -55,7 +56,8 @@ class TestGetEventLogResponse(unittest.TestCase):
                         tenant_id = '', 
                         url_id = '', 
                         broadcast_id = '', 
-                        data = '', )
+                        data = '', 
+                        domain = '', )
                     ],
                 status = 'success',
         )

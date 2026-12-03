@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**notifications** | [**List[UserNotification]**](UserNotification.md) |  | 
+**notifications** | [**List[APIUserNotification]**](APIUserNotification.md) |  | 
 
 ## Example
 

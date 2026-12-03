@@ -37,12 +37,12 @@ class TestAddDomainConfigResponse(unittest.TestCase):
             return AddDomainConfigResponse(
                 reason = '',
                 code = '',
-                status = client.models.status.status(),
-                configuration = client.models.configuration.configuration()
+                status = client.models.status.Status(),
+                configuration = client.models.configuration.Configuration()
             )
         else:
             return AddDomainConfigResponse(
-                status = client.models.status.status(),
+                status = client.models.status.Status(),
         )
         """
 

@@ -77,6 +77,18 @@ class TestPubSubCommentBase(unittest.TestCase):
                 feedback_ids = [
                     ''
                     ],
+                poll = client.models.comment_poll.CommentPoll(
+                    question = '', 
+                    options = [
+                        client.models.comment_poll_option.CommentPollOption(
+                            id = '', 
+                            label = '', 
+                            votes = 56, )
+                        ], 
+                    total_votes = 56, 
+                    closes_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    privacy = null, 
+                    require_vote_to_see_results = True, ),
                 flag_count = 56,
                 domain = '',
                 url = '',

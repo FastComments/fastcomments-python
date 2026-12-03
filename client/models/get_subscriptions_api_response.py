@@ -77,8 +77,7 @@ class GetSubscriptionsAPIResponse(BaseModel):
         _items = []
         if self.subscriptions:
             for _item_subscriptions in self.subscriptions:
-                if _item_subscriptions:
-                    _items.append(_item_subscriptions.to_dict())
+                _items.append(_item_subscriptions.to_dict() if _item_subscriptions is not None else None)
             _dict['subscriptions'] = _items
         return _dict
 
