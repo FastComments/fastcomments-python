@@ -207,12 +207,19 @@ class TestFastCommentsSSO:
         decoded = json.loads(base64.b64decode(parsed["userDataJSONBase64"]))
         assert decoded["id"] == "user-123"
 
-    def test_new_simple_token_includes_username(self):
+    def test_new_simple_token_is_wrapped(self):
+        """The server only reads a Simple SSO user under `simpleSSOUser`."""
         user = SimpleSSOUserData(username="tester", email="a@b.com")
         sso = FastCommentsSSO.new_simple(user)
-        parsed = json.loads(sso.create_token())
-        assert parsed["username"] == "tester"
-        assert parsed["email"] == "a@b.com"
+        assert json.loads(sso.create_token()) == {
+            "simpleSSOUser": {"username": "tester", "email": "a@b.com"}
+        }
+
+    def test_simple_user_data_stays_unwrapped(self):
+        """The widget's own `simpleSSO` config takes the bare user."""
+        user = SimpleSSOUserData(username="tester", email="a@b.com")
+        assert user.to_dict() == {"username": "tester", "email": "a@b.com"}
+        assert json.loads(user.toJSON()) == {"username": "tester", "email": "a@b.com"}
 
     def test_secure_sso_with_urls(self):
         user = SecureSSOUserData(id="1", email="a@b.com", username="u")

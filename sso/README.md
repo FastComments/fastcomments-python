@@ -102,6 +102,10 @@ sso = FastCommentsSSO.new_simple(user_data)
 sso_token = sso.create_token()
 ```
 
+Use `sso_token` the same way as a Secure SSO token. It wraps the user as
+`{"simpleSSOUser": {...}}`. For the widget's `config.simpleSSO`, which takes the
+bare user, pass `user_data.to_dict()` instead.
+
 `SimpleSSOUserData` is keyed on `username` and supports `email`, `avatar`,
 `website_url` (`websiteUrl`), and `display_name` (`displayName`), with the same
 "omit unset, pass through extras" behavior as `SecureSSOUserData`.

@@ -1,3 +1,4 @@
+import json
 import time
 
 from .helpers import create_verification_hash
@@ -63,7 +64,7 @@ class FastCommentsSSO:
         if self.secure_sso_payload:
             return self.secure_sso_payload.toJSON()
         elif self.simple_sso_user_data:
-            return self.simple_sso_user_data.toJSON()
+            return json.dumps({"simpleSSOUser": self.simple_sso_user_data.to_dict()}, separators=(",", ":"))
         else:
             raise ValueError("No user data provided")
 
